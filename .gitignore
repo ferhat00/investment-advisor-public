@@ -1,0 +1,64 @@
+# Python bytecode
+__pycache__/
+*.pyc
+
+# Tool error captures (anywhere) — incl. legacy drifted names in old runs
+*.err
+theses/**/_e*.txt
+theses/**/*_err.txt
+
+# Raw MCP tool-result dumps (IBKR trade exports etc.) — the distilled *.json is the memory
+theses/**/mcp-*.txt
+
+# Regenerable run artifacts — the markdown/JSON memory in theses/ stays tracked
+theses/**/logs/
+theses/**/.gate/
+theses/**/.cache/
+theses/**/_info_cache/
+theses/**/*.pkl
+
+# Raw broker pulls and their normalised copies: private and regenerable, never tracked.
+# The distilled portfolio_context.json and trade_stats*.json are the record; the limits gate
+# reads portfolio_context.json when ibkr_raw.json is absent (tools/limits_gate.py PRE_TRADE_FILES).
+theses/**/ibkr_raw.json
+theses/**/ibkr_orders.json
+theses/**/trade_history.json
+theses/**/portfolio_context_norm.json
+
+# Keep the offline smoke-test fixture whole (tests/ depends on it)
+!theses/NVDA-smoketest/**
+
+# Ad-hoc analysis scratch and archived one-off deliverables
+analysis/
+archive/
+*.pkl
+/.cache
+
+# Scratch output at the repo root: run artifacts belong in theses/<run>/ (charts/, sources/).
+# Files already tracked under output/ and tmp/ stay tracked; nothing new is added there.
+/output/
+/tmp/
+/macro.json
+
+# Rendered X-post previews (regenerable; scripts/post_to_x.py, tools/x_post.py)
+.x-preview/
+/venv
+
+# Generated thesis browser (tools/thesis_browser.py)
+build/thesis_browser/
+
+# Local hook state (learned broker MCP server ids, scripts/hooks/broker_guard.py)
+.claude/state/
+
+# Built performance dashboard and statistics (tools/portfolio_perf.py)
+build/portfolio/
+
+# Added by scripts/sync_public.py: no account data or tabular files in the public mirror.
+portfolio_data/
+*.csv
+*.tsv
+*.xls
+*.xlsx
+*.parquet
+!tests/fixtures/**
+!theses/NVDA-smoketest/**

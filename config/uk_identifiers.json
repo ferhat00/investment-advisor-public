@@ -1,0 +1,3 @@
+{
+  "_doc": "Manual identifier pins for UK listings, used by tools/fca_shorts.py (isin) and tools/companies_house.py (company_number) when the Yahoo company name does not resolve to exactly one issuer. Key = Yahoo ticker, e.g. \"GSK.L\": {\"isin\": \"GB00BN7SWP63\", \"company_number\": \"03888792\"}. Pin only what you have checked against the FCA file or the Companies House register."
+}

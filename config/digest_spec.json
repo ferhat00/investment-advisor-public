@@ -1,0 +1,790 @@
+{
+ "_doc": "What tools/digest.py puts in a drafted SHARED_DIGEST.md. Each section names a pack file at the run root and the fields to show; each field becomes one fact with a stable id F-<sha1(file:path)[:8]>, its value and as-of date recorded in digest_facts.json. fmt: num (4 significant figures), pct (suffix %), big (k/M/bn), x (multiple), text, date (ISO, from a date string or epoch seconds), series (fiscal-year row). Book-level pack jobs and files never appear. A section whose file is absent is listed as a gap. Fields matching `denylist` (street price targets and ratings: anchors) are never shown, whatever a section asks for. `cio_slots` are the judgment sections the CIO writes by hand; lines there carry no fact ids.",
+ "denylist": [
+  "analyst_target*",
+  "analyst_rec*",
+  "analyst_distribution*",
+  "n_analysts",
+  "*target_price*",
+  "*price_target*",
+  "recommendation*",
+  "consensus_rating*"
+ ],
+ "sections": [
+  {
+   "title": "Snapshot",
+   "file": "data_pack.json",
+   "fields": [
+    {
+     "label": "Price",
+     "path": "quote.price",
+     "fmt": "num",
+     "unit_path": "quote.currency"
+    },
+    {
+     "label": "market cap",
+     "path": "quote.market_cap",
+     "fmt": "big"
+    },
+    {
+     "label": "shares out",
+     "path": "quote.shares_out",
+     "fmt": "big"
+    },
+    {
+     "label": "52-week high",
+     "path": "quote.52w_high",
+     "fmt": "num"
+    },
+    {
+     "label": "52-week low",
+     "path": "quote.52w_low",
+     "fmt": "num"
+    },
+    {
+     "label": "P/E TTM",
+     "path": "quote.pe_ttm",
+     "fmt": "x"
+    },
+    {
+     "label": "forward P/E",
+     "path": "quote.pe_fwd",
+     "fmt": "x"
+    },
+    {
+     "label": "P/S",
+     "path": "quote.ps_ttm",
+     "fmt": "x"
+    },
+    {
+     "label": "P/B",
+     "path": "quote.pb",
+     "fmt": "x"
+    },
+    {
+     "label": "EV/EBITDA",
+     "path": "quote.ev_ebitda",
+     "fmt": "x"
+    },
+    {
+     "label": "dividend yield",
+     "path": "quote.dividend_yield_pct",
+     "fmt": "pct"
+    },
+    {
+     "label": "short % of float",
+     "path": "quote.short_pct_float",
+     "fmt": "pct"
+    },
+    {
+     "label": "return 1m",
+     "path": "price_stats.ret_1m_pct",
+     "fmt": "pct"
+    },
+    {
+     "label": "3m",
+     "path": "price_stats.ret_3m_pct",
+     "fmt": "pct"
+    },
+    {
+     "label": "1y",
+     "path": "price_stats.ret_1y_pct",
+     "fmt": "pct"
+    },
+    {
+     "label": "off 52-week high",
+     "path": "price_stats.off_52w_high_pct",
+     "fmt": "pct"
+    },
+    {
+     "label": "VIX",
+     "path": "market_context.vix",
+     "fmt": "num"
+    },
+    {
+     "label": "next earnings",
+     "path": "quote.next_earnings",
+     "fmt": "date"
+    }
+   ]
+  },
+  {
+   "title": "Reported (vendor statements)",
+   "file": "data_pack.json",
+   "fields": [
+    {
+     "label": "Fiscal year",
+     "path": "financial_trends.fiscal_years",
+     "fmt": "series"
+    },
+    {
+     "label": "Revenue",
+     "path": "financial_trends.revenue",
+     "fmt": "series"
+    },
+    {
+     "label": "Gross profit",
+     "path": "financial_trends.gross_profit",
+     "fmt": "series"
+    },
+    {
+     "label": "Operating income",
+     "path": "financial_trends.operating_income",
+     "fmt": "series"
+    },
+    {
+     "label": "Net income",
+     "path": "financial_trends.net_income",
+     "fmt": "series"
+    },
+    {
+     "label": "Operating cash flow",
+     "path": "financial_trends.ocf",
+     "fmt": "series"
+    },
+    {
+     "label": "Capex",
+     "path": "financial_trends.capex",
+     "fmt": "series"
+    },
+    {
+     "label": "Free cash flow",
+     "path": "financial_trends.fcf",
+     "fmt": "series"
+    },
+    {
+     "label": "Cash",
+     "path": "financial_trends.cash",
+     "fmt": "series"
+    },
+    {
+     "label": "Total debt",
+     "path": "financial_trends.total_debt",
+     "fmt": "series"
+    },
+    {
+     "label": "Equity",
+     "path": "financial_trends.equity",
+     "fmt": "series"
+    },
+    {
+     "label": "Dividends paid",
+     "path": "financial_trends.dividends_paid",
+     "fmt": "series"
+    },
+    {
+     "label": "Buybacks",
+     "path": "financial_trends.buybacks",
+     "fmt": "series"
+    }
+   ]
+  },
+  {
+   "title": "Price action",
+   "file": "technicals.json",
+   "fields": [
+    {
+     "label": "EMA20",
+     "path": "ema20",
+     "fmt": "num"
+    },
+    {
+     "label": "EMA50",
+     "path": "ema50",
+     "fmt": "num"
+    },
+    {
+     "label": "EMA200",
+     "path": "ema200",
+     "fmt": "num"
+    },
+    {
+     "label": "EMA50 vs EMA200",
+     "path": "ema50_vs_200",
+     "fmt": "text"
+    },
+    {
+     "label": "RSI(14)",
+     "path": "rsi14",
+     "fmt": "num"
+    },
+    {
+     "label": "MACD histogram",
+     "path": "macd_hist",
+     "fmt": "num"
+    },
+    {
+     "label": "ADX(14)",
+     "path": "adx14",
+     "fmt": "num"
+    },
+    {
+     "label": "DI bias",
+     "path": "di_bias",
+     "fmt": "text"
+    },
+    {
+     "label": "ATR % of price",
+     "path": "atr_pct",
+     "fmt": "pct"
+    },
+    {
+     "label": "Bollinger sigma",
+     "path": "bb_sigma",
+     "fmt": "num"
+    },
+    {
+     "label": "volume vs 20-day average",
+     "path": "vol_vs_20d_avg",
+     "fmt": "x"
+    },
+    {
+     "label": "support zone",
+     "path": "support_zone",
+     "fmt": "num"
+    }
+   ]
+  },
+  {
+   "title": "Structure",
+   "file": "structure.json",
+   "fields": [
+    {
+     "label": "Volume-profile point of control",
+     "path": "volume_profile.poc",
+     "fmt": "num"
+    },
+    {
+     "label": "value area low",
+     "path": "volume_profile.value_area_low",
+     "fmt": "num"
+    },
+    {
+     "label": "value area high",
+     "path": "volume_profile.value_area_high",
+     "fmt": "num"
+    },
+    {
+     "label": "anchored VWAP from 52-week low",
+     "path": "anchored_vwap.from_52w_low",
+     "fmt": "num"
+    },
+    {
+     "label": "from 52-week high",
+     "path": "anchored_vwap.from_52w_high",
+     "fmt": "num"
+    }
+   ]
+  },
+  {
+   "title": "Regime",
+   "file": "regime.json",
+   "fields": [
+    {
+     "label": "Regime",
+     "path": "regime",
+     "fmt": "text"
+    },
+    {
+     "label": "confidence",
+     "path": "regime_confidence",
+     "fmt": "text"
+    },
+    {
+     "label": "Hurst",
+     "path": "hurst",
+     "fmt": "num"
+    },
+    {
+     "label": "variance-ratio z (20-day)",
+     "path": "vr_20_z",
+     "fmt": "num"
+    },
+    {
+     "label": "best trend rule",
+     "path": "best_trend_rule",
+     "fmt": "text"
+    },
+    {
+     "label": "its snooping-adjusted p",
+     "path": "best_rule_pvalue_snoop_adj",
+     "fmt": "num"
+    }
+   ]
+  },
+  {
+   "title": "Risk",
+   "file": "risk.json",
+   "fields": [
+    {
+     "label": "Annualised volatility",
+     "path": "vol_ann_pct",
+     "fmt": "pct"
+    },
+    {
+     "label": "63-day",
+     "path": "vol_ann_63d_pct",
+     "fmt": "pct"
+    },
+    {
+     "label": "3-year max drawdown",
+     "path": "max_dd_3y_pct",
+     "fmt": "pct"
+    },
+    {
+     "label": "daily VaR95",
+     "path": "var95_daily_pct",
+     "fmt": "pct"
+    },
+    {
+     "label": "CVaR95",
+     "path": "cvar95_daily_pct",
+     "fmt": "pct"
+    },
+    {
+     "label": "worst day",
+     "path": "worst_day_pct",
+     "fmt": "pct"
+    },
+    {
+     "label": "3-year Sharpe",
+     "path": "sharpe_3y_rf4",
+     "fmt": "num"
+    }
+   ]
+  },
+  {
+   "title": "Tail",
+   "file": "risk_evt.json",
+   "fields": [
+    {
+     "label": "EVT tail index (Hill)",
+     "path": "tail_alpha_hill",
+     "fmt": "num"
+    },
+    {
+     "label": "daily VaR99",
+     "path": "var99_daily_pct",
+     "fmt": "pct"
+    },
+    {
+     "label": "ES99",
+     "path": "es99_daily_pct",
+     "fmt": "pct"
+    }
+   ]
+  },
+  {
+   "title": "Credit",
+   "file": "credit.json",
+   "fields": [
+    {
+     "label": "Net debt",
+     "path": "net_debt",
+     "fmt": "big"
+    },
+    {
+     "label": "net debt / EBITDA",
+     "path": "net_debt_ebitda",
+     "fmt": "x"
+    },
+    {
+     "label": "interest cover (EBIT)",
+     "path": "interest_coverage_ebit",
+     "fmt": "x"
+    },
+    {
+     "label": "current ratio",
+     "path": "current_ratio",
+     "fmt": "num"
+    },
+    {
+     "label": "Altman Z",
+     "path": "altman_z",
+     "fmt": "num"
+    },
+    {
+     "label": "zone",
+     "path": "altman_zone",
+     "fmt": "text"
+    },
+    {
+     "label": "synthetic rating",
+     "path": "synthetic_rating.synthetic_rating",
+     "fmt": "text"
+    }
+   ]
+  },
+  {
+   "title": "Valuation tool outputs",
+   "note": "statement-driven: read with the data warnings above",
+   "fields": [
+    {
+     "label": "DCF fair value",
+     "file": "valuation_dcf.json",
+     "path": "fair_value",
+     "fmt": "num"
+    },
+    {
+     "label": "its growth input",
+     "file": "valuation_dcf.json",
+     "path": "assumptions.growth_y1_5",
+     "fmt": "num"
+    },
+    {
+     "label": "Scenario fair value",
+     "file": "valuation_scenario.json",
+     "path": "fair_value",
+     "fmt": "num"
+    },
+    {
+     "label": "EPV per share",
+     "file": "valuation_epv.json",
+     "path": "epv_value_ps",
+     "fmt": "num"
+    },
+    {
+     "label": "RIM fair value",
+     "file": "valuation_rim.json",
+     "path": "fair_value",
+     "fmt": "num"
+    },
+    {
+     "label": "Reverse DCF implied growth",
+     "file": "valuation_reverse.json",
+     "path": "implied_fcf_growth_y1_5",
+     "fmt": "num"
+    }
+   ]
+  },
+  {
+   "title": "Quality and forensic",
+   "fields": [
+    {
+     "label": "Quality panel",
+     "file": "quality.json",
+     "path": "panel.quality_verdict",
+     "fmt": "text"
+    },
+    {
+     "label": "composite (0-2)",
+     "file": "quality.json",
+     "path": "panel.composite_score_0_2",
+     "fmt": "num"
+    },
+    {
+     "label": "Forensic gate",
+     "file": "forensic.json",
+     "path": "gate.verdict",
+     "fmt": "text"
+    },
+    {
+     "label": "Beneish M",
+     "file": "forensic.json",
+     "path": "beneish_m.m_score",
+     "fmt": "num"
+    },
+    {
+     "label": "Dechow F probability",
+     "file": "forensic.json",
+     "path": "dgls_f.probability",
+     "fmt": "num"
+    }
+   ]
+  },
+  {
+   "title": "Insider activity",
+   "file": "edgar.json",
+   "note": "Insider buying counts only open-market purchases (Form 4 code P) by officers and directors; grants, plan / DRIP purchases, exercises, 10% holders and 13D/13G filings are counted apart, and an issuer that files no Form 4 reads 'not available'",
+   "fields": [
+    {
+     "label": "Insider read",
+     "path": "insiders.label",
+     "fmt": "text"
+    },
+    {
+     "label": "Form 4 status",
+     "path": "insiders.form4_status",
+     "fmt": "text"
+    },
+    {
+     "label": "12m open-market insider buys",
+     "path": "insiders.window_12m.buy_count",
+     "fmt": "num"
+    },
+    {
+     "label": "sales",
+     "path": "insiders.window_12m.sell_count",
+     "fmt": "num"
+    },
+    {
+     "label": "net value",
+     "path": "insiders.window_12m.net_value",
+     "fmt": "big"
+    },
+    {
+     "label": "12m plan / DRIP purchases (not counted)",
+     "path": "insiders.by_class_12m.plan_purchase.count",
+     "fmt": "num"
+    },
+    {
+     "label": "grants (not counted)",
+     "path": "insiders.by_class_12m.grant_award.count",
+     "fmt": "num"
+    },
+    {
+     "label": "exercises (not counted)",
+     "path": "insiders.by_class_12m.option_exercise.count",
+     "fmt": "num"
+    },
+    {
+     "label": "10% holder trades (not counted)",
+     "path": "insiders.by_class_12m.holder_transaction.count",
+     "fmt": "num"
+    },
+    {
+     "label": "13D/13G filings 12m",
+     "path": "insiders.holder_filings_12m.count_12m",
+     "fmt": "num"
+    },
+    {
+     "label": "uncoded vendor notices 12m (not counted)",
+     "path": "insiders.uncoded_notices_12m.rows_12m",
+     "fmt": "num"
+    }
+   ]
+  },
+  {
+   "title": "Dividend",
+   "file": "dividend.json",
+   "fields": [
+    {
+     "label": "TTM dividend per share",
+     "path": "dividend.ttm_per_share",
+     "fmt": "num"
+    },
+    {
+     "label": "yield",
+     "path": "dividend.yield_pct",
+     "fmt": "pct"
+    },
+    {
+     "label": "last complete year DPS",
+     "path": "dividend.annual_dps_last_complete_year",
+     "fmt": "num"
+    },
+    {
+     "label": "3y DPS CAGR",
+     "path": "dividend.cagr.3y_pct",
+     "fmt": "pct"
+    },
+    {
+     "label": "payout vs EPS",
+     "path": "payout.payout_vs_eps",
+     "fmt": "num"
+    },
+    {
+     "label": "cut-risk verdict",
+     "path": "cut_risk.verdict",
+     "fmt": "text"
+    }
+   ]
+  },
+  {
+   "title": "Relative strength",
+   "file": "rs.json",
+   "fields": [
+    {
+     "label": "Benchmark",
+     "path": "sector_etf",
+     "fmt": "text"
+    },
+    {
+     "label": "relative 3m",
+     "path": "relative_return_pct.3m",
+     "fmt": "pct"
+    },
+    {
+     "label": "6m",
+     "path": "relative_return_pct.6m",
+     "fmt": "pct"
+    },
+    {
+     "label": "12m",
+     "path": "relative_return_pct.12m",
+     "fmt": "pct"
+    },
+    {
+     "label": "RS-line 1y percentile",
+     "path": "rs_line_percentile_1y",
+     "fmt": "num"
+    },
+    {
+     "label": "read",
+     "path": "read",
+     "fmt": "text"
+    }
+   ]
+  },
+  {
+   "title": "Positioning",
+   "fields": [
+    {
+     "label": "Short % of float",
+     "file": "crowding.json",
+     "path": "short.short_pct_float",
+     "fmt": "pct"
+    },
+    {
+     "label": "days to cover",
+     "file": "crowding.json",
+     "path": "short.days_to_cover",
+     "fmt": "num"
+    },
+    {
+     "label": "short trend",
+     "file": "crowding.json",
+     "path": "short.short_trend",
+     "fmt": "text"
+    },
+    {
+     "label": "1m residual return",
+     "file": "crowding.json",
+     "path": "residual_reversal.resid_reversal_1m_pct",
+     "fmt": "pct"
+    },
+    {
+     "label": "its z",
+     "file": "crowding.json",
+     "path": "residual_reversal.resid_reversal_z",
+     "fmt": "num"
+    },
+    {
+     "label": "Market sentiment percentile",
+     "file": "sentiment.json",
+     "path": "market.composite_sentiment_percentile",
+     "fmt": "num"
+    },
+    {
+     "label": "state",
+     "file": "sentiment.json",
+     "path": "market.state",
+     "fmt": "text"
+    }
+   ]
+  },
+  {
+   "title": "Base rate",
+   "file": "base_rates_check.json",
+   "fields": [
+    {
+     "label": "Growth the price implies",
+     "path": "assumed_growth_pct",
+     "fmt": "pct"
+    },
+    {
+     "label": "its cohort percentile",
+     "path": "assumption_percentile",
+     "fmt": "num"
+    },
+    {
+     "label": "cohort median",
+     "path": "cohort_distribution_pct.P50",
+     "fmt": "pct"
+    },
+    {
+     "label": "P90",
+     "path": "cohort_distribution_pct.P90",
+     "fmt": "pct"
+    },
+    {
+     "label": "size bucket",
+     "path": "size_bucket",
+     "fmt": "text"
+    }
+   ]
+  },
+  {
+   "title": "Macro",
+   "file": "macro.json",
+   "fields": [
+    {
+     "label": "Fed funds",
+     "path": "dashboard.fed_funds",
+     "fmt": "pct"
+    },
+    {
+     "label": "2y",
+     "path": "dashboard.ust_2y",
+     "fmt": "pct"
+    },
+    {
+     "label": "10y",
+     "path": "dashboard.ust_10y",
+     "fmt": "pct"
+    },
+    {
+     "label": "CPI y/y",
+     "path": "dashboard.cpi_yoy_pct",
+     "fmt": "pct"
+    },
+    {
+     "label": "core PCE y/y",
+     "path": "dashboard.core_pce_yoy_pct",
+     "fmt": "pct"
+    },
+    {
+     "label": "unemployment",
+     "path": "dashboard.unemployment",
+     "fmt": "pct"
+    },
+    {
+     "label": "HY OAS",
+     "path": "dashboard.hy_oas",
+     "fmt": "pct"
+    },
+    {
+     "label": "quadrant",
+     "path": "quadrant.quadrant",
+     "fmt": "text"
+    }
+   ]
+  }
+ ],
+ "peer_table": {
+  "title": "Peers",
+  "file": "valuation_comps.json",
+  "metrics": [
+   [
+    "forward P/E",
+    "pe_fwd"
+   ],
+   [
+    "EV/EBITDA",
+    "ev_ebitda"
+   ],
+   [
+    "P/S",
+    "ps"
+   ]
+  ]
+ },
+ "cio_slots": [
+  {
+   "title": "Reported results (primary source)",
+   "hint": "latest filing figures from sources/filing_facts.json, each with its quote; replaces stale vendor rows"
+  },
+  {
+   "title": "Events and news",
+   "hint": "dated facts from news_notes.md and events.json; no opinions, and no sell-side valuations or ratings"
+  },
+  {
+   "title": "Outside-view inputs",
+   "hint": "base rates and reference classes the seats will need"
+  },
+  {
+   "title": "Data notes",
+   "hint": "what the pack cannot show: missing series, currency or listing caveats, hand-picked peers, a fact line you dropped and why"
+  }
+ ]
+}

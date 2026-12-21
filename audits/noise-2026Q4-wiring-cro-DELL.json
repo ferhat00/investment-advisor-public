@@ -1,0 +1,66 @@
+{
+  "label": "cro, DELL, old vs new house view",
+  "runs": [
+    "2026-11-17-DELL-old",
+    "2026-11-17-DELL-new"
+  ],
+  "skipped": [],
+  "thresholds": {
+    "size_band_pp": 1.0,
+    "flip_band": 0.2
+  },
+  "seats": {
+    "cro": {
+      "stance": {
+        "2026-11-17-DELL-old": "NEUTRAL",
+        "2026-11-17-DELL-new": "NEUTRAL"
+      },
+      "stance_flip": false,
+      "overlay": {
+        "2026-11-17-DELL-old": "CONSTRAIN",
+        "2026-11-17-DELL-new": "CONSTRAIN"
+      },
+      "overlay_flip": false,
+      "flipped": false,
+      "sizing_pct_nav": {
+        "2026-11-17-DELL-old": 0,
+        "2026-11-17-DELL-new": 1.91
+      },
+      "sizing_range_pp": 1.91,
+      "p_thesis": {
+        "2026-11-17-DELL-old": null,
+        "2026-11-17-DELL-new": null
+      },
+      "p_thesis_range": null,
+      "fair_value": {
+        "2026-11-17-DELL-old": null,
+        "2026-11-17-DELL-new": null
+      },
+      "fair_value_rel_range_pct": null,
+      "conviction_range": 0
+    }
+  },
+  "committee": {
+    "seats_compared": 1,
+    "seats_flipped": 0,
+    "share_flipped": 0.0,
+    "median_p_thesis": {
+      "2026-11-17-DELL-old": null,
+      "2026-11-17-DELL-new": null
+    },
+    "median_p_thesis_range": null,
+    "median_fair_value": {
+      "2026-11-17-DELL-old": null,
+      "2026-11-17-DELL-new": null
+    },
+    "median_fair_value_rel_range_pct": null,
+    "size_pct_nav": {
+      "2026-11-17-DELL-old": 0.0,
+      "2026-11-17-DELL-new": 0.0
+    },
+    "size_range_pp": 0.0,
+    "seat_sizing_max_range_pp": 1.91,
+    "seat_sizing_widest": "cro"
+  },
+  "verdict": "noisy"
+}

@@ -1,0 +1,79 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "command": "if command -v python >/dev/null 2>&1; then python \"$CLAUDE_PROJECT_DIR/scripts/hooks/broker_guard.py\"; else python3 \"$CLAUDE_PROJECT_DIR/scripts/hooks/broker_guard.py\"; fi",
+            "timeout": 15,
+            "onFailure": "block",
+            "statusMessage": "Checking the broker read-only rule"
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "command": "if command -v python >/dev/null 2>&1; then python \"$CLAUDE_PROJECT_DIR/scripts/hooks/seat_write_guard.py\"; else python3 \"$CLAUDE_PROJECT_DIR/scripts/hooks/seat_write_guard.py\"; fi",
+            "timeout": 15,
+            "onFailure": "block",
+            "statusMessage": "Checking the seat write rule"
+          }
+        ]
+      },
+      {
+        "matcher": "Read|Grep|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "command": "if command -v python >/dev/null 2>&1; then python \"$CLAUDE_PROJECT_DIR/scripts/hooks/seat_read_guard.py\"; else python3 \"$CLAUDE_PROJECT_DIR/scripts/hooks/seat_read_guard.py\"; fi",
+            "timeout": 15,
+            "onFailure": "block",
+            "statusMessage": "Checking the round-1 isolation rule"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "mcp__.*__(get_account_trades|get_pa_performance_all_periods|get_account_positions|get_account_balances|get_account_summary)",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "command": "if command -v python >/dev/null 2>&1; then python \"$CLAUDE_PROJECT_DIR/scripts/hooks/broker_capture.py\"; else python3 \"$CLAUDE_PROJECT_DIR/scripts/hooks/broker_capture.py\"; fi",
+            "timeout": 30,
+            "statusMessage": "Saving the broker response"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "command": "if command -v python >/dev/null 2>&1; then python \"$CLAUDE_PROJECT_DIR/scripts/hooks/subagent_trace.py\"; else python3 \"$CLAUDE_PROJECT_DIR/scripts/hooks/subagent_trace.py\"; fi",
+            "timeout": 30,
+            "statusMessage": "Recording the run trace"
+          },
+          {
+            "type": "command",
+            "shell": "bash",
+            "command": "if command -v python >/dev/null 2>&1; then python \"$CLAUDE_PROJECT_DIR/scripts/hooks/seat_stop_lint.py\"; else python3 \"$CLAUDE_PROJECT_DIR/scripts/hooks/seat_stop_lint.py\"; fi",
+            "timeout": 30,
+            "statusMessage": "Linting the seat's report"
+          }
+        ]
+      }
+    ]
+  }
+}

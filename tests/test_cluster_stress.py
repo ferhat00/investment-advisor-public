@@ -1,0 +1,191 @@
+"""Offline tests for tools/cluster_stress.py (Euler expected-shortfall share) and tools/run_cost.py.
+
+No network: the pure core is fed a synthetic returns matrix whose answer is hand-computable.
+Run: python tests/test_cluster_stress.py
+"""
+import contextlib
+import io
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+
+import numpy as np
+import pandas as pd
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import cluster_stress as cs  # noqa: E402
+import pack_recipes  # noqa: E402
+import run_cost as rc  # noqa: E402
+
+FAILURES = []
+
+
+def check(name, ok, detail=""):
+    print(f"{'ok' if ok else 'FAIL':4s}  {name}  {detail}")
+    if not ok:
+        FAILURES.append(name)
+
+
+def near(a, b, tol=1e-6):
+    return a is not None and abs(a - b) <= tol
+
+
+def synthetic():
+    """20 days, A (cluster, 50% NAV), B (30% NAV), 20% cash. Two crash days:
+    day 3  A -10%, B -2%  -> R_p = -0.050 - 0.006 = -0.056
+    day 7  A  -6%, B -4%  -> R_p = -0.030 - 0.012 = -0.042
+    every other day A +1%, B 0 (R_p = +0.005). alpha 0.10 -> 2 tail days."""
+    a, b = np.full(20, 0.01), np.zeros(20)
+    a[3], b[3] = -0.10, -0.02
+    a[7], b[7] = -0.06, -0.04
+    return pd.DataFrame({"A": a, "B": b}, index=pd.bdate_range("2026-01-01", periods=20))
+
+
+def test_core():
+    df = synthetic()
+    r = cs.cluster_es_share(df, {"A": 0.5, "B": 0.3}, {"A"}, alpha=0.10, min_tail=2, min_days=20)
+    # ES_p = mean(-0.056, -0.042) = -0.049; A contributes 0.5 * mean(-0.10, -0.06) = -0.040 -> 40/49
+    check("ES: book 1-day ES is -4.9%", near(r["book_es_1d_pct"], -4.9, 1e-9), str(r["book_es_1d_pct"]))
+    check("ES: cluster share is 0.040 / 0.049 = 81.63%", near(r["es_share_pct"], 81.63, 1e-9), str(r["es_share_pct"]))
+    check("weights: 50% of NAV, 62.5% of invested", near(r["weight_pct_nav"], 50.0) and near(r["weight_pct_invested"], 62.5))
+    check("tail share exceeds weight: +19.13pp over invested weight", near(r["es_share_minus_weight_pp"], 19.13, 1e-9),
+          str(r["es_share_minus_weight_pp"]))
+    check("tail days and status ok", r["n_tail_days"] == 2 and r["n_days"] == 20 and r["status"] == "ok", str(r["gaps"]))
+    top = {t["ticker"]: t["es_contribution_share_pct"] for t in r["top_contributors"]}
+    check("contributions sum to 100% of ES (A 81.63 + B 18.37)", near(top["A"], 81.63) and near(top["B"], 18.37)
+          and near(sum(top.values()), 100.0, 0.02))
+    # volatility share by hand-free identity: whole book's shares sum to 100%
+    both = cs.cluster_es_share(df, {"A": 0.5, "B": 0.3}, {"A", "B"}, alpha=0.10, min_tail=2, min_days=20)
+    check("vol share of the whole book is 100% and tail share is 100%",
+          near(both["vol_share_pct"], 100.0, 0.02) and near(both["es_share_pct"], 100.0, 0.02))
+    w = pd.Series({"A": 0.5, "B": 0.3})
+    rp = df.mul(w, axis=1).sum(axis=1)
+    expect = 100 * 0.5 * np.cov(df["A"], rp)[0, 1] / rp.var()
+    check("vol share of A matches w*cov(r_A, R_p)/var(R_p)", near(r["vol_share_pct"], round(expect, 2), 0.011),
+          f"{r['vol_share_pct']} vs {expect:.2f}")
+
+    # pending names: counted on top of the cluster, reporting only
+    rp_ = cs.cluster_es_share(df, {"A": 0.5, "B": 0.3}, {"A"}, alpha=0.10, pending={"B"}, min_tail=2, min_days=20)
+    check("pending: share incl pending = 100% when B is the pending name", near(rp_["es_share_pct_incl_pending"], 100.0, 0.02)
+          and near(rp_["es_share_pct"], 81.63))
+
+    # degraded: too few tail days / too little history, numbers still returned
+    d = cs.cluster_es_share(df, {"A": 0.5, "B": 0.3}, {"A"}, alpha=0.10)
+    check("degraded: defaults (12 tail days, 250 days) flag a gap but still report", d["status"] == "degraded"
+          and any("tail days" in g for g in d["gaps"]) and any("days of history" in g for g in d["gaps"])
+          and d["es_share_pct"] is not None)
+
+    # missing holdings are reported with their weight, never dropped silently
+    m = cs.cluster_es_share(df, {"A": 0.5, "B": 0.3, "Z": 0.1}, {"A"}, alpha=0.10, min_tail=2, min_days=20)
+    check("missing: Z listed with 10% weight and a gap", m["missing"] == [{"ticker": "Z", "weight_pct_nav": 10.0}]
+          and any("without price history" in g for g in m["gaps"]) and near(m["weight_pct_invested"], round(100 * 0.5 / 0.9, 2), 0.01))
+
+    up = cs.cluster_es_share(pd.DataFrame({"A": np.full(20, 0.01)}), {"A": 1.0}, {"A"}, alpha=0.10, min_tail=2, min_days=20)
+    check("no losing days: no tail share, degraded", up["es_share_pct"] is None and up["status"] == "degraded")
+    empty = cs.cluster_es_share(pd.DataFrame(), {"A": 1.0}, {"A"})
+    check("empty history: degraded, A missing", empty["status"] == "degraded" and empty["missing"])
+
+    s = cs.read_sentence(r)
+    check("read: one plain sentence", s.startswith("AI cluster is 50.0% of NAV but 82% of the book's 10% worst-day loss")
+          and s.endswith("."), s)
+
+
+def test_recipes():
+    for rt in ("single-equity", "portfolio-action"):
+        jobs = {j.label: j for j in pack_recipes.recipe(rt)}
+        j = jobs.get("cluster_stress")
+        check(f"recipe {rt}: cluster_stress is an optional book-level job writing cluster_stress.json",
+              j is not None and j.optional and j.out == "cluster_stress.json" and "book" in j.needs
+              and "{book}" in j.argv, str(j))
+
+
+def test_run_cost():
+    tmp = tempfile.mkdtemp()
+    try:
+        def cli(*argv):
+            old = sys.argv
+            sys.argv = ["run_cost.py", *argv]
+            buf = io.StringIO()
+            try:
+                with contextlib.redirect_stdout(buf):
+                    rc.main()
+            finally:
+                sys.argv = old
+            return json.loads(buf.getvalue())
+
+        run = os.path.join(tmp, "2026-11-12-TEST")
+        os.makedirs(os.path.join(run, "reports"))
+        man = {"schema": 2, "run_id": "TEST", "status": "open", "roster": {"voting": ["a"]}}
+        mp = os.path.join(run, "run_manifest.json")
+        json.dump(man, open(mp, "w"), indent=2)
+        for n in range(3):
+            open(os.path.join(run, "reports", f"s{n}.md"), "w").write("x")
+
+        out = cli(run, "--wall-min", "42.5", "--tokens", "1200000")
+        c = out["cost"]
+        check("cost: seats defaulted from reports/ and says so", c["seats"] == 3 and c["seats_source"] == "counted reports/", str(c))
+        check("cost: given fields written, recorded_utc set", c["wall_time_min"] == 42.5 and c["tokens_total"] == 1200000
+              and c["recorded_utc"].endswith("Z"))
+        out = cli(run, "--seats", "9", "--models", "sonnet:7,opus:2", "--web-searches", "5", "--subagent-tokens", "800000")
+        c = out["cost"]
+        check("cost: --seats overrides; models parsed; earlier fields kept",
+              c["seats"] == 9 and c["seats_source"] == "--seats" and c["models"] == {"sonnet": 7, "opus": 2}
+              and c["web_searches"] == 5 and c["subagent_tokens"] == 800000 and c["tokens_total"] == 1200000)
+        disk = json.load(open(mp))
+        check("manifest: other content preserved", disk["run_id"] == "TEST" and disk["roster"] == {"voting": ["a"]}
+              and disk["status"] == "open" and disk["cost"]["seats"] == 9)
+        before = open(mp).read()
+        shown = cli(run, "--show")
+        check("--show prints the block and writes nothing", shown["cost"]["seats"] == 9 and open(mp).read() == before)
+        check("parse_models: malformed entry raises", _raises(lambda: rc.parse_models("sonnet")))
+
+        r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "run_cost.py"), os.path.join(tmp, "nope")],
+                           capture_output=True, text=True)
+        check("no manifest: clear JSON error, exit 1", r.returncode == 1 and "run_manifest.json" in json.loads(r.stdout)["error"])
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _raises(fn):
+    try:
+        fn()
+    except ValueError:
+        return True
+    return False
+
+
+def test_systemic_universe_from_book():
+    """systemic_tail pca --book must read portfolio_context.json `rows` (Yahoo symbols), not the
+    file's top-level keys (2026-11-17 PORTFOLIO run: the universe came back as AS_OF, NAV, ...)."""
+    import systemic_tail as st
+    from common import IBKR_YAHOO
+    check("IGLS maps to IGLS.L", IBKR_YAHOO.get("IGLS") == "IGLS.L", IBKR_YAHOO.get("IGLS"))
+    d = tempfile.mkdtemp()
+    try:
+        p = os.path.join(d, "portfolio_context.json")
+        with open(p, "w") as f:
+            json.dump({"as_of": "2026-11-17", "nav": 100.0, "rows": [
+                {"ticker": "RR.", "yahoo": "RR.L"}, {"ticker": "NVDA", "yahoo": "NVDA"}]}, f)
+        uni, src, errs = st._load_universe(p, None, None)
+        check("book rows -> yahoo universe", uni == ["RR.L", "NVDA"], str(uni))
+        check("book source named", src == "book:portfolio_context.json", src)
+        p2 = os.path.join(d, "norm.json")
+        with open(p2, "w") as f:
+            json.dump({"positions": [{"ticker": "AMZN"}]}, f)
+        uni2, _, _ = st._load_universe(p2, None, None)
+        check("positions wrapper still read", uni2 == ["AMZN"], str(uni2))
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
+if __name__ == "__main__":
+    test_core()
+    test_recipes()
+    test_run_cost()
+    test_systemic_universe_from_book()
+    print(f"\n{len(FAILURES)} failure(s)")
+    sys.exit(1 if FAILURES else 0)

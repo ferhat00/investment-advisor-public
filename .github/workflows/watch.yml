@@ -1,0 +1,89 @@
+name: Watch digest
+
+# The watcher. Every weekday morning tools/decision_review.py digest evaluates every OPEN decision
+# (decisions/ and the legacy log) against daily closes: Trigger lines that fired, Kill lines that
+# fired, levels within 3%, dated `event:` gates whose date has passed, entries past Review-by.
+# The digest goes to the job summary; when something NEW needs a look (fired / stop-hit / plan-cancel
+# / near / gate check due / unchecked level) it is also posted as a comment on ONE rolling issue, so
+# GitHub's own notification is the alert. "New" means since the previous business day (--since);
+# the Monday run passes no --since and is the full weekly roll-up. A level that could not be fetched
+# is "unchecked" (unmonitored): the issue is still commented, then the job is marked failed.
+# It reads Yahoo prices and the repo. It has no broker access and places nothing.
+on:
+  schedule:
+    - cron: "12 7 * * 1-5"   # weekdays 07:12 UTC, before the London open
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: watch-${{ github.workflow }}
+  cancel-in-progress: false
+
+env:
+  PYTHONIOENCODING: utf-8
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: write   # the rolling watch issue only
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.lock
+      - run: python -m pip install --upgrade pip
+      # pinned set, not the floors: see the header of requirements.lock
+      - run: pip install -r requirements.lock
+      - name: Build the digest
+        id: digest
+        run: |
+          # previous business day in UTC; Monday (full weekly roll-up) passes no --since
+          dow=$(date -u +%u)
+          since_args=()
+          case "$dow" in
+            1) ;;
+            6) since_args=(--since "$(date -u -d '1 day ago' +%F)") ;;
+            7) since_args=(--since "$(date -u -d '2 days ago' +%F)") ;;
+            *) since_args=(--since "$(date -u -d '1 day ago' +%F)") ;;
+          esac
+          rc=0
+          python tools/decision_review.py digest --events --fail-on-unchecked "${since_args[@]}" \
+            --out watch_digest.json --md watch_digest.md --max-lapsed 40 > /dev/null || rc=$?
+          if [ ! -s watch_digest.json ]; then
+            echo "digest did not run (exit $rc)"; exit "$rc"
+          fi
+          key=actionable_new
+          if [ "$dow" = "1" ]; then key=actionable; fi
+          echo "actionable=$(python -c "import json; print(json.load(open('watch_digest.json'))['actionable'])")" >> "$GITHUB_OUTPUT"
+          echo "notify=$(python -c "import json,sys; print(json.load(open('watch_digest.json'))[sys.argv[1]])" "$key")" >> "$GITHUB_OUTPUT"
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          cat watch_digest.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Comment on the rolling watch issue
+        if: ${{ steps.digest.outputs.notify != '0' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          LABEL: watch-digest
+          TITLE: "Watch digest: triggers, stops and gates needing a look"
+        run: |
+          gh label create "$LABEL" --color 0E8A16 \
+            --description "Opened by .github/workflows/watch.yml" 2>/dev/null || true
+          num=$(gh issue list --state open --label "$LABEL" --limit 50 --json number,title \
+                  --jq "map(select(.title == \"$TITLE\")) | .[0].number // empty")
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --body-file watch_digest.md
+          else
+            gh issue create --title "$TITLE" --label "$LABEL" --body-file watch_digest.md
+          fi
+      - name: Fail when a level could not be checked
+        if: ${{ always() && steps.digest.outputs.rc != '' && steps.digest.outputs.rc != '0' }}
+        run: |
+          echo "::error::watch digest has unchecked price levels (data fetch failed) - treat them as unmonitored; see the job summary"
+          exit 1

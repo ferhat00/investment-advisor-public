@@ -1,0 +1,139 @@
+{
+  "_doc": "Single source of truth for cluster membership and standing limits. tools/portfolio_context.py loads this file (and tools/limits_gate.py reads it through that module); agents/internal/cro.md cites it and must not restate the member lists. Change a membership or a limit HERE, in a PR, with the DEC id that decided it in `decided_by`. A ticker that is held but appears in no cluster and not in `unclassified_ok` is reported as unclassified by portfolio_context.py, so a new holding cannot slip past the cluster caps silently.",
+  "version": 3,
+  "limits_source": "DEC-20261020-083200 (owner decision via Firstmate, 2026-10-20)",
+  "ai_cluster": {
+    "key": "ai",
+    "decided_by": "DEC-20261020-083200; DEC-20261117-071158 (AMD)",
+    "excluded": {
+      "CRWD": "DEC-065: cyber is a tech-beta stacker, not an AI name"
+    },
+    "members": [
+      "AMD",
+      "AMZN",
+      "ASML",
+      "AVGO",
+      "BE",
+      "COHR",
+      "CRCL",
+      "CRWV",
+      "DELL",
+      "ENR",
+      "GLW",
+      "GOOGL",
+      "HY9H",
+      "INTC",
+      "IREN",
+      "META",
+      "MU",
+      "NBIS",
+      "NNND",
+      "NVDA",
+      "OKLO",
+      "SPCX",
+      "SU",
+      "TLN"
+    ]
+  },
+  "bullion": {
+    "decided_by": "DEC-022",
+    "members": [
+      "SGLN",
+      "IGLN",
+      "PHAU",
+      "SGLD",
+      "GLD",
+      "IAU"
+    ]
+  },
+  "clusters": {
+    "decided_by": "DECISION_LOG themes register; DEC-065 (cyber), DEC-119 (rates sleeve), CRO 2026-11-04 (1024); DEC-20261117-071158 (CSH2, HLN, ITKY, SEML); DEC-20261117-124234 (IGLS)",
+    "members": {
+      "005930": "memory_storage",
+      "1024": "china_internet",
+      "AEM": "gold",
+      "AZN": "pharma",
+      "BABA": "china_internet",
+      "BARC": "financials",
+      "COFF": "ag_enso",
+      "CRWD": "software_cyber",
+      "CSH2": "cash_equivalent",
+      "FCX": "copper",
+      "GRAB": "sea_internet",
+      "HLN": "defensive",
+      "IAG": "airlines",
+      "IBTM": "rates_duration",
+      "IGLS": "rates_duration",
+      "IGLT": "rates_duration",
+      "IONQ": "frontier_spec",
+      "ITKY": "em_etf",
+      "LAC": "lithium",
+      "LAR": "lithium",
+      "PLS": "lithium",
+      "RHM": "defence_industrial",
+      "RR.": "defence_industrial",
+      "RVMD": "biotech",
+      "SEML": "em_etf",
+      "SGLN": "gold",
+      "SNDK": "memory_storage",
+      "STX": "memory_storage",
+      "TMDX": "biotech",
+      "VKTX": "biotech",
+      "WDC": "memory_storage",
+      "WEAT": "ag_enso",
+      "ZEAL": "obesity_amylin"
+    }
+  },
+  "memory_basket": {
+    "decided_by": "DEC-20261020-083200",
+    "note": "overlay, not a primary cluster: members also sit in their primary cluster",
+    "members": [
+      "000660.KS",
+      "005930",
+      "005930.KS",
+      "HY9H",
+      "MU",
+      "SNDK",
+      "STX",
+      "WDC"
+    ]
+  },
+  "issuer_ccy": {
+    "1024": "HKD",
+    "AZN": "GBP",
+    "BABA": "HKD",
+    "HY9H": "KRW",
+    "NNND": "HKD"
+  },
+  "caps": {
+    "ai": 0.5,
+    "defence_industrial": 0.18,
+    "biotech": 0.07,
+    "lithium": 0.06,
+    "gold_sleeve": 0.15,
+    "single_name_hard": 0.2,
+    "single_name_convention": 0.1,
+    "memory_basket": 0.1,
+    "frontier_spec": 0.04,
+    "china_internet": 0.06
+  },
+  "floors": {
+    "ai": 0.1,
+    "gold_sleeve": 0.05
+  },
+  "cash_limits": {
+    "floor": 0.05,
+    "ceiling": 0.3
+  },
+  "gold_min_bullion": 0.65,
+  "pending": [],
+  "unclassified_ok": [
+    "UKT GOVT 0.875 Oct22'29 IBCID358589070"
+  ],
+  "unclassified_ok_reasons": {
+    "UKT GOVT 0.875 Oct22'29 IBCID358589070": {
+      "reason": "directly held 2029 gilt: named by the owner but given no cluster; whitelisted until placed",
+      "decided_by": "DEC-20261117-071158"
+    }
+  }
+}

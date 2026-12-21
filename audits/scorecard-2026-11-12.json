@@ -1,0 +1,8365 @@
+{
+ "asof": "2026-11-12",
+ "base_currency": "GBP",
+ "primary_benchmark": "VWRP.L",
+ "benchmarks": {
+  "VWRP.L": {
+   "VWRP.L": 1.0
+  },
+  "SPY": {
+   "SPY": 1.0
+  },
+  "60/40": {
+   "VWRP.L": 0.6,
+   "IGLT.L": 0.4
+  }
+ },
+ "aggregate": {
+  "resolved": 137,
+  "open_interim": 65,
+  "skipped": 31,
+  "directional_vs_benchmark": {
+   "VWRP.L": {
+    "hit_rate": {
+     "n": 65,
+     "mean": 0.5385,
+     "ci95": [
+      0.4154,
+      0.6615
+     ]
+    },
+    "mean_excess_pct": {
+     "n": 65,
+     "mean": -1.8526,
+     "ci95": [
+      -6.6944,
+      4.0016
+     ]
+    }
+   },
+   "SPY": {
+    "hit_rate": {
+     "n": 65,
+     "mean": 0.5538,
+     "ci95": [
+      0.4308,
+      0.6769
+     ]
+    },
+    "mean_excess_pct": {
+     "n": 65,
+     "mean": -1.9238,
+     "ci95": [
+      -6.781,
+      3.9613
+     ]
+    }
+   },
+   "60/40": {
+    "hit_rate": {
+     "n": 65,
+     "mean": 0.5692,
+     "ci95": [
+      0.4308,
+      0.6923
+     ]
+    },
+    "mean_excess_pct": {
+     "n": 65,
+     "mean": -1.9654,
+     "ci95": [
+      -6.8956,
+      4.0095
+     ]
+    }
+   }
+  },
+  "passive_index_regret": {
+   "n": 24,
+   "mean": -5.5029,
+   "ci95": [
+    -11.1726,
+    -0.6053
+   ],
+   "meaning": "mean GBP excess return of long-ish calls over VWRP.L; below zero means the index would have done better"
+  },
+  "by_stance": {
+   "AVOID": {
+    "hit_rate": {
+     "n": 3,
+     "mean": 0.6667,
+     "ci95": [
+      0.0,
+      1.0
+     ],
+     "note": "n<10: indicative only"
+    },
+    "mean_excess_pct": {
+     "n": 3,
+     "mean": -11.3033,
+     "ci95": [
+      -24.37,
+      6.01
+     ],
+     "note": "n<10: indicative only"
+    }
+   },
+   "BUY": {
+    "hit_rate": {
+     "n": 4,
+     "mean": 0.25,
+     "ci95": [
+      0.0,
+      0.75
+     ],
+     "note": "n<10: indicative only"
+    },
+    "mean_excess_pct": {
+     "n": 4,
+     "mean": -2.4725,
+     "ci95": [
+      -10.1225,
+      5.905
+     ],
+     "note": "n<10: indicative only"
+    }
+   },
+   "DE-RISK": {
+    "hit_rate": {
+     "n": 1,
+     "mean": 1.0,
+     "ci95": null,
+     "note": "n<10: indicative only"
+    },
+    "mean_excess_pct": {
+     "n": 1,
+     "mean": -3.35,
+     "ci95": null,
+     "note": "n<10: indicative only"
+    }
+   },
+   "EXIT": {
+    "hit_rate": {
+     "n": 3,
+     "mean": 0.6667,
+     "ci95": [
+      0.0,
+      1.0
+     ],
+     "note": "n<10: indicative only"
+    },
+    "mean_excess_pct": {
+     "n": 3,
+     "mean": -10.2033,
+     "ci95": [
+      -39.92,
+      10.3
+     ],
+     "note": "n<10: indicative only"
+    }
+   },
+   "HOLD": {
+    "hit_rate": {
+     "n": 20,
+     "mean": 0.4,
+     "ci95": [
+      0.2,
+      0.6
+     ]
+    },
+    "mean_excess_pct": {
+     "n": 20,
+     "mean": -6.109,
+     "ci95": [
+      -12.7994,
+      -0.4318
+     ]
+    }
+   },
+   "PASS": {
+    "hit_rate": {
+     "n": 26,
+     "mean": 0.6538,
+     "ci95": [
+      0.4615,
+      0.8462
+     ]
+    },
+    "mean_excess_pct": {
+     "n": 26,
+     "mean": 2.7531,
+     "ci95": [
+      -7.2693,
+      14.7443
+     ]
+    }
+   },
+   "SELL": {
+    "hit_rate": {
+     "n": 3,
+     "mean": 0.3333,
+     "ci95": [
+      0.0,
+      1.0
+     ],
+     "note": "n<10: indicative only"
+    },
+    "mean_excess_pct": {
+     "n": 3,
+     "mean": 7.6867,
+     "ci95": [
+      -2.53,
+      18.52
+     ],
+     "note": "n<10: indicative only"
+    }
+   },
+   "TRIM": {
+    "hit_rate": {
+     "n": 5,
+     "mean": 0.6,
+     "ci95": [
+      0.2,
+      1.0
+     ],
+     "note": "n<10: indicative only"
+    },
+    "mean_excess_pct": {
+     "n": 5,
+     "mean": -3.024,
+     "ci95": [
+      -11.3334,
+      4.1756
+     ],
+     "note": "n<10: indicative only"
+    }
+   }
+  },
+  "brier": {
+   "n": 0,
+   "mean": null,
+   "ci95": null,
+   "note": "n<10: indicative only",
+   "no_skill": 0.25,
+   "reliability": []
+  },
+  "scenarios": {
+   "n": 0,
+   "mean": null,
+   "ci95": null,
+   "note": "n<10: indicative only",
+   "mean_no_skill": null,
+   "realised_counts": {}
+  },
+  "fair_value_band": {
+   "n": 0,
+   "mean": null,
+   "ci95": null,
+   "note": "n<10: indicative only",
+   "coverage": null,
+   "nominal_coverage": 0.5
+  },
+  "wait_for": {
+   "n": 13,
+   "fill_rate": 0.385,
+   "parsed_from_prose": 13,
+   "waiting_gain_pct": {
+    "n": 13,
+    "mean": 4.4885,
+    "ci95": [
+     0.5628,
+     10.2621
+    ],
+    "meaning": "wait-path return minus buy-at-reference return, GBP; below zero means waiting cost money"
+   },
+   "fill_brier": {
+    "n": 0,
+    "mean": null,
+    "ci95": null,
+    "note": "n<10: indicative only"
+   }
+  }
+ },
+ "by_seat": {},
+ "entries": [
+  {
+   "id": "DEC-20261111-105908",
+   "date": "2026-11-11",
+   "tickers": "ENR.DE",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2027-02-12",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-11-11",
+    "2026-11-12"
+   ],
+   "return_gbp_pct": 0.26,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -0.22,
+     "excess_pct": 0.48,
+     "right": null
+    },
+    "SPY": {
+     "gap": "no GBP price window"
+    },
+    "60/40": {
+     "return_gbp_pct": -0.09,
+     "excess_pct": 0.35,
+     "right": null
+    }
+   },
+   "excess_pct": 0.48,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "filled": false,
+    "first_fill": null,
+    "levels": [
+     "ENR.DE close <= 122 EUR",
+     "ENR.DE close <= 105 EUR"
+    ],
+    "parsed_from_prose": true,
+    "buy_now_return_gbp_pct": 0.26,
+    "wait_return_gbp_pct": 0.0,
+    "waiting_gain_pct": -0.26
+   }
+  },
+  {
+   "id": "DEC-20261111-095526",
+   "date": "2026-11-11",
+   "tickers": "CBRS",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-11-17",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "status": "skipped",
+   "gap": "no GBP price window for CBRS"
+  },
+  {
+   "id": "DEC-20261111-082739",
+   "date": "2026-11-11",
+   "tickers": "CRWV",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-11-18",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "status": "skipped",
+   "gap": "no GBP price window for CRWV"
+  },
+  {
+   "id": "DEC-20261110-162632",
+   "date": "2026-11-10",
+   "tickers": "MU",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-12-24",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-11-10",
+    "2026-11-11"
+   ],
+   "return_gbp_pct": 12.58,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 1.48,
+     "excess_pct": 11.09,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 1.95,
+     "excess_pct": 10.63,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 0.89,
+     "excess_pct": 11.69,
+     "right": null
+    }
+   },
+   "excess_pct": 11.09,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-20261109-113411",
+   "date": "2026-11-09",
+   "tickers": "ANTO.L",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2027-01-29",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-11-09",
+    "2026-11-12"
+   ],
+   "return_gbp_pct": -1.75,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 1.89,
+     "excess_pct": -3.65,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 2.28,
+     "excess_pct": -4.03,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 0.92,
+     "excess_pct": -2.67,
+     "right": null
+    }
+   },
+   "excess_pct": -3.65,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "filled": false,
+    "first_fill": null,
+    "levels": [
+     "ANTO.L close <= 2800 GBp"
+    ],
+    "parsed_from_prose": true,
+    "buy_now_return_gbp_pct": -1.75,
+    "wait_return_gbp_pct": 0.0,
+    "waiting_gain_pct": 1.75
+   }
+  },
+  {
+   "id": "DEC-20261106-170233",
+   "date": "2026-11-06",
+   "tickers": "GOOGL",
+   "stance": "HOLD",
+   "type": "thesis",
+   "horizon_end": "2027-02-15",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-11-06",
+    "2026-11-11"
+   ],
+   "return_gbp_pct": 3.77,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 2.92,
+     "excess_pct": 0.85,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": 4.07,
+     "excess_pct": -0.29,
+     "right": false
+    },
+    "60/40": {
+     "return_gbp_pct": 1.64,
+     "excess_pct": 2.13,
+     "right": true
+    }
+   },
+   "excess_pct": 0.85,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261106-111150",
+   "date": "2026-11-06",
+   "tickers": "CRWV",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-11-19",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-11-06",
+    "2026-11-11"
+   ],
+   "return_gbp_pct": 31.9,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 2.92,
+     "excess_pct": 28.98,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 4.07,
+     "excess_pct": 27.83,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 1.64,
+     "excess_pct": 30.26,
+     "right": null
+    }
+   },
+   "excess_pct": 28.98,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-20261106-073405",
+   "date": "2026-11-06",
+   "tickers": "LAC",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-11-27",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-11-06",
+    "2026-11-11"
+   ],
+   "return_gbp_pct": -13.9,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 2.92,
+     "excess_pct": -16.82,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 4.07,
+     "excess_pct": -17.97,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 1.64,
+     "excess_pct": -15.54,
+     "right": null
+    }
+   },
+   "excess_pct": -16.82,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "filled": false,
+    "first_fill": null,
+    "levels": [
+     "LAC close <= 1.3 USD"
+    ],
+    "parsed_from_prose": true,
+    "buy_now_return_gbp_pct": -13.9,
+    "wait_return_gbp_pct": 0.0,
+    "waiting_gain_pct": 13.9
+   }
+  },
+  {
+   "id": "DEC-20261105-210223",
+   "date": "2026-11-05",
+   "tickers": "FCX",
+   "stance": "HOLD",
+   "type": "thesis",
+   "horizon_end": "2026-12-15",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-11-05",
+    "2026-11-11"
+   ],
+   "return_gbp_pct": 8.82,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 3.28,
+     "excess_pct": 5.54,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": 5.14,
+     "excess_pct": 3.68,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": 1.77,
+     "excess_pct": 7.05,
+     "right": true
+    }
+   },
+   "excess_pct": 5.54,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261105-203303",
+   "date": "2026-11-05",
+   "tickers": "NBIS",
+   "stance": "HOLD",
+   "type": "thesis",
+   "horizon_end": "2026-11-19",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-11-05",
+    "2026-11-11"
+   ],
+   "return_gbp_pct": 30.35,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 3.28,
+     "excess_pct": 27.07,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": 5.14,
+     "excess_pct": 25.21,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": 1.77,
+     "excess_pct": 28.58,
+     "right": true
+    }
+   },
+   "excess_pct": 27.07,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261105-191900",
+   "date": "2026-11-05",
+   "tickers": "SPCX",
+   "stance": "EXIT",
+   "type": "thesis",
+   "horizon_end": "2026-12-10",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-11-05",
+    "2026-11-11"
+   ],
+   "return_gbp_pct": 14.66,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 3.28,
+     "excess_pct": 11.38,
+     "right": false
+    },
+    "SPY": {
+     "return_gbp_pct": 5.14,
+     "excess_pct": 9.52,
+     "right": false
+    },
+    "60/40": {
+     "return_gbp_pct": 1.77,
+     "excess_pct": 12.89,
+     "right": false
+    }
+   },
+   "excess_pct": 11.38,
+   "right": false,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261105-184413",
+   "date": "2026-11-05",
+   "tickers": "BE",
+   "stance": "HOLD",
+   "type": "thesis",
+   "horizon_end": "2026-11-13",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-11-05",
+    "2026-11-11"
+   ],
+   "return_gbp_pct": 26.83,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 3.28,
+     "excess_pct": 23.55,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": 5.14,
+     "excess_pct": 21.69,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": 1.77,
+     "excess_pct": 25.06,
+     "right": true
+    }
+   },
+   "excess_pct": 23.55,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261105-183917",
+   "date": "2026-11-05",
+   "tickers": "RHM.DE",
+   "stance": "HOLD",
+   "type": "thesis",
+   "horizon_end": "2026-12-10",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-11-05",
+    "2026-11-12"
+   ],
+   "return_gbp_pct": -5.46,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 3.28,
+     "excess_pct": -8.74,
+     "right": false
+    },
+    "SPY": {
+     "return_gbp_pct": 5.14,
+     "excess_pct": -10.6,
+     "right": false
+    },
+    "60/40": {
+     "return_gbp_pct": 1.77,
+     "excess_pct": -7.23,
+     "right": false
+    }
+   },
+   "excess_pct": -8.74,
+   "right": false,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261105-182801",
+   "date": "2026-11-05",
+   "tickers": "SNOW",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-12-03",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-11-05",
+    "2026-11-11"
+   ],
+   "return_gbp_pct": 13.35,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 3.28,
+     "excess_pct": 10.07,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 5.14,
+     "excess_pct": 8.21,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 1.77,
+     "excess_pct": 11.58,
+     "right": null
+    }
+   },
+   "excess_pct": 10.07,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-20261105-173529",
+   "date": "2026-11-05",
+   "tickers": "BOOK",
+   "stance": "DE-RISK",
+   "type": "thesis",
+   "status": "skipped",
+   "gap": "no price-scorable ticker (process or book-level entry)"
+  },
+  {
+   "id": "DEC-20261105-111740",
+   "date": "2026-11-05",
+   "tickers": "SU.PA",
+   "stance": "HOLD",
+   "type": "thesis",
+   "horizon_end": "2027-02-19",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-11-05",
+    "2026-11-12"
+   ],
+   "return_gbp_pct": 7.32,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 3.28,
+     "excess_pct": 4.04,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": 5.14,
+     "excess_pct": 2.18,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": 1.77,
+     "excess_pct": 5.55,
+     "right": true
+    }
+   },
+   "excess_pct": 4.04,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261104-152753",
+   "date": "2026-11-04",
+   "tickers": "1211.HK",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2027-03-31",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-11-04",
+    "2026-11-12"
+   ],
+   "return_gbp_pct": -5.14,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 0.61,
+     "excess_pct": -5.75,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 0.66,
+     "excess_pct": -5.8,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 0.21,
+     "excess_pct": -5.35,
+     "right": null
+    }
+   },
+   "excess_pct": -5.75,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "filled": false,
+    "first_fill": null,
+    "levels": [
+     "1211.HK close <= 59 HKD"
+    ],
+    "parsed_from_prose": true,
+    "buy_now_return_gbp_pct": -5.14,
+    "wait_return_gbp_pct": 0.0,
+    "waiting_gain_pct": 5.14
+   }
+  },
+  {
+   "id": "DEC-20261104-125725",
+   "date": "2026-11-04",
+   "tickers": "0981.HK",
+   "stance": "WATCH",
+   "type": "thesis",
+   "horizon_end": "2026-11-13",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-11-04",
+    "2026-11-12"
+   ],
+   "return_gbp_pct": 6.56,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 0.61,
+     "excess_pct": 5.95,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 0.66,
+     "excess_pct": 5.9,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 0.21,
+     "excess_pct": 6.35,
+     "right": null
+    }
+   },
+   "excess_pct": 5.95,
+   "right": null,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261104-125723",
+   "date": "2026-11-04",
+   "tickers": "9988.HK, BABA",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-11-25",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": 2,
+   "score_window": [
+    "2026-11-04",
+    "2026-11-12"
+   ],
+   "return_gbp_pct": -3.69,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 0.61,
+     "excess_pct": -4.3,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 0.66,
+     "excess_pct": -4.35,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 0.21,
+     "excess_pct": -3.9,
+     "right": null
+    }
+   },
+   "excess_pct": -4.3,
+   "right": null,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261104-125721",
+   "date": "2026-11-04",
+   "tickers": "1024.HK",
+   "stance": "BUY",
+   "type": "thesis",
+   "horizon_end": "2026-11-25",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-11-04",
+    "2026-11-12"
+   ],
+   "return_gbp_pct": -1.59,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 0.61,
+     "excess_pct": -2.2,
+     "right": false
+    },
+    "SPY": {
+     "return_gbp_pct": 0.66,
+     "excess_pct": -2.25,
+     "right": false
+    },
+    "60/40": {
+     "return_gbp_pct": 0.21,
+     "excess_pct": -1.8,
+     "right": false
+    }
+   },
+   "excess_pct": -2.2,
+   "right": false,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261104-125720",
+   "date": "2026-11-04",
+   "tickers": "0700.HK, NNND",
+   "stance": "ADD",
+   "type": "thesis",
+   "horizon_end": "2026-11-19",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-11-04",
+    "2026-11-12"
+   ],
+   "return_gbp_pct": 0.82,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 0.61,
+     "excess_pct": 0.21,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": 0.66,
+     "excess_pct": 0.16,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": 0.21,
+     "excess_pct": 0.61,
+     "right": true
+    }
+   },
+   "excess_pct": 0.21,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261104-125718",
+   "date": "2026-11-04",
+   "tickers": "0700.HK, 1024.HK, 9988.HK, 9888.HK, 0981.HK, 1810.HK, 0992.HK, 3896.HK, 0100.HK, 2513.HK, 1347.HK, 9660.HK, 688256.SS, 688041.SS, 002371.SZ, CTCE",
+   "stance": "BUY",
+   "type": "theme",
+   "horizon_end": "2026-11-25",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "gap": "no GBP price window for CTCE",
+   "basket_n": 15,
+   "score_window": [
+    "2026-11-04",
+    "2026-11-12"
+   ],
+   "return_gbp_pct": 3.75,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 0.61,
+     "excess_pct": 3.14,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": 0.66,
+     "excess_pct": 3.09,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": 0.21,
+     "excess_pct": 3.54,
+     "right": true
+    }
+   },
+   "excess_pct": 3.14,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261103-114723",
+   "date": "2026-11-03",
+   "tickers": "MRVL",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-12-02",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-11-03",
+    "2026-11-11"
+   ],
+   "return_gbp_pct": -0.6,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 1.6,
+     "excess_pct": -2.2,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 2.0,
+     "excess_pct": -2.6,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 1.08,
+     "excess_pct": -1.69,
+     "right": null
+    }
+   },
+   "excess_pct": -2.2,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "filled": true,
+    "first_fill": "2026-11-03",
+    "levels": [
+     "MRVL close <= 150 USD",
+     "MRVL close <= 185 USD"
+    ],
+    "parsed_from_prose": true,
+    "buy_now_return_gbp_pct": -0.6,
+    "wait_return_gbp_pct": -0.6,
+    "waiting_gain_pct": 0.0
+   }
+  },
+  {
+   "id": "DEC-20261103-091229",
+   "date": "2026-11-03",
+   "tickers": "CAF.MC,ALO.PA,SRAIL.SW",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-11-17",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": 3,
+   "score_window": [
+    "2026-11-03",
+    "2026-11-12"
+   ],
+   "return_gbp_pct": -5.32,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 1.6,
+     "excess_pct": -6.92,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 2.0,
+     "excess_pct": -7.32,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 1.08,
+     "excess_pct": -6.41,
+     "right": null
+    }
+   },
+   "excess_pct": -6.92,
+   "right": null,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261101-144839",
+   "date": "2026-11-01",
+   "tickers": "OKLO",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-11-09",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-30",
+    "2026-11-09"
+   ],
+   "return_gbp_pct": 5.85,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -0.63,
+     "excess_pct": 6.48,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -0.82,
+     "excess_pct": 6.67,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 0.09,
+     "excess_pct": 5.76,
+     "right": null
+    }
+   },
+   "excess_pct": 6.48,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "filled": true,
+    "first_fill": "2026-11-05",
+    "levels": [
+     "OKLO close <= 19.5 USD",
+     "OKLO close <= 16 USD"
+    ],
+    "parsed_from_prose": true,
+    "buy_now_return_gbp_pct": 5.85,
+    "wait_return_gbp_pct": 39.94,
+    "waiting_gain_pct": 34.09
+   }
+  },
+  {
+   "id": "DEC-20261101-142210",
+   "date": "2026-11-01",
+   "tickers": "HLN.L",
+   "stance": "BUY",
+   "type": "thesis",
+   "horizon_end": "2027-02-25",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-30",
+    "2026-11-12"
+   ],
+   "return_gbp_pct": 7.4,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 1.25,
+     "excess_pct": 6.14,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": 1.44,
+     "excess_pct": 5.95,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": 1.0,
+     "excess_pct": 6.39,
+     "right": true
+    }
+   },
+   "excess_pct": 6.14,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261101-125441",
+   "date": "2026-11-01",
+   "tickers": "3750.HK",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2027-02-01",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-30",
+    "2026-11-12"
+   ],
+   "return_gbp_pct": 11.37,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 1.25,
+     "excess_pct": 10.11,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 1.44,
+     "excess_pct": 9.92,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 1.0,
+     "excess_pct": 10.37,
+     "right": null
+    }
+   },
+   "excess_pct": 10.11,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "filled": false,
+    "first_fill": null,
+    "levels": [
+     "3750.HK close <= 313 HKD"
+    ],
+    "parsed_from_prose": true,
+    "buy_now_return_gbp_pct": 11.37,
+    "wait_return_gbp_pct": 0.0,
+    "waiting_gain_pct": -11.37
+   }
+  },
+  {
+   "id": "DEC-20261101-094719",
+   "date": "2026-11-01",
+   "tickers": "PLS.AX",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-11-30",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-30",
+    "2026-11-12"
+   ],
+   "return_gbp_pct": 5.68,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 1.25,
+     "excess_pct": 4.43,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 1.44,
+     "excess_pct": 4.24,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 1.0,
+     "excess_pct": 4.68,
+     "right": null
+    }
+   },
+   "excess_pct": 4.43,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "filled": false,
+    "first_fill": null,
+    "levels": [
+     "PLS.AX close <= 2.1 AUD",
+     "PLS.AX close <= 1.7 AUD"
+    ],
+    "parsed_from_prose": true,
+    "buy_now_return_gbp_pct": 5.68,
+    "wait_return_gbp_pct": 0.0,
+    "waiting_gain_pct": -5.68
+   }
+  },
+  {
+   "id": "DEC-20261101-093452",
+   "date": "2026-11-01",
+   "tickers": "OSCR",
+   "stance": "AVOID",
+   "type": "thesis",
+   "horizon_end": "2026-11-09",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-30",
+    "2026-11-09"
+   ],
+   "return_gbp_pct": 5.39,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -0.63,
+     "excess_pct": 6.01,
+     "right": false
+    },
+    "SPY": {
+     "return_gbp_pct": -0.82,
+     "excess_pct": 6.2,
+     "right": false
+    },
+    "60/40": {
+     "return_gbp_pct": 0.09,
+     "excess_pct": 5.29,
+     "right": false
+    }
+   },
+   "excess_pct": 6.01,
+   "right": false,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261101-093451",
+   "date": "2026-11-01",
+   "tickers": "MOH",
+   "stance": "AVOID",
+   "type": "thesis",
+   "horizon_end": "2027-01-28",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-30",
+    "2026-11-11"
+   ],
+   "return_gbp_pct": 3.1,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 1.25,
+     "excess_pct": 1.85,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": 1.44,
+     "excess_pct": 1.66,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": 1.0,
+     "excess_pct": 2.1,
+     "right": false
+    }
+   },
+   "excess_pct": 1.85,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261101-093449",
+   "date": "2026-11-01",
+   "tickers": "CNC",
+   "stance": "WATCH",
+   "type": "thesis",
+   "horizon_end": "2027-01-28",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-30",
+    "2026-11-11"
+   ],
+   "return_gbp_pct": 3.89,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 1.25,
+     "excess_pct": 2.64,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 1.44,
+     "excess_pct": 2.45,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 1.0,
+     "excess_pct": 2.89,
+     "right": null
+    }
+   },
+   "excess_pct": 2.64,
+   "right": null,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261101-093447",
+   "date": "2026-11-01",
+   "tickers": "HUM",
+   "stance": "PASS",
+   "type": "thesis",
+   "horizon_end": "2026-11-09",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-30",
+    "2026-11-09"
+   ],
+   "return_gbp_pct": 1.68,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -0.63,
+     "excess_pct": 2.3,
+     "right": false
+    },
+    "SPY": {
+     "return_gbp_pct": -0.82,
+     "excess_pct": 2.49,
+     "right": false
+    },
+    "60/40": {
+     "return_gbp_pct": 0.09,
+     "excess_pct": 1.59,
+     "right": true
+    }
+   },
+   "excess_pct": 2.3,
+   "right": false,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261101-093445",
+   "date": "2026-11-01",
+   "tickers": "CVS",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-11-09",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-30",
+    "2026-11-09"
+   ],
+   "return_gbp_pct": -5.93,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -0.63,
+     "excess_pct": -5.31,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -0.82,
+     "excess_pct": -5.12,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 0.09,
+     "excess_pct": -6.03,
+     "right": null
+    }
+   },
+   "excess_pct": -5.31,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "filled": true,
+    "first_fill": "2026-11-02",
+    "levels": [
+     "CVS close <= 92 USD"
+    ],
+    "parsed_from_prose": true,
+    "buy_now_return_gbp_pct": -5.93,
+    "wait_return_gbp_pct": -3.91,
+    "waiting_gain_pct": 2.02
+   }
+  },
+  {
+   "id": "DEC-20261101-093444",
+   "date": "2026-11-01",
+   "tickers": "UNH",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2027-01-12",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-30",
+    "2026-11-11"
+   ],
+   "return_gbp_pct": -0.1,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 1.25,
+     "excess_pct": -1.35,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 1.44,
+     "excess_pct": -1.55,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 1.0,
+     "excess_pct": -1.1,
+     "right": null
+    }
+   },
+   "excess_pct": -1.35,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "filled": false,
+    "first_fill": null,
+    "levels": [
+     "UNH close <= 385 USD"
+    ],
+    "parsed_from_prose": true,
+    "buy_now_return_gbp_pct": -0.1,
+    "wait_return_gbp_pct": 0.0,
+    "waiting_gain_pct": 0.1
+   }
+  },
+  {
+   "id": "DEC-20261101-093442",
+   "date": "2026-11-01",
+   "tickers": "ELV",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-11-09",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-30",
+    "2026-11-09"
+   ],
+   "return_gbp_pct": -0.85,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -0.63,
+     "excess_pct": -0.22,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -0.82,
+     "excess_pct": -0.03,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 0.09,
+     "excess_pct": -0.94,
+     "right": null
+    }
+   },
+   "excess_pct": -0.22,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "filled": true,
+    "first_fill": "2026-11-02",
+    "levels": [
+     "ELV close <= 405 USD",
+     "ELV close <= 420 USD"
+    ],
+    "parsed_from_prose": true,
+    "buy_now_return_gbp_pct": -0.85,
+    "wait_return_gbp_pct": 0.88,
+    "waiting_gain_pct": 1.73
+   }
+  },
+  {
+   "id": "DEC-20261101-093440",
+   "date": "2026-11-01",
+   "tickers": "CI",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-11-09",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-30",
+    "2026-11-09"
+   ],
+   "return_gbp_pct": -1.3,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -0.63,
+     "excess_pct": -0.67,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -0.82,
+     "excess_pct": -0.48,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 0.09,
+     "excess_pct": -1.39,
+     "right": null
+    }
+   },
+   "excess_pct": -0.67,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "filled": true,
+    "first_fill": "2026-11-02",
+    "levels": [
+     "CI close <= 300 USD",
+     "CI close <= 315 USD"
+    ],
+    "parsed_from_prose": true,
+    "buy_now_return_gbp_pct": -1.3,
+    "wait_return_gbp_pct": -0.1,
+    "waiting_gain_pct": 1.2
+   }
+  },
+  {
+   "id": "DEC-20261101-093410",
+   "date": "2026-11-01",
+   "tickers": "CI,ELV,UNH,CVS,HUM,CNC,MOH,OSCR",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-11-17",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": 8,
+   "score_window": [
+    "2026-10-30",
+    "2026-11-11"
+   ],
+   "return_gbp_pct": 3.43,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 1.25,
+     "excess_pct": 2.18,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 1.44,
+     "excess_pct": 1.99,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 1.0,
+     "excess_pct": 2.43,
+     "right": null
+    }
+   },
+   "excess_pct": 2.18,
+   "right": null,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261030-150557",
+   "date": "2026-10-30",
+   "tickers": "GC=F,SGLN.L",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-12-18",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": 2,
+   "score_window": [
+    "2026-10-30",
+    "2026-11-12"
+   ],
+   "return_gbp_pct": 2.2,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 1.25,
+     "excess_pct": 0.95,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 1.44,
+     "excess_pct": 0.76,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 1.0,
+     "excess_pct": 1.2,
+     "right": null
+    }
+   },
+   "excess_pct": 0.95,
+   "right": null,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261030-142718",
+   "date": "2026-10-30",
+   "tickers": "IREN,IBTM,SPCX,INTC,GOOGL",
+   "stance": "DE-RISK",
+   "type": "thesis",
+   "horizon_end": "2026-11-17",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": 5,
+   "score_window": [
+    "2026-10-30",
+    "2026-11-11"
+   ],
+   "return_gbp_pct": -1.02,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 1.25,
+     "excess_pct": -2.27,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": 1.44,
+     "excess_pct": -2.46,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": 1.0,
+     "excess_pct": -2.02,
+     "right": true
+    }
+   },
+   "excess_pct": -2.27,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261030-052814",
+   "date": "2026-10-30",
+   "tickers": "LNG",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2027-01-29",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-30",
+    "2026-11-11"
+   ],
+   "return_gbp_pct": -6.78,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 1.25,
+     "excess_pct": -8.03,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 1.44,
+     "excess_pct": -8.22,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 1.0,
+     "excess_pct": -7.78,
+     "right": null
+    }
+   },
+   "excess_pct": -8.03,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "filled": true,
+    "first_fill": "2026-11-05",
+    "levels": [
+     "LNG close <= 290 USD",
+     "LNG close <= 275 USD",
+     "LNG close <= 262 USD"
+    ],
+    "parsed_from_prose": true,
+    "buy_now_return_gbp_pct": -6.78,
+    "wait_return_gbp_pct": 10.73,
+    "waiting_gain_pct": 17.5
+   }
+  },
+  {
+   "id": "DEC-20261030-051522",
+   "date": "2026-10-30",
+   "tickers": "NOW",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2027-01-29",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-30",
+    "2026-11-11"
+   ],
+   "return_gbp_pct": -1.37,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 1.25,
+     "excess_pct": -2.62,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 1.44,
+     "excess_pct": -2.81,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 1.0,
+     "excess_pct": -2.37,
+     "right": null
+    }
+   },
+   "excess_pct": -2.62,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "filled": true,
+    "first_fill": "2026-11-10",
+    "levels": [
+     "NOW close <= 100 USD"
+    ],
+    "parsed_from_prose": true,
+    "buy_now_return_gbp_pct": -1.37,
+    "wait_return_gbp_pct": 3.8,
+    "waiting_gain_pct": 5.17
+   }
+  },
+  {
+   "id": "DEC-20261029-211930",
+   "date": "2026-10-29",
+   "tickers": "AMZN",
+   "stance": "HOLD",
+   "type": "thesis",
+   "horizon_end": "2026-11-13",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-29",
+    "2026-11-11"
+   ],
+   "return_gbp_pct": 10.1,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -0.5,
+     "excess_pct": 10.6,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": -0.41,
+     "excess_pct": 10.51,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": -0.07,
+     "excess_pct": 10.18,
+     "right": true
+    }
+   },
+   "excess_pct": 10.6,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261029-205154",
+   "date": "2026-10-29",
+   "tickers": "INTC",
+   "stance": "EXIT",
+   "type": "thesis",
+   "horizon_end": "2026-11-05",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-29",
+    "2026-11-05"
+   ],
+   "return_gbp_pct": -43.58,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -3.66,
+     "excess_pct": -39.92,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": -5.27,
+     "excess_pct": -38.3,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": -1.77,
+     "excess_pct": -41.81,
+     "right": true
+    }
+   },
+   "excess_pct": -39.92,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261029-075444",
+   "date": "2026-10-29",
+   "tickers": "MSFT",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2027-01-29",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-29",
+    "2026-11-11"
+   ],
+   "return_gbp_pct": -0.87,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -0.5,
+     "excess_pct": -0.37,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -0.41,
+     "excess_pct": -0.46,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -0.07,
+     "excess_pct": -0.8,
+     "right": null
+    }
+   },
+   "excess_pct": -0.37,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "filled": false,
+    "first_fill": null,
+    "levels": [
+     "MSFT close <= 465 USD",
+     "MSFT close <= 435 USD"
+    ],
+    "parsed_from_prose": true,
+    "buy_now_return_gbp_pct": -0.87,
+    "wait_return_gbp_pct": 0.0,
+    "waiting_gain_pct": 0.87
+   }
+  },
+  {
+   "id": "DEC-20261029-073447",
+   "date": "2026-10-29",
+   "tickers": "GOOGL",
+   "stance": "HOLD",
+   "type": "thesis",
+   "outcome_state": "superseded",
+   "horizon_end": "2026-11-06",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-29",
+    "2026-11-06"
+   ],
+   "return_gbp_pct": 0.48,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -3.32,
+     "excess_pct": 3.8,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": -4.3,
+     "excess_pct": 4.77,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": -1.65,
+     "excess_pct": 2.13,
+     "right": true
+    }
+   },
+   "excess_pct": 3.8,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261028-063558",
+   "date": "2026-10-28",
+   "tickers": "TLN",
+   "stance": "HOLD",
+   "type": "thesis",
+   "horizon_end": "2026-12-18",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-28",
+    "2026-11-11"
+   ],
+   "return_gbp_pct": 9.41,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -1.05,
+     "excess_pct": 10.46,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": -1.16,
+     "excess_pct": 10.57,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": -0.28,
+     "excess_pct": 9.69,
+     "right": true
+    }
+   },
+   "excess_pct": 10.46,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261028-043914",
+   "date": "2026-10-28",
+   "tickers": "ASML",
+   "stance": "HOLD",
+   "type": "thesis",
+   "horizon_end": "2027-01-31",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-28",
+    "2026-11-12"
+   ],
+   "return_gbp_pct": -8.43,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -1.05,
+     "excess_pct": -7.37,
+     "right": false
+    },
+    "SPY": {
+     "return_gbp_pct": -1.16,
+     "excess_pct": -7.27,
+     "right": false
+    },
+    "60/40": {
+     "return_gbp_pct": -0.28,
+     "excess_pct": -8.15,
+     "right": false
+    }
+   },
+   "excess_pct": -7.37,
+   "right": false,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261027-201602",
+   "date": "2026-10-27",
+   "tickers": "CRWD",
+   "stance": "HOLD",
+   "type": "thesis",
+   "horizon_end": "2026-12-08",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-27",
+    "2026-11-11"
+   ],
+   "return_gbp_pct": -14.28,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -0.92,
+     "excess_pct": -13.36,
+     "right": false
+    },
+    "SPY": {
+     "return_gbp_pct": -0.98,
+     "excess_pct": -13.3,
+     "right": false
+    },
+    "60/40": {
+     "return_gbp_pct": -0.15,
+     "excess_pct": -14.13,
+     "right": false
+    }
+   },
+   "excess_pct": -13.36,
+   "right": false,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261027-194208",
+   "date": "2026-10-27",
+   "tickers": "NVDA",
+   "stance": "TRIM",
+   "type": "thesis",
+   "horizon_end": "2026-11-18",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-27",
+    "2026-11-11"
+   ],
+   "return_gbp_pct": -20.05,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -0.92,
+     "excess_pct": -19.13,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": -0.98,
+     "excess_pct": -19.06,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": -0.15,
+     "excess_pct": -19.89,
+     "right": true
+    }
+   },
+   "excess_pct": -19.13,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261027-192148",
+   "date": "2026-10-27",
+   "tickers": "AMZN",
+   "stance": "HOLD",
+   "type": "thesis",
+   "outcome_state": "superseded",
+   "horizon_end": "2026-10-30",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-27",
+    "2026-10-30"
+   ],
+   "return_gbp_pct": -5.6,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -2.14,
+     "excess_pct": -3.46,
+     "right": false
+    },
+    "SPY": {
+     "return_gbp_pct": -2.39,
+     "excess_pct": -3.21,
+     "right": false
+    },
+    "60/40": {
+     "return_gbp_pct": -1.14,
+     "excess_pct": -4.46,
+     "right": false
+    }
+   },
+   "excess_pct": -3.46,
+   "right": false,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261027-131108",
+   "date": "2026-10-27",
+   "tickers": "GOOGL",
+   "stance": "HOLD",
+   "type": "thesis",
+   "outcome_state": "superseded",
+   "horizon_end": "2026-10-30",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-27",
+    "2026-10-30"
+   ],
+   "return_gbp_pct": -13.23,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -2.14,
+     "excess_pct": -11.08,
+     "right": false
+    },
+    "SPY": {
+     "return_gbp_pct": -2.39,
+     "excess_pct": -10.83,
+     "right": false
+    },
+    "60/40": {
+     "return_gbp_pct": -1.14,
+     "excess_pct": -12.09,
+     "right": false
+    }
+   },
+   "excess_pct": -11.08,
+   "right": false,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261022-193927",
+   "date": "2026-10-22",
+   "tickers": "AAPL",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-11-04",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-22",
+    "2026-11-04"
+   ],
+   "return_gbp_pct": -0.17,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -0.23,
+     "excess_pct": 0.05,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -0.17,
+     "excess_pct": -0.0,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 0.37,
+     "excess_pct": -0.55,
+     "right": null
+    }
+   },
+   "excess_pct": 0.05,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "filled": false,
+    "first_fill": null,
+    "levels": [
+     "AAPL close <= 300 USD",
+     "AAPL close <= 275 USD"
+    ],
+    "parsed_from_prose": true,
+    "buy_now_return_gbp_pct": -0.17,
+    "wait_return_gbp_pct": 0.0,
+    "waiting_gain_pct": 0.17
+   }
+  },
+  {
+   "id": "DEC-20261022-182137",
+   "date": "2026-10-22",
+   "tickers": "BOOK",
+   "stance": "DE-RISK",
+   "type": "thesis",
+   "status": "skipped",
+   "gap": "no price-scorable ticker (process or book-level entry)"
+  },
+  {
+   "id": "DEC-20261022-154701",
+   "date": "2026-10-22",
+   "tickers": "LMT",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-11-04",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-22",
+    "2026-11-04"
+   ],
+   "return_gbp_pct": 0.32,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -0.23,
+     "excess_pct": 0.55,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -0.17,
+     "excess_pct": 0.49,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 0.37,
+     "excess_pct": -0.05,
+     "right": null
+    }
+   },
+   "excess_pct": 0.55,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "filled": false,
+    "first_fill": null,
+    "levels": [
+     "LMT close <= 565 USD",
+     "LMT close <= 513 USD"
+    ],
+    "parsed_from_prose": true,
+    "buy_now_return_gbp_pct": 0.32,
+    "wait_return_gbp_pct": 0.0,
+    "waiting_gain_pct": -0.32
+   }
+  },
+  {
+   "id": "DEC-20261022-153524",
+   "date": "2026-10-22",
+   "tickers": "META",
+   "stance": "HOLD",
+   "type": "thesis",
+   "horizon_end": "2027-01-27",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-22",
+    "2026-11-11"
+   ],
+   "return_gbp_pct": -2.09,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 0.38,
+     "excess_pct": -2.47,
+     "right": false
+    },
+    "SPY": {
+     "return_gbp_pct": 0.49,
+     "excess_pct": -2.58,
+     "right": false
+    },
+    "60/40": {
+     "return_gbp_pct": 0.58,
+     "excess_pct": -2.67,
+     "right": false
+    }
+   },
+   "excess_pct": -2.47,
+   "right": false,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261022-124413",
+   "date": "2026-10-22",
+   "tickers": "BE",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-10-30",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-22",
+    "2026-10-30"
+   ],
+   "return_gbp_pct": -6.58,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -0.86,
+     "excess_pct": -5.72,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -0.94,
+     "excess_pct": -5.63,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -0.41,
+     "excess_pct": -6.17,
+     "right": null
+    }
+   },
+   "excess_pct": -5.72,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-20261021-081532",
+   "date": "2026-10-21",
+   "tickers": "META",
+   "stance": "HOLD",
+   "type": "thesis",
+   "horizon_end": "2026-10-28",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-21",
+    "2026-10-28"
+   ],
+   "return_gbp_pct": -11.74,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 0.25,
+     "excess_pct": -12.0,
+     "right": false
+    },
+    "SPY": {
+     "return_gbp_pct": 0.41,
+     "excess_pct": -12.15,
+     "right": false
+    },
+    "60/40": {
+     "return_gbp_pct": 0.3,
+     "excess_pct": -12.04,
+     "right": false
+    }
+   },
+   "excess_pct": -12.0,
+   "right": false,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261021-045450",
+   "date": "2026-10-21",
+   "tickers": "SPCX",
+   "stance": "TRIM",
+   "type": "thesis",
+   "horizon_end": "2026-11-16",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-21",
+    "2026-11-11"
+   ],
+   "return_gbp_pct": -11.42,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -0.81,
+     "excess_pct": -10.62,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": -0.76,
+     "excess_pct": -10.66,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": 0.02,
+     "excess_pct": -11.44,
+     "right": true
+    }
+   },
+   "excess_pct": -10.62,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261020-211301",
+   "date": "2026-10-20",
+   "tickers": "ALKIM.IS",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-11-16",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "status": "skipped",
+   "gap": "no GBP price window for ALKIM.IS"
+  },
+  {
+   "id": "DEC-20261020-170426",
+   "date": "2026-10-20",
+   "tickers": "KRVGD.IS",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-11-30",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "status": "skipped",
+   "gap": "no GBP price window for KRVGD.IS"
+  },
+  {
+   "id": "DEC-20261020-132701",
+   "date": "2026-10-20",
+   "tickers": "NTGAZ.IS",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-11-30",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "status": "skipped",
+   "gap": "no GBP price window for NTGAZ.IS"
+  },
+  {
+   "id": "DEC-20261020-122033",
+   "date": "2026-10-20",
+   "tickers": "ALKIM.IS",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-11-30",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "status": "skipped",
+   "gap": "no GBP price window for ALKIM.IS"
+  },
+  {
+   "id": "DEC-20261020-122032",
+   "date": "2026-10-20",
+   "tickers": "KRVGD.IS",
+   "stance": "BUY",
+   "type": "thesis",
+   "outcome_state": "superseded",
+   "horizon_end": "2026-11-30",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "status": "skipped",
+   "gap": "no GBP price window for KRVGD.IS"
+  },
+  {
+   "id": "DEC-20261020-122031",
+   "date": "2026-10-20",
+   "tickers": "NTGAZ.IS",
+   "stance": "BUY",
+   "type": "thesis",
+   "outcome_state": "superseded",
+   "horizon_end": "2026-11-30",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "status": "skipped",
+   "gap": "no GBP price window for NTGAZ.IS"
+  },
+  {
+   "id": "DEC-20261020-104758",
+   "date": "2026-10-20",
+   "tickers": "BOOK",
+   "stance": "DE-RISK",
+   "type": "thesis",
+   "status": "skipped",
+   "gap": "no price-scorable ticker (process or book-level entry)"
+  },
+  {
+   "id": "DEC-20261020-083200",
+   "date": "2026-10-20",
+   "tickers": "BOOK",
+   "stance": "POLICY",
+   "type": "risk",
+   "status": "skipped",
+   "gap": "no price-scorable ticker (process or book-level entry)"
+  },
+  {
+   "id": "DEC-20261020-072737",
+   "date": "2026-10-20",
+   "tickers": "ITKY.L,TURU.L",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-10-23",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": 2,
+   "score_window": [
+    "2026-10-20",
+    "2026-10-23"
+   ],
+   "return_gbp_pct": -4.66,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -0.89,
+     "excess_pct": -3.77,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -1.21,
+     "excess_pct": -3.45,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -0.37,
+     "excess_pct": -4.29,
+     "right": null
+    }
+   },
+   "excess_pct": -3.77,
+   "right": null,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261020-055246",
+   "date": "2026-10-20",
+   "tickers": "CCJ",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-10-30",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-20",
+    "2026-10-30"
+   ],
+   "return_gbp_pct": -4.56,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -1.66,
+     "excess_pct": -2.9,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -1.82,
+     "excess_pct": -2.74,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -0.61,
+     "excess_pct": -3.95,
+     "right": null
+    }
+   },
+   "excess_pct": -2.9,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "filled": false,
+    "first_fill": null,
+    "levels": [
+     "CCJ close <= 64 USD"
+    ],
+    "parsed_from_prose": true,
+    "buy_now_return_gbp_pct": -4.56,
+    "wait_return_gbp_pct": 0.0,
+    "waiting_gain_pct": 4.56
+   }
+  },
+  {
+   "id": "DEC-20261016-151223",
+   "date": "2026-10-16",
+   "tickers": "CF, NTR, YAR.OL",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-11-05",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": 3,
+   "score_window": [
+    "2026-10-16",
+    "2026-11-05"
+   ],
+   "return_gbp_pct": -1.54,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -4.01,
+     "excess_pct": 2.47,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -4.82,
+     "excess_pct": 3.29,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -1.69,
+     "excess_pct": 0.16,
+     "right": null
+    }
+   },
+   "excess_pct": 2.47,
+   "right": null,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261016-134648",
+   "date": "2026-10-16",
+   "tickers": "IEF,TLT,IGLT.L",
+   "stance": "BUY",
+   "type": "thesis",
+   "horizon_end": "2026-11-15",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": 3,
+   "score_window": [
+    "2026-10-16",
+    "2026-11-11"
+   ],
+   "return_gbp_pct": 1.59,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -0.86,
+     "excess_pct": 2.45,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": 0.07,
+     "excess_pct": 1.52,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": -0.0,
+     "excess_pct": 1.59,
+     "right": true
+    }
+   },
+   "excess_pct": 2.45,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261016-134309",
+   "date": "2026-10-16",
+   "tickers": "IREN",
+   "stance": "WATCH",
+   "type": "process",
+   "horizon_end": "2026-11-06",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-16",
+    "2026-11-06"
+   ],
+   "return_gbp_pct": -19.97,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -3.67,
+     "excess_pct": -16.3,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -3.84,
+     "excess_pct": -16.13,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -1.58,
+     "excess_pct": -18.39,
+     "right": null
+    }
+   },
+   "excess_pct": -16.3,
+   "right": null,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261016-134303",
+   "date": "2026-10-16",
+   "tickers": "IREN",
+   "stance": "TRIM",
+   "type": "thesis",
+   "horizon_end": "2026-11-06",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-16",
+    "2026-11-06"
+   ],
+   "return_gbp_pct": -19.97,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -3.67,
+     "excess_pct": -16.3,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": -3.84,
+     "excess_pct": -16.13,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": -1.58,
+     "excess_pct": -18.39,
+     "right": true
+    }
+   },
+   "excess_pct": -16.3,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261016-132634",
+   "date": "2026-10-16",
+   "tickers": "AEM,SGLN,GC=F",
+   "stance": "DE-RISK",
+   "type": "thesis",
+   "horizon_end": "2026-10-28",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": 3,
+   "score_window": [
+    "2026-10-16",
+    "2026-10-28"
+   ],
+   "return_gbp_pct": -3.16,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 0.19,
+     "excess_pct": -3.35,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": 1.25,
+     "excess_pct": -4.4,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": 0.27,
+     "excess_pct": -3.43,
+     "right": true
+    }
+   },
+   "excess_pct": -3.35,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261016-100249",
+   "date": "2026-10-16",
+   "tickers": "RR.L",
+   "stance": "ADD",
+   "type": "thesis",
+   "horizon_end": "2027-02-25",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-16",
+    "2026-11-12"
+   ],
+   "return_gbp_pct": 1.84,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -0.86,
+     "excess_pct": 2.7,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": 0.07,
+     "excess_pct": 1.77,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": -0.0,
+     "excess_pct": 1.84,
+     "right": true
+    }
+   },
+   "excess_pct": 2.7,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261016-082540",
+   "date": "2026-10-16",
+   "tickers": "LTAM.L,SEML.L",
+   "stance": "BUY",
+   "type": "thesis",
+   "horizon_end": "2026-10-27",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": 2,
+   "score_window": [
+    "2026-10-16",
+    "2026-10-27"
+   ],
+   "return_gbp_pct": -6.17,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 0.06,
+     "excess_pct": -6.23,
+     "right": false
+    },
+    "SPY": {
+     "return_gbp_pct": 1.06,
+     "excess_pct": -7.23,
+     "right": false
+    },
+    "60/40": {
+     "return_gbp_pct": 0.15,
+     "excess_pct": -6.32,
+     "right": false
+    }
+   },
+   "excess_pct": -6.23,
+   "right": false,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261016-075709",
+   "date": "2026-10-16",
+   "tickers": "BIDU",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-11-20",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-16",
+    "2026-11-11"
+   ],
+   "return_gbp_pct": 0.04,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -0.86,
+     "excess_pct": 0.91,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 0.07,
+     "excess_pct": -0.02,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -0.0,
+     "excess_pct": 0.05,
+     "right": null
+    }
+   },
+   "excess_pct": 0.91,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "filled": false,
+    "first_fill": null,
+    "levels": [
+     "BIDU close <= 72 USD"
+    ],
+    "parsed_from_prose": true,
+    "buy_now_return_gbp_pct": 0.04,
+    "wait_return_gbp_pct": 0.0,
+    "waiting_gain_pct": -0.04
+   }
+  },
+  {
+   "id": "DEC-20261015-200423",
+   "date": "2026-10-15",
+   "tickers": "HPE",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-12-15",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-15",
+    "2026-11-11"
+   ],
+   "return_gbp_pct": -14.25,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -1.41,
+     "excess_pct": -12.84,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -1.5,
+     "excess_pct": -12.75,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -0.27,
+     "excess_pct": -13.98,
+     "right": null
+    }
+   },
+   "excess_pct": -12.84,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "filled": true,
+    "first_fill": "2026-10-15",
+    "levels": [
+     "HPE close <= 64 USD"
+    ],
+    "parsed_from_prose": true,
+    "buy_now_return_gbp_pct": -14.25,
+    "wait_return_gbp_pct": -14.25,
+    "waiting_gain_pct": 0.0
+   }
+  },
+  {
+   "id": "DEC-20261015-193247",
+   "date": "2026-10-15",
+   "tickers": "MRVL",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-12-02",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-15",
+    "2026-11-11"
+   ],
+   "return_gbp_pct": -29.99,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -1.41,
+     "excess_pct": -28.58,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -1.5,
+     "excess_pct": -28.49,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -0.27,
+     "excess_pct": -29.72,
+     "right": null
+    }
+   },
+   "excess_pct": -28.58,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "filled": true,
+    "first_fill": "2026-10-15",
+    "levels": [
+     "MRVL close <= 205 USD",
+     "MRVL close <= 190 USD",
+     "MRVL close <= 258 USD"
+    ],
+    "parsed_from_prose": true,
+    "buy_now_return_gbp_pct": -29.99,
+    "wait_return_gbp_pct": -29.99,
+    "waiting_gain_pct": 0.0
+   }
+  },
+  {
+   "id": "DEC-20261014-193201",
+   "date": "2026-10-14",
+   "tickers": "NBIS",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-11-10",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-14",
+    "2026-11-10"
+   ],
+   "return_gbp_pct": -28.6,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -3.77,
+     "excess_pct": -24.83,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -3.42,
+     "excess_pct": -25.18,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -1.51,
+     "excess_pct": -27.1,
+     "right": null
+    }
+   },
+   "excess_pct": -24.83,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-20261014-191625",
+   "date": "2026-10-14",
+   "tickers": "CRWV",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-11-12",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-14",
+    "2026-11-11"
+   ],
+   "return_gbp_pct": -7.87,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -2.34,
+     "excess_pct": -5.53,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -1.54,
+     "excess_pct": -6.33,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -0.65,
+     "excess_pct": -7.22,
+     "right": null
+    }
+   },
+   "excess_pct": -5.53,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "filled": false,
+    "first_fill": null,
+    "levels": [
+     "CRWV close <= 42 USD"
+    ],
+    "parsed_from_prose": true,
+    "buy_now_return_gbp_pct": -7.87,
+    "wait_return_gbp_pct": 0.0,
+    "waiting_gain_pct": 7.87
+   }
+  },
+  {
+   "id": "DEC-20261014-151640",
+   "date": "2026-10-14",
+   "tickers": "0700.HK",
+   "stance": "HOLD",
+   "type": "thesis",
+   "horizon_end": "2026-11-19",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-14",
+    "2026-11-12"
+   ],
+   "return_gbp_pct": -6.08,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -2.34,
+     "excess_pct": -3.74,
+     "right": false
+    },
+    "SPY": {
+     "return_gbp_pct": -1.54,
+     "excess_pct": -4.54,
+     "right": false
+    },
+    "60/40": {
+     "return_gbp_pct": -0.65,
+     "excess_pct": -5.44,
+     "right": false
+    }
+   },
+   "excess_pct": -3.74,
+   "right": false,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261014-125943",
+   "date": "2026-10-14",
+   "tickers": "BABA",
+   "stance": "EXIT",
+   "type": "thesis",
+   "horizon_end": "2026-11-24",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-14",
+    "2026-11-11"
+   ],
+   "return_gbp_pct": -8.93,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -2.34,
+     "excess_pct": -6.59,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": -1.54,
+     "excess_pct": -7.39,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": -0.65,
+     "excess_pct": -8.28,
+     "right": true
+    }
+   },
+   "excess_pct": -6.59,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261013-181052",
+   "date": "2026-10-13",
+   "tickers": "WOLF",
+   "stance": "AVOID",
+   "type": "thesis",
+   "horizon_end": "2026-11-05",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-13",
+    "2026-11-05"
+   ],
+   "return_gbp_pct": -29.79,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -5.42,
+     "excess_pct": -24.37,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": -7.18,
+     "excess_pct": -22.61,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": -2.22,
+     "excess_pct": -27.57,
+     "right": true
+    }
+   },
+   "excess_pct": -24.37,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261013-114554",
+   "date": "2026-10-13",
+   "tickers": "DELL",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-11-30",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-13",
+    "2026-11-11"
+   ],
+   "return_gbp_pct": -34.68,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -2.32,
+     "excess_pct": -32.36,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -2.41,
+     "excess_pct": -32.27,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -0.56,
+     "excess_pct": -34.12,
+     "right": null
+    }
+   },
+   "excess_pct": -32.36,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-20261013-112527",
+   "date": "2026-10-13",
+   "tickers": "000660.KS, HY9H.F",
+   "stance": "TRIM",
+   "type": "thesis",
+   "horizon_end": "2026-10-28",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": 2,
+   "score_window": [
+    "2026-10-13",
+    "2026-10-28"
+   ],
+   "return_gbp_pct": 1.88,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -1.28,
+     "excess_pct": 3.15,
+     "right": false
+    },
+    "SPY": {
+     "return_gbp_pct": -1.26,
+     "excess_pct": 3.13,
+     "right": false
+    },
+    "60/40": {
+     "return_gbp_pct": -0.29,
+     "excess_pct": 2.17,
+     "right": false
+    }
+   },
+   "excess_pct": 3.15,
+   "right": false,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261013-103631",
+   "date": "2026-10-13",
+   "tickers": "PLS.AX, LAR, LAC",
+   "stance": "EXIT",
+   "type": "thesis",
+   "horizon_end": "2026-11-30",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": 3,
+   "score_window": [
+    "2026-10-13",
+    "2026-11-12"
+   ],
+   "return_gbp_pct": -18.66,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -2.32,
+     "excess_pct": -16.35,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": -2.41,
+     "excess_pct": -16.26,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": -0.56,
+     "excess_pct": -18.11,
+     "right": true
+    }
+   },
+   "excess_pct": -16.35,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261013-085054",
+   "date": "2026-10-13",
+   "tickers": "BT-A.L",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-11-20",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-13",
+    "2026-11-12"
+   ],
+   "return_gbp_pct": 9.84,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -2.32,
+     "excess_pct": 12.15,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -2.41,
+     "excess_pct": 12.24,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -0.56,
+     "excess_pct": 10.39,
+     "right": null
+    }
+   },
+   "excess_pct": 12.15,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-20261013-075238",
+   "date": "2026-10-13",
+   "tickers": "BE",
+   "stance": "AVOID",
+   "type": "thesis",
+   "horizon_end": "2026-10-22",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-13",
+    "2026-10-22"
+   ],
+   "return_gbp_pct": -18.24,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -2.69,
+     "excess_pct": -15.55,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": -2.88,
+     "excess_pct": -15.36,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": -1.14,
+     "excess_pct": -17.1,
+     "right": true
+    }
+   },
+   "excess_pct": -15.55,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261013-062434",
+   "date": "2026-10-13",
+   "tickers": "SNDK",
+   "stance": "PASS",
+   "type": "thesis",
+   "horizon_end": "2026-10-29",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-13",
+    "2026-10-29"
+   ],
+   "return_gbp_pct": -11.09,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -1.82,
+     "excess_pct": -9.26,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": -2.01,
+     "excess_pct": -9.08,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": -0.49,
+     "excess_pct": -10.59,
+     "right": true
+    }
+   },
+   "excess_pct": -9.26,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261013-055357",
+   "date": "2026-10-13",
+   "tickers": "INTC",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-10-30",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-13",
+    "2026-10-30"
+   ],
+   "return_gbp_pct": -36.65,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -3.52,
+     "excess_pct": -33.13,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -3.8,
+     "excess_pct": -32.85,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -1.54,
+     "excess_pct": -35.11,
+     "right": null
+    }
+   },
+   "excess_pct": -33.13,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-20261009-162637",
+   "date": "2026-10-09",
+   "tickers": "DRO.AX",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-10-16",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-09",
+    "2026-10-16"
+   ],
+   "return_gbp_pct": -1.23,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -1.75,
+     "excess_pct": 0.52,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -2.66,
+     "excess_pct": 1.43,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -0.68,
+     "excess_pct": -0.55,
+     "right": null
+    }
+   },
+   "excess_pct": 0.52,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "filled": true,
+    "first_fill": "2026-10-12",
+    "levels": [
+     "DRO.AX close <= 1.55 AUD",
+     "DRO.AX close <= 1.5 AUD"
+    ],
+    "parsed_from_prose": true,
+    "buy_now_return_gbp_pct": -1.23,
+    "wait_return_gbp_pct": 1.26,
+    "waiting_gain_pct": 2.49
+   }
+  },
+  {
+   "id": "DEC-20261008-143240",
+   "date": "2026-10-08",
+   "tickers": "MPC",
+   "stance": "PASS",
+   "type": "thesis",
+   "horizon_end": "2026-11-04",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-08",
+    "2026-11-04"
+   ],
+   "return_gbp_pct": -16.81,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -2.81,
+     "excess_pct": -14.0,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": -2.74,
+     "excess_pct": -14.07,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": -0.56,
+     "excess_pct": -16.25,
+     "right": true
+    }
+   },
+   "excess_pct": -14.0,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-20261008-081853",
+   "date": "2026-10-08",
+   "tickers": "VLO",
+   "stance": "PASS",
+   "type": "thesis",
+   "horizon_end": "2026-10-22",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-08",
+    "2026-10-22"
+   ],
+   "return_gbp_pct": -5.2,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -2.59,
+     "excess_pct": -2.61,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": -2.58,
+     "excess_pct": -2.62,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": -0.94,
+     "excess_pct": -4.26,
+     "right": true
+    }
+   },
+   "excess_pct": -2.61,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-138",
+   "date": "2026-10-07",
+   "tickers": "AMAT",
+   "stance": "PASS",
+   "type": "thesis",
+   "horizon_end": "2026-11-12",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-07",
+    "2026-11-11"
+   ],
+   "return_gbp_pct": -24.41,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -2.69,
+     "excess_pct": -21.72,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": -2.62,
+     "excess_pct": -21.79,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": -0.73,
+     "excess_pct": -23.69,
+     "right": true
+    }
+   },
+   "excess_pct": -21.72,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-137",
+   "date": "2026-10-06",
+   "tickers": "SNPS",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-12-10",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-06",
+    "2026-11-11"
+   ],
+   "return_gbp_pct": -8.52,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -3.22,
+     "excess_pct": -5.3,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -2.47,
+     "excess_pct": -6.05,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -1.22,
+     "excess_pct": -7.3,
+     "right": null
+    }
+   },
+   "excess_pct": -5.3,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-136",
+   "date": "2026-10-06",
+   "tickers": "DRO.AX",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-10-31",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-06",
+    "2026-10-30"
+   ],
+   "return_gbp_pct": -20.98,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -4.42,
+     "excess_pct": -16.56,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -3.86,
+     "excess_pct": -17.12,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -2.19,
+     "excess_pct": -18.79,
+     "right": null
+    }
+   },
+   "excess_pct": -16.56,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-135",
+   "date": "2026-10-05",
+   "tickers": "CBRS",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-11-13",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-05",
+    "2026-11-11"
+   ],
+   "return_gbp_pct": -44.52,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -2.89,
+     "excess_pct": -41.64,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -2.29,
+     "excess_pct": -42.23,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -0.9,
+     "excess_pct": -43.62,
+     "right": null
+    }
+   },
+   "excess_pct": -41.64,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-134",
+   "date": "2026-10-03",
+   "tickers": "MU",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-12-23",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-10-02",
+    "2026-11-11"
+   ],
+   "return_gbp_pct": -24.64,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -2.18,
+     "excess_pct": -22.46,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -1.45,
+     "excess_pct": -23.19,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -0.65,
+     "excess_pct": -24.0,
+     "right": null
+    }
+   },
+   "excess_pct": -22.46,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-133",
+   "date": "2026-10-02",
+   "tickers": "BOOK",
+   "stance": "TRIM",
+   "type": "thesis",
+   "status": "skipped",
+   "gap": "no price-scorable ticker (process or book-level entry)"
+  },
+  {
+   "id": "DEC-132",
+   "date": "2026-09-29",
+   "tickers": "PYPL",
+   "stance": "BUY",
+   "type": "thesis",
+   "horizon_end": "2026-11-03",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-09-29",
+    "2026-11-03"
+   ],
+   "return_gbp_pct": 6.4,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -3.55,
+     "excess_pct": 9.95,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": -2.77,
+     "excess_pct": 9.17,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": -1.4,
+     "excess_pct": 7.8,
+     "right": true
+    }
+   },
+   "excess_pct": 9.95,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-131",
+   "date": "2026-09-28",
+   "tickers": "SHOP",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-11-05",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-09-28",
+    "2026-11-05"
+   ],
+   "return_gbp_pct": -1.68,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -4.92,
+     "excess_pct": 3.25,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -5.69,
+     "excess_pct": 4.02,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -1.87,
+     "excess_pct": 0.19,
+     "right": null
+    }
+   },
+   "excess_pct": 3.25,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-130",
+   "date": "2026-09-28",
+   "tickers": "3750.HK, 300750.SZ, ALFEN.AS, 688005.SS, PLS.AX, LAR, LAC, 1211.HK, 000625.SZ, STERV.HE, 3405.T, 600348.SS, 300438.SZ, 300207.SZ, 600884.SS, RELIANCE.NS, GM, ALB, SQM",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-10-22",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": 19,
+   "score_window": [
+    "2026-09-28",
+    "2026-10-22"
+   ],
+   "return_gbp_pct": -14.23,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -2.18,
+     "excess_pct": -12.06,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -1.33,
+     "excess_pct": -12.9,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -0.78,
+     "excess_pct": -13.45,
+     "right": null
+    }
+   },
+   "excess_pct": -12.06,
+   "right": null,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-129",
+   "date": "2026-09-27",
+   "tickers": "PL",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-12-10",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-09-25",
+    "2026-11-11"
+   ],
+   "return_gbp_pct": -17.96,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -2.52,
+     "excess_pct": -15.44,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -1.77,
+     "excess_pct": -16.19,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -0.76,
+     "excess_pct": -17.2,
+     "right": null
+    }
+   },
+   "excess_pct": -15.44,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-128",
+   "date": "2026-09-26",
+   "tickers": "ORCL (peers MSFT, AMZN, GOOGL, CRM, SNOW, NOW)",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-12-10",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-09-25",
+    "2026-11-11"
+   ],
+   "return_gbp_pct": -6.28,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -2.52,
+     "excess_pct": -3.76,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -1.77,
+     "excess_pct": -4.51,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -0.76,
+     "excess_pct": -5.51,
+     "right": null
+    }
+   },
+   "excess_pct": -3.76,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-127",
+   "date": "2026-09-22",
+   "tickers": "ARM (peers QCOM, AVGO, NVDA, AMD, TSM)",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-11-11",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-09-22",
+    "2026-11-11"
+   ],
+   "return_gbp_pct": -38.61,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -2.3,
+     "excess_pct": -36.32,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -1.19,
+     "excess_pct": -37.43,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -0.99,
+     "excess_pct": -37.62,
+     "right": null
+    }
+   },
+   "excess_pct": -36.32,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-126",
+   "date": "2026-09-22",
+   "tickers": "AVGO (peers NVDA, MRVL, AMD)",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-12-09",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-09-22",
+    "2026-11-11"
+   ],
+   "return_gbp_pct": -4.75,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -2.52,
+     "excess_pct": -2.24,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -1.19,
+     "excess_pct": -3.57,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -1.08,
+     "excess_pct": -3.67,
+     "right": null
+    }
+   },
+   "excess_pct": -2.24,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-125",
+   "date": "2026-09-22",
+   "tickers": "IREN, NBIS (CRWV reference only)",
+   "stance": "NEITHER",
+   "type": "thesis",
+   "horizon_end": "2026-12-15",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": 2,
+   "score_window": [
+    "2026-09-22",
+    "2026-11-11"
+   ],
+   "return_gbp_pct": -45.47,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -2.52,
+     "excess_pct": -42.95,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -1.19,
+     "excess_pct": -44.28,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -1.08,
+     "excess_pct": -44.39,
+     "right": null
+    }
+   },
+   "excess_pct": -42.95,
+   "right": null,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-124",
+   "date": "2026-09-22",
+   "tickers": "META",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-10-28",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-09-22",
+    "2026-10-28"
+   ],
+   "return_gbp_pct": -16.75,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -1.48,
+     "excess_pct": -15.28,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -0.03,
+     "excess_pct": -16.73,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -0.81,
+     "excess_pct": -15.94,
+     "right": null
+    }
+   },
+   "excess_pct": -15.28,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-123",
+   "date": "2026-09-21",
+   "tickers": "AAPL",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-10-29",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-09-21",
+    "2026-10-29"
+   ],
+   "return_gbp_pct": 2.87,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -1.51,
+     "excess_pct": 4.38,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -0.59,
+     "excess_pct": 3.46,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -0.79,
+     "excess_pct": 3.66,
+     "right": null
+    }
+   },
+   "excess_pct": 4.38,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-122",
+   "date": "2026-09-18",
+   "tickers": "ITKY.L, TURU.L, TUR",
+   "stance": "PASS",
+   "type": "thesis",
+   "outcome_state": "superseded",
+   "horizon_end": "2026-10-22",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": 3,
+   "score_window": [
+    "2026-09-18",
+    "2026-10-22"
+   ],
+   "return_gbp_pct": -13.49,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -0.99,
+     "excess_pct": -12.5,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": 0.18,
+     "excess_pct": -13.67,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": -0.42,
+     "excess_pct": -13.07,
+     "right": true
+    }
+   },
+   "excess_pct": -12.5,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-121",
+   "date": "2026-09-16",
+   "tickers": "000660.KS, HY9H.F, SKHY",
+   "stance": "PASS",
+   "type": "thesis",
+   "outcome_state": "superseded",
+   "horizon_end": "2026-10-27",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": 3,
+   "score_window": [
+    "2026-09-16",
+    "2026-10-27"
+   ],
+   "return_gbp_pct": -17.85,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 0.77,
+     "excess_pct": -18.62,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": 2.91,
+     "excess_pct": -20.76,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": 0.77,
+     "excess_pct": -18.62,
+     "right": true
+    }
+   },
+   "excess_pct": -18.62,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-120",
+   "date": "2026-09-12",
+   "tickers": "BOOK",
+   "stance": "DE-RISK",
+   "type": "thesis",
+   "status": "skipped",
+   "gap": "no price-scorable ticker (process or book-level entry)"
+  },
+  {
+   "id": "DEC-119",
+   "date": "2026-09-12",
+   "tickers": "IGLT.L, IEF, IBTM.L, IBGM.L, ^TNX (BOOK rates sleeve)",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-12-12",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": 5,
+   "score_window": [
+    "2026-09-11",
+    "2026-11-12"
+   ],
+   "return_gbp_pct": 1.47,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -0.54,
+     "excess_pct": 2.01,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 1.61,
+     "excess_pct": -0.14,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 0.49,
+     "excess_pct": 0.98,
+     "right": null
+    }
+   },
+   "excess_pct": 2.01,
+   "right": null,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-118",
+   "date": "2026-09-12",
+   "tickers": "FCX",
+   "stance": "HOLD",
+   "type": "thesis",
+   "horizon_end": "2026-10-22",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-09-11",
+    "2026-10-22"
+   ],
+   "return_gbp_pct": -8.09,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -0.92,
+     "excess_pct": -7.17,
+     "right": false
+    },
+    "SPY": {
+     "return_gbp_pct": 1.12,
+     "excess_pct": -9.21,
+     "right": false
+    },
+    "60/40": {
+     "return_gbp_pct": -0.1,
+     "excess_pct": -7.99,
+     "right": false
+    }
+   },
+   "excess_pct": -7.17,
+   "right": false,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-117",
+   "date": "2026-09-08",
+   "tickers": "278A.T",
+   "stance": "PASS",
+   "type": "thesis",
+   "horizon_end": "2026-09-14",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-09-08",
+    "2026-09-14"
+   ],
+   "return_gbp_pct": -0.13,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -1.1,
+     "excess_pct": 0.97,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": -0.34,
+     "excess_pct": 0.21,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": -1.12,
+     "excess_pct": 0.99,
+     "right": true
+    }
+   },
+   "excess_pct": 0.97,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-116",
+   "date": "2026-09-06",
+   "tickers": "FRO, STNG, INSW, DHT, TNK, LPG, FLNG, GLNG, CLCO, SBLK, GNK, TMI.L, DAC, GSL, ZIM, CMRE, SFL, CKN.L, BMS.L (context: XLE, BDRY, BZ=F)",
+   "stance": "PASS",
+   "type": "thesis",
+   "horizon_end": "2026-11-15",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "gap": "no GBP price window for CLCO",
+   "basket_n": 18,
+   "score_window": [
+    "2026-09-04",
+    "2026-11-11"
+   ],
+   "return_gbp_pct": -4.75,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -1.26,
+     "excess_pct": -3.49,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": 0.77,
+     "excess_pct": -5.51,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": -0.41,
+     "excess_pct": -4.34,
+     "right": true
+    }
+   },
+   "excess_pct": -3.49,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-115",
+   "date": "2026-09-04",
+   "tickers": "TLN, SEI, LBRT, CWEN (context rows: VST, CEG, NRG, GEV)",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-10-14",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": 4,
+   "score_window": [
+    "2026-09-04",
+    "2026-10-14"
+   ],
+   "return_gbp_pct": 7.28,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 1.11,
+     "excess_pct": 6.17,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 2.34,
+     "excess_pct": 4.94,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 0.26,
+     "excess_pct": 7.02,
+     "right": null
+    }
+   },
+   "excess_pct": 6.17,
+   "right": null,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-114",
+   "date": "2026-09-04",
+   "tickers": "3750.HK, GRID.L, 300274.SZ, SQM, PLS.AX, FLNC, TSLA, 1211.HK, 373220.KS, 006400.KS, 300014.SZ, ALB, 1772.HK, 9696.HK",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-10-22",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": 14,
+   "score_window": [
+    "2026-09-04",
+    "2026-10-22"
+   ],
+   "return_gbp_pct": -21.75,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -1.64,
+     "excess_pct": -20.11,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 0.28,
+     "excess_pct": -22.03,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -0.99,
+     "excess_pct": -20.76,
+     "right": null
+    }
+   },
+   "excess_pct": -20.11,
+   "right": null,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-113",
+   "date": "2026-09-03",
+   "tickers": "BOOK (exits NBIS, HY9H, AEM; trims SGLN, SPCX; holds NVDA AMZN GOOGL ASML FCX SU AZN IAG + 19 others)",
+   "stance": "DE-RISK",
+   "type": "thesis",
+   "status": "skipped",
+   "gap": "no price-scorable ticker (process or book-level entry)"
+  },
+  {
+   "id": "DEC-112",
+   "date": "2026-09-01",
+   "tickers": "CGNX",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-10-28",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-09-01",
+    "2026-10-28"
+   ],
+   "return_gbp_pct": -1.38,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 0.85,
+     "excess_pct": -2.23,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 3.06,
+     "excess_pct": -4.44,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 0.74,
+     "excess_pct": -2.12,
+     "right": null
+    }
+   },
+   "excess_pct": -2.23,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-111",
+   "date": "2026-09-01",
+   "tickers": "6324.T",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-11-11",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-09-01",
+    "2026-11-11"
+   ],
+   "return_gbp_pct": -9.24,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 0.01,
+     "excess_pct": -9.25,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 1.86,
+     "excess_pct": -11.1,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 0.55,
+     "excess_pct": -9.79,
+     "right": null
+    }
+   },
+   "excess_pct": -9.25,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-110",
+   "date": "2026-09-01",
+   "tickers": "6506.T",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-10-09",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-09-01",
+    "2026-10-09"
+   ],
+   "return_gbp_pct": 5.18,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 2.45,
+     "excess_pct": 2.73,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 4.58,
+     "excess_pct": 0.6,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 1.18,
+     "excess_pct": 4.0,
+     "right": null
+    }
+   },
+   "excess_pct": 2.73,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-109",
+   "date": "2026-08-31",
+   "tickers": "6954.T, 6506.T, ESLT, CGNX, 6324.T",
+   "stance": "PASS",
+   "type": "thesis",
+   "horizon_end": "2026-11-30",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": 5,
+   "score_window": [
+    "2026-08-31",
+    "2026-11-12"
+   ],
+   "return_gbp_pct": -9.37,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -1.23,
+     "excess_pct": -8.14,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": 1.43,
+     "excess_pct": -10.79,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": -0.36,
+     "excess_pct": -9.0,
+     "right": true
+    }
+   },
+   "excess_pct": -8.14,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-108",
+   "date": "2026-08-28",
+   "tickers": "NVDA",
+   "stance": "HOLD-CORE",
+   "type": "thesis",
+   "horizon_end": "2026-11-17",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-08-28",
+    "2026-11-11"
+   ],
+   "return_gbp_pct": -18.4,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -1.23,
+     "excess_pct": -17.17,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 1.05,
+     "excess_pct": -19.45,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -0.36,
+     "excess_pct": -18.04,
+     "right": null
+    }
+   },
+   "excess_pct": -17.17,
+   "right": null,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-107",
+   "date": "2026-08-27",
+   "tickers": "INTC",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "outcome_state": "superseded",
+   "horizon_end": "2026-10-22",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-08-27",
+    "2026-10-22"
+   ],
+   "return_gbp_pct": -5.83,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -0.99,
+     "excess_pct": -4.84,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 0.75,
+     "excess_pct": -6.58,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -0.67,
+     "excess_pct": -5.16,
+     "right": null
+    }
+   },
+   "excess_pct": -4.84,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-106",
+   "date": "2026-08-27",
+   "tickers": "AMD",
+   "stance": "WAIT-FOR",
+   "type": null,
+   "horizon_end": "2026-11-03",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-08-27",
+    "2026-11-03"
+   ],
+   "return_gbp_pct": 2.75,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -2.18,
+     "excess_pct": 4.92,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -0.74,
+     "excess_pct": 3.49,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -1.15,
+     "excess_pct": 3.9,
+     "right": null
+    }
+   },
+   "excess_pct": 4.92,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-105",
+   "date": "2026-08-27",
+   "tickers": "BOOK (exits NBIS, HY9H, AEM; trim SGLN; holds NVDA AMZN GOOGL ASML FCX SU AZN IAG OKLO SPCX + 19 others)",
+   "stance": "DE-RISK",
+   "type": "thesis",
+   "status": "skipped",
+   "gap": "no price-scorable ticker (process or book-level entry)"
+  },
+  {
+   "id": "DEC-104",
+   "date": "2026-08-24",
+   "tickers": "SGLN, AEM, GC=F, SSLN.L, PHPT.L, WXBT.L, BTC-USD, INXG.L, BRNT.L, SHEL.L, TIP, UUP",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-10-12",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "gap": "no GBP price window for PHPT.L",
+   "basket_n": 11,
+   "score_window": [
+    "2026-08-24",
+    "2026-10-12"
+   ],
+   "return_gbp_pct": 2.15,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 3.49,
+     "excess_pct": -1.34,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 5.48,
+     "excess_pct": -3.34,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 1.66,
+     "excess_pct": 0.48,
+     "right": null
+    }
+   },
+   "excess_pct": -1.34,
+   "right": null,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-103",
+   "date": "2026-08-20",
+   "tickers": "BNTX, MRNA",
+   "stance": "PASS",
+   "type": "thesis",
+   "horizon_end": "2026-11-03",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": 2,
+   "score_window": [
+    "2026-08-20",
+    "2026-11-03"
+   ],
+   "return_gbp_pct": 26.81,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -1.18,
+     "excess_pct": 28.0,
+     "right": false
+    },
+    "SPY": {
+     "return_gbp_pct": 0.71,
+     "excess_pct": 26.1,
+     "right": false
+    },
+    "60/40": {
+     "return_gbp_pct": -0.37,
+     "excess_pct": 27.18,
+     "right": false
+    }
+   },
+   "excess_pct": 28.0,
+   "right": false,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-102",
+   "date": "2026-08-20",
+   "tickers": "TSLA",
+   "stance": "WAIT",
+   "type": "thesis",
+   "horizon_end": "2026-10-21",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-08-20",
+    "2026-10-21"
+   ],
+   "return_gbp_pct": 14.05,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 1.21,
+     "excess_pct": 12.84,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 3.51,
+     "excess_pct": 10.54,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 0.7,
+     "excess_pct": 13.35,
+     "right": null
+    }
+   },
+   "excess_pct": 12.84,
+   "right": null,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-101",
+   "date": "2026-08-19",
+   "tickers": "MRNA",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-11-05",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-08-19",
+    "2026-11-05"
+   ],
+   "return_gbp_pct": 39.95,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -3.35,
+     "excess_pct": 43.3,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -3.43,
+     "excess_pct": 43.38,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -1.43,
+     "excess_pct": 41.37,
+     "right": null
+    }
+   },
+   "excess_pct": 43.3,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-100",
+   "date": "2026-08-19",
+   "tickers": "ZEAL.CO, GPCR, GUBRA.CO, MBX, VKTX, NVO, LLY, RHHBY, PFE, AZN, ABBV",
+   "stance": "BUY",
+   "type": "thesis",
+   "horizon_end": "2026-12-31",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": 11,
+   "score_window": [
+    "2026-08-19",
+    "2026-11-12"
+   ],
+   "return_gbp_pct": -8.47,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -0.18,
+     "excess_pct": -8.29,
+     "right": false
+    },
+    "SPY": {
+     "return_gbp_pct": 1.53,
+     "excess_pct": -10.0,
+     "right": false
+    },
+    "60/40": {
+     "return_gbp_pct": 0.28,
+     "excess_pct": -8.74,
+     "right": false
+    }
+   },
+   "excess_pct": -8.29,
+   "right": false,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-099",
+   "date": "2026-08-19",
+   "tickers": "COFF.L, WEAT.L, COCO.L, AIGA.L, ISAG.L",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-09-11",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "gap": "no GBP price window for AIGA.L",
+   "basket_n": 4,
+   "score_window": [
+    "2026-08-19",
+    "2026-09-11"
+   ],
+   "return_gbp_pct": -0.63,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 0.36,
+     "excess_pct": -0.99,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -0.08,
+     "excess_pct": -0.55,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -0.2,
+     "excess_pct": -0.43,
+     "right": null
+    }
+   },
+   "excess_pct": -0.99,
+   "right": null,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-098",
+   "date": "2026-08-19",
+   "tickers": "BHP.L",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-11-19",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-08-19",
+    "2026-11-12"
+   ],
+   "return_gbp_pct": -10.18,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -0.18,
+     "excess_pct": -10.0,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 1.53,
+     "excess_pct": -11.72,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 0.28,
+     "excess_pct": -10.46,
+     "right": null
+    }
+   },
+   "excess_pct": -10.0,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-097",
+   "date": "2026-08-18",
+   "tickers": "NKE",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-09-29",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-08-18",
+    "2026-09-29"
+   ],
+   "return_gbp_pct": -7.51,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 1.82,
+     "excess_pct": -9.33,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 2.12,
+     "excess_pct": -9.63,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 0.77,
+     "excess_pct": -8.28,
+     "right": null
+    }
+   },
+   "excess_pct": -9.33,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "filled": false,
+    "first_fill": null,
+    "levels": [
+     "NKE close <= 28 USD"
+    ],
+    "parsed_from_prose": true,
+    "buy_now_return_gbp_pct": -7.51,
+    "wait_return_gbp_pct": 0.0,
+    "waiting_gain_pct": 7.51
+   }
+  },
+  {
+   "id": "DEC-096",
+   "date": "2026-08-18",
+   "tickers": "GEV, ENR.DE, BKR, 7011.T, 034020.KS, WRT1V.HE, CAT, RR.L",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-10-28",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": 8,
+   "score_window": [
+    "2026-08-18",
+    "2026-10-28"
+   ],
+   "return_gbp_pct": -14.22,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 0.84,
+     "excess_pct": -15.06,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 2.46,
+     "excess_pct": -16.68,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 0.67,
+     "excess_pct": -14.89,
+     "right": null
+    }
+   },
+   "excess_pct": -15.06,
+   "right": null,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-095",
+   "date": "2026-08-18",
+   "tickers": "F",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-10-22",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-08-18",
+    "2026-10-22"
+   ],
+   "return_gbp_pct": -13.44,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -0.6,
+     "excess_pct": -12.83,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 0.78,
+     "excess_pct": -14.22,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -0.19,
+     "excess_pct": -13.24,
+     "right": null
+    }
+   },
+   "excess_pct": -12.83,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-094",
+   "date": "2026-08-18",
+   "tickers": "BB",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-09-24",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-08-18",
+    "2026-09-24"
+   ],
+   "return_gbp_pct": 4.26,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 1.79,
+     "excess_pct": 2.47,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 2.69,
+     "excess_pct": 1.57,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 0.79,
+     "excess_pct": 3.47,
+     "right": null
+    }
+   },
+   "excess_pct": 2.47,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-093",
+   "date": "2026-08-18",
+   "tickers": "0981.HK",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-11-12",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-08-18",
+    "2026-11-12"
+   ],
+   "return_gbp_pct": -34.48,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -0.22,
+     "excess_pct": -34.26,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 1.27,
+     "excess_pct": -35.75,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 0.39,
+     "excess_pct": -34.87,
+     "right": null
+    }
+   },
+   "excess_pct": -34.26,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-092",
+   "date": "2026-08-17",
+   "tickers": "HPE",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-09-02",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-08-17",
+    "2026-09-02"
+   ],
+   "return_gbp_pct": -9.59,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -0.83,
+     "excess_pct": -8.76,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -0.48,
+     "excess_pct": -9.11,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -0.65,
+     "excess_pct": -8.93,
+     "right": null
+    }
+   },
+   "excess_pct": -8.76,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-091",
+   "date": "2026-08-16",
+   "tickers": "JOBY",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-11-04",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-08-14",
+    "2026-11-04"
+   ],
+   "return_gbp_pct": -35.91,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -1.91,
+     "excess_pct": -34.0,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -0.47,
+     "excess_pct": -35.44,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -0.62,
+     "excess_pct": -35.29,
+     "right": null
+    }
+   },
+   "excess_pct": -34.0,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-090",
+   "date": "2026-08-16",
+   "tickers": "UBER",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-11-03",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-08-14",
+    "2026-11-03"
+   ],
+   "return_gbp_pct": -11.58,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -2.87,
+     "excess_pct": -8.71,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -1.78,
+     "excess_pct": -9.8,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -1.47,
+     "excess_pct": -10.11,
+     "right": null
+    }
+   },
+   "excess_pct": -8.71,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-089",
+   "date": "2026-08-13",
+   "tickers": "BOOK; BUY AZN.L IMB.L CB LSEG.L NDIA.L; WAIT-FOR V; EXIT AEM (gold cure)",
+   "stance": "BUY",
+   "type": "thesis",
+   "status": "skipped",
+   "gap": "no price-scorable ticker (process or book-level entry)"
+  },
+  {
+   "id": "DEC-088",
+   "date": "2026-08-14",
+   "tickers": "BOOK (exits NBIS, HY9H; holds AZN IAG OKLO SPCX + incumbent seven NVDA AMZN GOOGL ASML FCX SU META)",
+   "stance": "DE-RISK",
+   "type": "thesis",
+   "status": "skipped",
+   "gap": "no price-scorable ticker (process or book-level entry)"
+  },
+  {
+   "id": "DEC-087",
+   "date": "2026-08-13",
+   "tickers": "8035.T (ADR TOELY / TOELF); peers ASML AMAT LRCX KLAC 6857.T",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-11-07",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": 6,
+   "score_window": [
+    "2026-08-13",
+    "2026-11-06"
+   ],
+   "return_gbp_pct": -30.26,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -4.53,
+     "excess_pct": -25.74,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -4.32,
+     "excess_pct": -25.95,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -2.41,
+     "excess_pct": -27.85,
+     "right": null
+    }
+   },
+   "excess_pct": -25.74,
+   "right": null,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-086",
+   "date": "2026-08-13",
+   "tickers": "screen = CARR TT JCI LII 6367.T AAON SPXC WSO FIX BEIJ-B.ST FERG CC HON AKE.PA NIBE-B.ST MTRS.ST FAN.L GEN.L VRT MOD NVT EMR REZI CRL.MI 000333.SZ 000651.SZ 600690.SS 066570.KS; actionable = 6690.HK (Haier H), 0300.HK (Midea H), GEN.L; comparators XLI SPY VGK",
+   "stance": "PASS",
+   "type": "thesis",
+   "horizon_end": "2026-10-31",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": 33,
+   "score_window": [
+    "2026-08-13",
+    "2026-10-30"
+   ],
+   "return_gbp_pct": -8.29,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -2.95,
+     "excess_pct": -5.34,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": -1.84,
+     "excess_pct": -6.45,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": -1.83,
+     "excess_pct": -6.46,
+     "right": true
+    }
+   },
+   "excess_pct": -5.34,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-085",
+   "date": "2026-08-12",
+   "tickers": "CRWV, NBIS, IREN, CORZ, HUT; broader screen APLD, CIFR, WULF, HUT, GLXY, RIOT, HIVE, BTBT, WYFI, KEEL, NB2.DE, 3778.T, 9449.T, 9434.T, GDS, VNET, E2E.NS; comparators EQIX, DLR, DTCR, SRVR, WGMI",
+   "stance": "PASS",
+   "type": "thesis",
+   "horizon_end": "2026-08-27",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "gap": "no GBP price window for NB2.DE",
+   "basket_n": 25,
+   "score_window": [
+    "2026-08-12",
+    "2026-08-27"
+   ],
+   "return_gbp_pct": -4.08,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -0.62,
+     "excess_pct": -3.46,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": -0.91,
+     "excess_pct": -3.17,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": -0.43,
+     "excess_pct": -3.65,
+     "right": true
+    }
+   },
+   "excess_pct": -3.46,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-084",
+   "date": "2026-08-12",
+   "tickers": "9022.T, 9843.T, 8725.T, 8267.T, 9020.T, 4063.T, 7011.T, 8058.T, 8306.T; comparators EWJ, DXJ, IJPN.L, AJOT.L; FX JPY=X, GBPJPY=X",
+   "stance": "PASS",
+   "type": "thesis",
+   "horizon_end": "2026-09-18",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "gap": "no GBP price window for FX",
+   "basket_n": 15,
+   "score_window": [
+    "2026-08-12",
+    "2026-09-18"
+   ],
+   "return_gbp_pct": 0.94,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -0.62,
+     "excess_pct": 1.56,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": -0.35,
+     "excess_pct": 1.28,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": -0.68,
+     "excess_pct": 1.61,
+     "right": true
+    }
+   },
+   "excess_pct": 1.56,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-083",
+   "date": "2026-08-09",
+   "tickers": "IAG.L",
+   "stance": "BUY-CONDITIONAL",
+   "type": null,
+   "horizon_end": "2026-11-06",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-08-07",
+    "2026-11-06"
+   ],
+   "return_gbp_pct": -1.97,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -4.02,
+     "excess_pct": 2.06,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -3.74,
+     "excess_pct": 1.78,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -2.21,
+     "excess_pct": 0.24,
+     "right": null
+    }
+   },
+   "excess_pct": 2.06,
+   "right": null,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-082",
+   "date": "2026-08-11",
+   "tickers": "AEM, SGLN, GC=F",
+   "stance": "TRIM",
+   "type": "thesis",
+   "horizon_end": "2026-10-28",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": 3,
+   "score_window": [
+    "2026-08-11",
+    "2026-10-28"
+   ],
+   "return_gbp_pct": -3.86,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 0.03,
+     "excess_pct": -3.88,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": 1.85,
+     "excess_pct": -5.7,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": -0.11,
+     "excess_pct": -3.75,
+     "right": true
+    }
+   },
+   "excess_pct": -3.88,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-081",
+   "date": "2026-08-11",
+   "tickers": "AAL.L",
+   "stance": "WAIT-FOR",
+   "type": null,
+   "horizon_end": "2026-10-31",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-08-11",
+    "2026-10-30"
+   ],
+   "return_gbp_pct": -7.88,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -2.25,
+     "excess_pct": -5.63,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -0.77,
+     "excess_pct": -7.11,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -1.37,
+     "excess_pct": -6.51,
+     "right": null
+    }
+   },
+   "excess_pct": -5.63,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-080",
+   "date": "2026-08-11",
+   "tickers": "3750.HK (ref twin 300750.SZ)",
+   "stance": "PASS",
+   "type": null,
+   "horizon_end": "2026-10-22",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-08-11",
+    "2026-10-22"
+   ],
+   "return_gbp_pct": -47.58,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -1.4,
+     "excess_pct": -46.18,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": 0.18,
+     "excess_pct": -47.76,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": -0.97,
+     "excess_pct": -46.61,
+     "right": true
+    }
+   },
+   "excess_pct": -46.18,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-079",
+   "date": "2026-08-11",
+   "tickers": "BABA",
+   "stance": "HOLD",
+   "type": null,
+   "horizon_end": "2026-08-20",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-08-11",
+    "2026-08-20"
+   ],
+   "return_gbp_pct": 1.1,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -1.42,
+     "excess_pct": 2.51,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": -2.0,
+     "excess_pct": 3.1,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": -1.09,
+     "excess_pct": 2.19,
+     "right": true
+    }
+   },
+   "excess_pct": 2.51,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-078",
+   "date": "2026-08-11",
+   "tickers": "LAC",
+   "stance": "HOLD",
+   "type": null,
+   "horizon_end": "2026-11-11",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-08-11",
+    "2026-11-11"
+   ],
+   "return_gbp_pct": -48.3,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -0.81,
+     "excess_pct": -47.49,
+     "right": false
+    },
+    "SPY": {
+     "return_gbp_pct": 0.66,
+     "excess_pct": -48.96,
+     "right": false
+    },
+    "60/40": {
+     "return_gbp_pct": -0.3,
+     "excess_pct": -48.0,
+     "right": false
+    }
+   },
+   "excess_pct": -47.49,
+   "right": false,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-077",
+   "date": "2026-08-11",
+   "tickers": "COHR",
+   "stance": "EXIT",
+   "type": null,
+   "horizon_end": "2026-08-13",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-08-11",
+    "2026-08-13"
+   ],
+   "return_gbp_pct": -0.27,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 0.72,
+     "excess_pct": -0.99,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": 1.09,
+     "excess_pct": -1.36,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": 0.48,
+     "excess_pct": -0.74,
+     "right": true
+    }
+   },
+   "excess_pct": -0.99,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-076",
+   "date": "2026-08-11",
+   "tickers": "TECK",
+   "stance": "WAIT-FOR",
+   "type": null,
+   "horizon_end": "2026-10-22",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-08-11",
+    "2026-10-22"
+   ],
+   "return_gbp_pct": -10.12,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -1.4,
+     "excess_pct": -8.72,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 0.18,
+     "excess_pct": -10.3,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -0.97,
+     "excess_pct": -9.15,
+     "right": null
+    }
+   },
+   "excess_pct": -8.72,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-075",
+   "date": "2026-08-10",
+   "tickers": "DRO.AX",
+   "stance": "WAIT-FOR",
+   "type": null,
+   "horizon_end": "2026-10-31",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-08-10",
+    "2026-10-30"
+   ],
+   "return_gbp_pct": -36.81,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -2.18,
+     "excess_pct": -34.62,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -1.08,
+     "excess_pct": -35.73,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -1.29,
+     "excess_pct": -35.52,
+     "right": null
+    }
+   },
+   "excess_pct": -34.62,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-074",
+   "date": "2026-08-09",
+   "tickers": "MSFT",
+   "stance": "PASS",
+   "type": null,
+   "horizon_end": "2026-10-28",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-08-07",
+    "2026-10-28"
+   ],
+   "return_gbp_pct": 7.7,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -0.17,
+     "excess_pct": 7.87,
+     "right": false
+    },
+    "SPY": {
+     "return_gbp_pct": 1.35,
+     "excess_pct": 6.36,
+     "right": false
+    },
+    "60/40": {
+     "return_gbp_pct": -0.36,
+     "excess_pct": 8.06,
+     "right": false
+    }
+   },
+   "excess_pct": 7.87,
+   "right": false,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-073",
+   "date": "2026-08-09",
+   "tickers": "GLEN.L",
+   "stance": "WAIT-FOR",
+   "type": null,
+   "horizon_end": "2026-10-29",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-08-07",
+    "2026-10-29"
+   ],
+   "return_gbp_pct": -4.16,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -0.72,
+     "excess_pct": -3.43,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 0.58,
+     "excess_pct": -4.73,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -0.57,
+     "excess_pct": -3.59,
+     "right": null
+    }
+   },
+   "excess_pct": -3.43,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-072",
+   "date": "2026-08-09",
+   "tickers": "AZN.L / AZN (same directly listed ordinary share after ADR termination)",
+   "stance": "STAGED",
+   "type": null,
+   "horizon_end": "2026-10-30",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": 2,
+   "score_window": [
+    "2026-08-07",
+    "2026-10-30"
+   ],
+   "return_gbp_pct": 16.94,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -2.44,
+     "excess_pct": 19.39,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -1.26,
+     "excess_pct": 18.2,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -1.62,
+     "excess_pct": 18.56,
+     "right": null
+    }
+   },
+   "excess_pct": 19.39,
+   "right": null,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-071",
+   "date": "2026-08-09",
+   "tickers": "NFLX",
+   "stance": "WAIT",
+   "type": null,
+   "horizon_end": "2026-10-20",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-08-07",
+    "2026-10-20"
+   ],
+   "return_gbp_pct": -6.54,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -0.79,
+     "excess_pct": -5.75,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 0.58,
+     "excess_pct": -7.12,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -1.01,
+     "excess_pct": -5.53,
+     "right": null
+    }
+   },
+   "excess_pct": -5.75,
+   "right": null,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-070",
+   "date": "2026-08-07",
+   "tickers": "WDC",
+   "stance": "WAIT-FOR",
+   "type": null,
+   "horizon_end": "2026-11-05",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-08-07",
+    "2026-11-05"
+   ],
+   "return_gbp_pct": -38.2,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -4.36,
+     "excess_pct": -33.84,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -4.73,
+     "excess_pct": -33.47,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -2.32,
+     "excess_pct": -35.87,
+     "right": null
+    }
+   },
+   "excess_pct": -33.84,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-069",
+   "date": "2026-08-07",
+   "tickers": "SNDK",
+   "stance": "PASS",
+   "type": null,
+   "horizon_end": "2026-08-28",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-08-07",
+    "2026-08-28"
+   ],
+   "return_gbp_pct": 22.05,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 0.01,
+     "excess_pct": 22.04,
+     "right": false
+    },
+    "SPY": {
+     "return_gbp_pct": -0.87,
+     "excess_pct": 22.92,
+     "right": false
+    },
+    "60/40": {
+     "return_gbp_pct": -0.27,
+     "excess_pct": 22.32,
+     "right": false
+    }
+   },
+   "excess_pct": 22.04,
+   "right": false,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-068",
+   "date": "2026-08-06",
+   "tickers": "MRVL",
+   "stance": "PASS",
+   "type": null,
+   "horizon_end": "2026-08-28",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-08-06",
+    "2026-08-28"
+   ],
+   "return_gbp_pct": 2.24,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 0.35,
+     "excess_pct": 1.89,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": -0.53,
+     "excess_pct": 2.77,
+     "right": false
+    },
+    "60/40": {
+     "return_gbp_pct": -0.03,
+     "excess_pct": 2.27,
+     "right": false
+    }
+   },
+   "excess_pct": 1.89,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-067",
+   "date": "2026-08-05",
+   "tickers": "NVDA",
+   "stance": "HOLD",
+   "type": null,
+   "horizon_end": "2026-08-26",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-08-05",
+    "2026-08-26"
+   ],
+   "return_gbp_pct": -5.26,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -0.93,
+     "excess_pct": -4.33,
+     "right": false
+    },
+    "SPY": {
+     "return_gbp_pct": -1.41,
+     "excess_pct": -3.84,
+     "right": false
+    },
+    "60/40": {
+     "return_gbp_pct": -0.84,
+     "excess_pct": -4.42,
+     "right": false
+    }
+   },
+   "excess_pct": -4.33,
+   "right": false,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-066",
+   "date": "2026-08-05",
+   "tickers": "SNOW",
+   "stance": "WAIT-FOR",
+   "type": null,
+   "horizon_end": "2026-09-02",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-08-05",
+    "2026-09-02"
+   ],
+   "return_gbp_pct": -3.57,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -0.58,
+     "excess_pct": -2.99,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -0.7,
+     "excess_pct": -2.87,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -0.93,
+     "excess_pct": -2.64,
+     "right": null
+    }
+   },
+   "excess_pct": -2.99,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-065",
+   "date": "2026-08-05",
+   "tickers": "CRWD",
+   "stance": "PASS",
+   "type": null,
+   "horizon_end": "2026-08-26",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-08-05",
+    "2026-08-26"
+   ],
+   "return_gbp_pct": -10.7,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -0.93,
+     "excess_pct": -9.77,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": -1.41,
+     "excess_pct": -9.28,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": -0.84,
+     "excess_pct": -9.86,
+     "right": true
+    }
+   },
+   "excess_pct": -9.77,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-064",
+   "date": "2026-08-05",
+   "tickers": "KTOS",
+   "stance": "WAIT-FOR",
+   "type": null,
+   "horizon_end": "2026-11-15",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-08-05",
+    "2026-11-11"
+   ],
+   "return_gbp_pct": -32.69,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -1.15,
+     "excess_pct": -31.54,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 0.46,
+     "excess_pct": -33.15,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -0.66,
+     "excess_pct": -32.03,
+     "right": null
+    }
+   },
+   "excess_pct": -31.54,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-063",
+   "date": "2026-08-04",
+   "tickers": "SPCX",
+   "stance": "EXIT",
+   "type": "thesis",
+   "horizon_end": "2026-08-15",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-08-04",
+    "2026-08-14"
+   ],
+   "return_gbp_pct": 10.92,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 0.61,
+     "excess_pct": 10.3,
+     "right": false
+    },
+    "SPY": {
+     "return_gbp_pct": -0.06,
+     "excess_pct": 10.98,
+     "right": false
+    },
+    "60/40": {
+     "return_gbp_pct": 0.08,
+     "excess_pct": 10.84,
+     "right": false
+    }
+   },
+   "excess_pct": 10.3,
+   "right": false,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-062",
+   "date": "2026-08-04",
+   "tickers": "BOOK",
+   "stance": "DE-RISK",
+   "type": null,
+   "status": "skipped",
+   "gap": "no price-scorable ticker (process or book-level entry)"
+  },
+  {
+   "id": "DEC-061",
+   "date": "2026-08-04",
+   "tickers": "BOOK",
+   "stance": "DE-RISK",
+   "type": "thesis",
+   "status": "skipped",
+   "gap": "no price-scorable ticker (process or book-level entry)"
+  },
+  {
+   "id": "DEC-060",
+   "date": "2026-08-04",
+   "tickers": "BOOK",
+   "stance": "DE-RISK",
+   "type": null,
+   "status": "skipped",
+   "gap": "no price-scorable ticker (process or book-level entry)"
+  },
+  {
+   "id": "DEC-059",
+   "date": "2026-08-03",
+   "tickers": "RIO.L",
+   "stance": "WAIT-FOR",
+   "type": null,
+   "horizon_end": "2026-10-21",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-08-03",
+    "2026-10-21"
+   ],
+   "return_gbp_pct": -8.54,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 1.53,
+     "excess_pct": -10.07,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 2.53,
+     "excess_pct": -11.07,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 0.64,
+     "excess_pct": -9.18,
+     "right": null
+    }
+   },
+   "excess_pct": -10.07,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-058",
+   "date": "2026-08-02",
+   "tickers": "LJPY.L (also considered: GBJP.L, LJP3.L \u2014 both rejected, see Decision)",
+   "stance": "PASS",
+   "type": null,
+   "horizon_end": "2026-09-30",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "status": "skipped",
+   "gap": "no GBP price window for LJPY.L"
+  },
+  {
+   "id": "DEC-056",
+   "date": "2026-07-29",
+   "tickers": "NBIS (NASDAQ, USD) \u2014 basket also HY9H.SG, MU, AVGO, CRWV",
+   "stance": "SELL",
+   "type": "thesis",
+   "horizon_end": "2026-08-07",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": 5,
+   "score_window": [
+    "2026-07-29",
+    "2026-08-07"
+   ],
+   "return_gbp_pct": 22.21,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 3.7,
+     "excess_pct": 18.52,
+     "right": false
+    },
+    "SPY": {
+     "return_gbp_pct": 5.03,
+     "excess_pct": 17.18,
+     "right": false
+    },
+    "60/40": {
+     "return_gbp_pct": 2.56,
+     "excess_pct": 19.65,
+     "right": false
+    }
+   },
+   "excess_pct": 18.52,
+   "right": false,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-055",
+   "date": "2026-08-01",
+   "tickers": "LJPY.L (underlying JPY=X; risk-proxy FXY)",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-09-18",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "status": "skipped",
+   "gap": "no GBP price window for LJPY.L"
+  },
+  {
+   "id": "DEC-054",
+   "date": "2026-08-02",
+   "tickers": "LJPY / LJPY.L; reference pair USD/JPY; ISIN JE00B68GSP26",
+   "stance": "STAGGER",
+   "type": null,
+   "horizon_end": "2026-09-18",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "gap": "no GBP price window for LJPY; no GBP price window for LJPY.L; no GBP price window for ISIN; no GBP price window for JE00B68GSP26",
+   "basket_n": 2,
+   "score_window": [
+    "2026-07-31",
+    "2026-09-18"
+   ],
+   "return_gbp_pct": 9.12,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 2.99,
+     "excess_pct": 6.13,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 3.0,
+     "excess_pct": 6.11,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 1.73,
+     "excess_pct": 7.38,
+     "right": null
+    }
+   },
+   "excess_pct": 6.13,
+   "right": null,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-054",
+   "date": "2026-08-01",
+   "tickers": "LJPY.L, JPY=X",
+   "stance": "WAIT",
+   "type": "thesis",
+   "horizon_end": "2026-09-15",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "gap": "no GBP price window for LJPY.L",
+   "basket_n": 1,
+   "score_window": [
+    "2026-07-31",
+    "2026-09-15"
+   ],
+   "return_gbp_pct": -3.49,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 1.72,
+     "excess_pct": -5.21,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 1.52,
+     "excess_pct": -5.01,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 0.61,
+     "excess_pct": -4.1,
+     "right": null
+    }
+   },
+   "excess_pct": -5.21,
+   "right": null,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-053",
+   "date": "2026-08-01",
+   "tickers": "OKLO, CCJ (full deep-dives); scan universe SMR, NNE, LTBR, XE, IMSR, FISN, LEU, STDN, BWXT, GEV, DNN, UEC, URG, UUUU, NXE, UROY, CEG, VST, TLN (+URA/NLR benchmarks; FLR mentioned narratively only) \u2014 see `theses/2026-08-01-NUCLEAR-SCAN/scan_universe.json`; Westinghouse and Holtec confirmed genuinely pre-IPO (not yet investable); **X-Energy (XE) and Standard Nuclear (STDN) confirmed newly public in 2026 \u2014 a premise correction, both had been assumed private by the request itself**",
+   "stance": "PASS",
+   "type": null,
+   "horizon_end": "2026-08-07",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "gap": "no GBP price window for 2026",
+   "basket_n": 21,
+   "score_window": [
+    "2026-07-31",
+    "2026-08-07"
+   ],
+   "return_gbp_pct": 12.59,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 3.62,
+     "excess_pct": 8.97,
+     "right": false
+    },
+    "SPY": {
+     "return_gbp_pct": 3.52,
+     "excess_pct": 9.07,
+     "right": false
+    },
+    "60/40": {
+     "return_gbp_pct": 2.55,
+     "excess_pct": 10.04,
+     "right": false
+    }
+   },
+   "excess_pct": 8.97,
+   "right": false,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-052",
+   "date": "2026-08-01",
+   "tickers": "LMT",
+   "stance": "WAIT-FOR",
+   "type": null,
+   "horizon_end": "2026-10-31",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-07-31",
+    "2026-10-30"
+   ],
+   "return_gbp_pct": 10.85,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 1.09,
+     "excess_pct": 9.76,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 2.22,
+     "excess_pct": 8.63,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 0.87,
+     "excess_pct": 9.98,
+     "right": null
+    }
+   },
+   "excess_pct": 9.76,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-051",
+   "date": "2026-08-01",
+   "tickers": "BOOK",
+   "stance": "DE-RISK",
+   "type": null,
+   "status": "skipped",
+   "gap": "no price-scorable ticker (process or book-level entry)"
+  },
+  {
+   "id": "DEC-050",
+   "date": "2026-07-31",
+   "tickers": "BOOK",
+   "stance": "DE-RISK",
+   "type": null,
+   "status": "skipped",
+   "gap": "no price-scorable ticker (process or book-level entry)"
+  },
+  {
+   "id": "DEC-049",
+   "date": "2026-07-31",
+   "tickers": "XOM",
+   "stance": "WAIT-FOR",
+   "type": null,
+   "horizon_end": "2026-08-18",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-07-31",
+    "2026-08-18"
+   ],
+   "return_gbp_pct": 6.84,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 2.59,
+     "excess_pct": 4.26,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 2.39,
+     "excess_pct": 4.45,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 1.5,
+     "excess_pct": 5.34,
+     "right": null
+    }
+   },
+   "excess_pct": 4.26,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "filled": false,
+    "first_fill": null,
+    "levels": [
+     "XOM close <= 90 USD"
+    ],
+    "parsed_from_prose": true,
+    "buy_now_return_gbp_pct": 6.84,
+    "wait_return_gbp_pct": 0.0,
+    "waiting_gain_pct": -6.84
+   }
+  },
+  {
+   "id": "DEC-049",
+   "date": "2026-07-31",
+   "tickers": "ULVR.L",
+   "stance": "WAIT-FOR",
+   "type": null,
+   "horizon_end": "2026-10-31",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-07-31",
+    "2026-10-30"
+   ],
+   "return_gbp_pct": 2.7,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 1.09,
+     "excess_pct": 1.6,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 2.22,
+     "excess_pct": 0.48,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 0.87,
+     "excess_pct": 1.82,
+     "right": null
+    }
+   },
+   "excess_pct": 1.6,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-048",
+   "date": "2026-07-30",
+   "tickers": "BOOK; buys IMB.L, SAN.PA, VICI, NWG.L, SHEL.L, BARC.L, IGLS.L; sells ENR.DE, WPM, HY9H",
+   "stance": "DEPLOY-AND-PRUNE",
+   "type": null,
+   "status": "skipped",
+   "gap": "no price-scorable ticker (process or book-level entry)"
+  },
+  {
+   "id": "DEC-047",
+   "date": "2026-07-30",
+   "tickers": "BARC.L, NWG.L, DBK.DE, HSBA.L, 8306.T",
+   "stance": "BUY",
+   "type": null,
+   "horizon_end": "2026-10-30",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": 5,
+   "score_window": [
+    "2026-07-30",
+    "2026-10-30"
+   ],
+   "return_gbp_pct": -12.08,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 1.37,
+     "excess_pct": -13.44,
+     "right": false
+    },
+    "SPY": {
+     "return_gbp_pct": 2.72,
+     "excess_pct": -14.8,
+     "right": false
+    },
+    "60/40": {
+     "return_gbp_pct": 0.89,
+     "excess_pct": -12.97,
+     "right": false
+    }
+   },
+   "excess_pct": -13.44,
+   "right": false,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-046",
+   "date": "2026-07-29",
+   "tickers": "BOOK",
+   "stance": "DE-RISK-THEN-DEPLOY",
+   "type": "thesis",
+   "status": "skipped",
+   "gap": "no price-scorable ticker (process or book-level entry)"
+  },
+  {
+   "id": "DEC-045",
+   "date": "2026-07-28",
+   "tickers": "BOOK",
+   "stance": "DE-RISK",
+   "type": "thesis",
+   "status": "skipped",
+   "gap": "no price-scorable ticker (process or book-level entry)"
+  },
+  {
+   "id": "DEC-044",
+   "date": "2026-07-27",
+   "tickers": "SHA0.DE (XETRA, EUR)",
+   "stance": "PASS",
+   "type": "thesis",
+   "horizon_end": "2026-08-12",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-07-27",
+    "2026-08-12"
+   ],
+   "return_gbp_pct": -2.98,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 3.24,
+     "excess_pct": -6.21,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": 2.91,
+     "excess_pct": -5.89,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": 2.02,
+     "excess_pct": -5.0,
+     "right": true
+    }
+   },
+   "excess_pct": -6.21,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-043",
+   "date": "2026-07-24",
+   "tickers": "0700.HK (SEHK, HKD)",
+   "stance": "BUY",
+   "type": "thesis",
+   "horizon_end": "2026-08-31",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-07-24",
+    "2026-08-31"
+   ],
+   "return_gbp_pct": 2.76,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 2.93,
+     "excess_pct": -0.17,
+     "right": false
+    },
+    "SPY": {
+     "return_gbp_pct": 2.28,
+     "excess_pct": 0.47,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": 1.83,
+     "excess_pct": 0.93,
+     "right": true
+    }
+   },
+   "excess_pct": -0.17,
+   "right": false,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-043",
+   "date": "2026-07-23",
+   "tickers": "AMD (NASDAQ, USD)",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-08-05",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-07-23",
+    "2026-08-05"
+   ],
+   "return_gbp_pct": -11.72,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 3.22,
+     "excess_pct": -14.94,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 3.07,
+     "excess_pct": -14.79,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 2.6,
+     "excess_pct": -14.32,
+     "right": null
+    }
+   },
+   "excess_pct": -14.94,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-042",
+   "date": "2026-07-22",
+   "tickers": "LAC (NYSE/TSX, USD)",
+   "stance": "HOLD",
+   "type": "thesis",
+   "horizon_end": "2026-08-31",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-07-22",
+    "2026-08-31"
+   ],
+   "return_gbp_pct": 2.01,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 2.23,
+     "excess_pct": -0.22,
+     "right": false
+    },
+    "SPY": {
+     "return_gbp_pct": 1.3,
+     "excess_pct": 0.71,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": 1.48,
+     "excess_pct": 0.53,
+     "right": true
+    }
+   },
+   "excess_pct": -0.22,
+   "right": false,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-041",
+   "date": "2026-07-22",
+   "tickers": "INTC (NASDAQ, USD)",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-07-24",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-07-22",
+    "2026-07-24"
+   ],
+   "return_gbp_pct": -9.88,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -0.68,
+     "excess_pct": -9.2,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -0.96,
+     "excess_pct": -8.92,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -0.34,
+     "excess_pct": -9.54,
+     "right": null
+    }
+   },
+   "excess_pct": -9.2,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-039",
+   "date": "2026-07-21",
+   "tickers": "AAPL (NASDAQ, USD)",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-07-30",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-07-21",
+    "2026-07-30"
+   ],
+   "return_gbp_pct": 1.12,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -1.48,
+     "excess_pct": 2.59,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -1.48,
+     "excess_pct": 2.6,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -0.75,
+     "excess_pct": 1.87,
+     "right": null
+    }
+   },
+   "excess_pct": 2.59,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-038",
+   "date": "2026-07-21",
+   "tickers": "OCDO.L (LSE, GBX/pence)",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2027-02-28",
+   "horizon_source": "Review-by",
+   "resolved": false,
+   "basket_n": null,
+   "score_window": [
+    "2026-07-21",
+    "2026-11-12"
+   ],
+   "return_gbp_pct": 80.67,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 1.12,
+     "excess_pct": 79.54,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 2.66,
+     "excess_pct": 78.01,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 1.13,
+     "excess_pct": 79.53,
+     "right": null
+    }
+   },
+   "excess_pct": 79.54,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-037",
+   "date": "2026-07-21",
+   "tickers": "CRCL (NYSE, USD)",
+   "stance": "HOLD",
+   "type": "thesis",
+   "horizon_end": "2026-08-18",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-07-21",
+    "2026-08-18"
+   ],
+   "return_gbp_pct": -0.26,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 1.35,
+     "excess_pct": -1.61,
+     "right": false
+    },
+    "SPY": {
+     "return_gbp_pct": 1.37,
+     "excess_pct": -1.63,
+     "right": false
+    },
+    "60/40": {
+     "return_gbp_pct": 0.75,
+     "excess_pct": -1.01,
+     "right": false
+    }
+   },
+   "excess_pct": -1.61,
+   "right": false,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-036",
+   "date": "2026-07-20",
+   "tickers": "IONQ (NYSE, USD)",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-08-05",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-07-20",
+    "2026-08-05"
+   ],
+   "return_gbp_pct": 16.29,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 3.21,
+     "excess_pct": 13.08,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 3.44,
+     "excess_pct": 12.85,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 2.38,
+     "excess_pct": 13.9,
+     "right": null
+    }
+   },
+   "excess_pct": 13.08,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-036",
+   "date": "2026-07-20",
+   "tickers": "AI-INFRA CLUSTER \u2014 NVDA, AMZN, GOOGL, META, AVGO, ASML, NBIS (+ data-centre-power ENR/SU); BOOK-level theme",
+   "stance": "TRIM-TO-CAP",
+   "type": "thesis",
+   "horizon_end": "2026-08-15",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "gap": "no GBP price window for AI-INFRA; no GBP price window for CLUSTER",
+   "basket_n": 7,
+   "score_window": [
+    "2026-07-20",
+    "2026-08-14"
+   ],
+   "return_gbp_pct": 8.62,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 3.38,
+     "excess_pct": 5.24,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 3.73,
+     "excess_pct": 4.89,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 2.14,
+     "excess_pct": 6.48,
+     "right": null
+    }
+   },
+   "excess_pct": 5.24,
+   "right": null,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-035",
+   "date": "2026-07-17",
+   "tickers": "ICE (NYSE, USD)",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-07-30",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-07-17",
+    "2026-07-30"
+   ],
+   "return_gbp_pct": 11.78,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -0.19,
+     "excess_pct": 11.97,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -0.32,
+     "excess_pct": 12.1,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -0.16,
+     "excess_pct": 11.94,
+     "right": null
+    }
+   },
+   "excess_pct": 11.97,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-034",
+   "date": "2026-07-17",
+   "tickers": "AVAV (NASDAQ, USD)",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-09-30",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-07-17",
+    "2026-09-30"
+   ],
+   "return_gbp_pct": 1.39,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 4.47,
+     "excess_pct": -3.09,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 4.27,
+     "excess_pct": -2.88,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 2.1,
+     "excess_pct": -0.72,
+     "right": null
+    }
+   },
+   "excess_pct": -3.09,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-033",
+   "date": "2026-07-17",
+   "tickers": "SPCX",
+   "stance": "TRIM",
+   "type": "thesis",
+   "horizon_end": "2026-08-15",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-07-17",
+    "2026-08-14"
+   ],
+   "return_gbp_pct": 12.08,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 3.81,
+     "excess_pct": 8.26,
+     "right": false
+    },
+    "SPY": {
+     "return_gbp_pct": 3.67,
+     "excess_pct": 8.4,
+     "right": false
+    },
+    "60/40": {
+     "return_gbp_pct": 2.18,
+     "excess_pct": 9.89,
+     "right": false
+    }
+   },
+   "excess_pct": 8.26,
+   "right": false,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-032",
+   "date": "2026-07-18",
+   "tickers": "QCOM, CRM, SNPS (scan universe = 48 AI-stack names, see theses/2026-07-18-AITECH-SCAN/scan_universe.json)",
+   "stance": "CRM",
+   "type": "thesis",
+   "horizon_end": "2026-10-18",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": 3,
+   "score_window": [
+    "2026-07-17",
+    "2026-10-16"
+   ],
+   "return_gbp_pct": 21.08,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 3.34,
+     "excess_pct": 17.74,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 3.79,
+     "excess_pct": 17.28,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 1.76,
+     "excess_pct": 19.31,
+     "right": null
+    }
+   },
+   "excess_pct": 17.74,
+   "right": null,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-031",
+   "date": "2026-07-17",
+   "tickers": "COIN",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-07-30",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-07-17",
+    "2026-07-30"
+   ],
+   "return_gbp_pct": 4.0,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -0.19,
+     "excess_pct": 4.19,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -0.32,
+     "excess_pct": 4.32,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -0.16,
+     "excess_pct": 4.16,
+     "right": null
+    }
+   },
+   "excess_pct": 4.19,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-030",
+   "date": "2026-07-16",
+   "tickers": "NVO (NYSE ADR, USD); NOVO-B.CO (Copenhagen, DKK)",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-08-05",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": 2,
+   "score_window": [
+    "2026-07-16",
+    "2026-08-05"
+   ],
+   "return_gbp_pct": -12.44,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 2.62,
+     "excess_pct": -15.06,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 2.61,
+     "excess_pct": -15.05,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 1.82,
+     "excess_pct": -14.27,
+     "right": null
+    }
+   },
+   "excess_pct": -15.06,
+   "right": null,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-030",
+   "date": "2026-07-16",
+   "tickers": "NBIS",
+   "stance": "HOLD",
+   "type": "thesis",
+   "horizon_end": "2026-08-06",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-07-16",
+    "2026-08-06"
+   ],
+   "return_gbp_pct": 10.74,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 2.35,
+     "excess_pct": 8.39,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": 2.56,
+     "excess_pct": 8.18,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": 1.56,
+     "excess_pct": 9.18,
+     "right": true
+    }
+   },
+   "excess_pct": 8.39,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-029",
+   "date": "2026-07-16",
+   "tickers": "SAP (NYSE ADR, USD; held-line reference SAP.DE Xetra/EUR)",
+   "stance": "BUY-STAGED",
+   "type": "thesis",
+   "horizon_end": "2026-07-23",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-07-16",
+    "2026-07-23"
+   ],
+   "return_gbp_pct": -8.31,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -0.58,
+     "excess_pct": -7.73,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -0.44,
+     "excess_pct": -7.87,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -0.76,
+     "excess_pct": -7.55,
+     "right": null
+    }
+   },
+   "excess_pct": -7.73,
+   "right": null,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-028",
+   "date": "2026-07-15",
+   "tickers": "CBRS",
+   "stance": "SELL",
+   "type": "thesis",
+   "horizon_end": "2026-08-31",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-07-15",
+    "2026-08-31"
+   ],
+   "return_gbp_pct": 0.06,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 2.59,
+     "excess_pct": -2.53,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": 1.56,
+     "excess_pct": -1.5,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": 1.38,
+     "excess_pct": -1.32,
+     "right": true
+    }
+   },
+   "excess_pct": -2.53,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-027",
+   "date": "2026-07-15",
+   "tickers": "MU",
+   "stance": "SELL",
+   "type": "thesis",
+   "horizon_end": "2026-07-22",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-07-15",
+    "2026-07-22"
+   ],
+   "return_gbp_pct": 7.42,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 0.36,
+     "excess_pct": 7.07,
+     "right": false
+    },
+    "SPY": {
+     "return_gbp_pct": 0.25,
+     "excess_pct": 7.17,
+     "right": false
+    },
+    "60/40": {
+     "return_gbp_pct": -0.11,
+     "excess_pct": 7.53,
+     "right": false
+    }
+   },
+   "excess_pct": 7.07,
+   "right": false,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-026",
+   "date": "2026-07-14",
+   "tickers": "BZ=F, XLE",
+   "stance": "BUY-STAGED",
+   "type": "thesis",
+   "horizon_end": "2026-08-18",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": 2,
+   "score_window": [
+    "2026-07-14",
+    "2026-08-18"
+   ],
+   "return_gbp_pct": 8.49,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 0.9,
+     "excess_pct": 7.58,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 1.02,
+     "excess_pct": 7.47,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 0.31,
+     "excess_pct": 8.18,
+     "right": null
+    }
+   },
+   "excess_pct": 7.58,
+   "right": null,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-025",
+   "date": "2026-07-14",
+   "tickers": "JPY=X",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-07-31",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-07-14",
+    "2026-07-31"
+   ],
+   "return_gbp_pct": -2.07,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -1.64,
+     "excess_pct": -0.43,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -1.33,
+     "excess_pct": -0.74,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -1.16,
+     "excess_pct": -0.91,
+     "right": null
+    }
+   },
+   "excess_pct": -0.43,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "filled": false,
+    "first_fill": null,
+    "levels": [
+     "JPY=X close < 159.6 USD"
+    ],
+    "parsed_from_prose": true,
+    "buy_now_return_gbp_pct": -2.07,
+    "wait_return_gbp_pct": 0.0,
+    "waiting_gain_pct": 2.07
+   }
+  },
+  {
+   "id": "DEC-025",
+   "date": "2026-07-14",
+   "tickers": "IBM",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-07-23",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-07-14",
+    "2026-07-23"
+   ],
+   "return_gbp_pct": -4.2,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -1.33,
+     "excess_pct": -2.87,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -1.19,
+     "excess_pct": -3.0,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -1.19,
+     "excess_pct": -3.0,
+     "right": null
+    }
+   },
+   "excess_pct": -2.87,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "gap": "no Trigger line and no price level parseable from the Stance line"
+   }
+  },
+  {
+   "id": "DEC-024",
+   "date": "2026-07-14",
+   "tickers": "BE",
+   "stance": "PASS",
+   "type": "thesis",
+   "horizon_end": "2026-07-29",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-07-14",
+    "2026-07-29"
+   ],
+   "return_gbp_pct": -32.57,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -1.71,
+     "excess_pct": -30.86,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": -2.76,
+     "excess_pct": -29.81,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": -1.17,
+     "excess_pct": -31.4,
+     "right": true
+    }
+   },
+   "excess_pct": -30.86,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-023",
+   "date": "2026-07-13",
+   "tickers": "000660.KS, HY9H.F, SKHY",
+   "stance": "HOLD",
+   "type": "thesis",
+   "horizon_end": "2026-08-03",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": 3,
+   "score_window": [
+    "2026-07-13",
+    "2026-08-03"
+   ],
+   "return_gbp_pct": -10.37,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 0.11,
+     "excess_pct": -10.48,
+     "right": false
+    },
+    "SPY": {
+     "return_gbp_pct": 0.54,
+     "excess_pct": -10.91,
+     "right": false
+    },
+    "60/40": {
+     "return_gbp_pct": 0.2,
+     "excess_pct": -10.57,
+     "right": false
+    }
+   },
+   "excess_pct": -10.48,
+   "right": false,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-022",
+   "date": "2026-07-12",
+   "tickers": "GC=F, GLD, SGLN, GDX, AEM, WPM",
+   "stance": "BUY-STAGED",
+   "type": "thesis",
+   "horizon_end": "2026-10-12",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": 6,
+   "score_window": [
+    "2026-07-10",
+    "2026-10-12"
+   ],
+   "return_gbp_pct": 14.23,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 3.57,
+     "excess_pct": 10.65,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": 4.71,
+     "excess_pct": 9.52,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": 1.41,
+     "excess_pct": 12.82,
+     "right": null
+    }
+   },
+   "excess_pct": 10.65,
+   "right": null,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-021",
+   "date": "2026-07-10",
+   "tickers": "BOOK",
+   "stance": "DE-RISK",
+   "type": "thesis",
+   "status": "skipped",
+   "gap": "no price-scorable ticker (process or book-level entry)"
+  },
+  {
+   "id": "DEC-020",
+   "date": "2026-07-08",
+   "tickers": "BZ=F",
+   "stance": "PASS",
+   "type": "thesis",
+   "horizon_end": "2026-10-08",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-07-08",
+    "2026-10-08"
+   ],
+   "return_gbp_pct": 35.35,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 4.31,
+     "excess_pct": 31.04,
+     "right": false
+    },
+    "SPY": {
+     "return_gbp_pct": 5.4,
+     "excess_pct": 29.95,
+     "right": false
+    },
+    "60/40": {
+     "return_gbp_pct": 2.03,
+     "excess_pct": 33.31,
+     "right": false
+    }
+   },
+   "excess_pct": 31.04,
+   "right": false,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-019",
+   "date": "2026-07-08",
+   "tickers": "NBIS",
+   "stance": "HOLD",
+   "type": "thesis",
+   "horizon_end": "2026-07-29",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-07-08",
+    "2026-07-29"
+   ],
+   "return_gbp_pct": -31.38,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -0.43,
+     "excess_pct": -30.95,
+     "right": false
+    },
+    "SPY": {
+     "return_gbp_pct": -1.93,
+     "excess_pct": -29.46,
+     "right": false
+    },
+    "60/40": {
+     "return_gbp_pct": -0.29,
+     "excess_pct": -31.09,
+     "right": false
+    }
+   },
+   "excess_pct": -30.95,
+   "right": false,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-018",
+   "date": "2026-07-08",
+   "tickers": "PLTR",
+   "stance": "PASS",
+   "type": "thesis",
+   "horizon_end": "2026-08-10",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-07-08",
+    "2026-08-10"
+   ],
+   "return_gbp_pct": 31.4,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 2.98,
+     "excess_pct": 28.42,
+     "right": false
+    },
+    "SPY": {
+     "return_gbp_pct": 2.82,
+     "excess_pct": 28.58,
+     "right": false
+    },
+    "60/40": {
+     "return_gbp_pct": 1.92,
+     "excess_pct": 29.48,
+     "right": false
+    }
+   },
+   "excess_pct": 28.42,
+   "right": false,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-017",
+   "date": "2026-07-08",
+   "tickers": "TSLA",
+   "stance": "PASS",
+   "type": "thesis",
+   "horizon_end": "2026-07-22",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-07-08",
+    "2026-07-22"
+   ],
+   "return_gbp_pct": -4.94,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 1.02,
+     "excess_pct": -5.96,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": 0.43,
+     "excess_pct": -5.37,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": 0.5,
+     "excess_pct": -5.43,
+     "right": true
+    }
+   },
+   "excess_pct": -5.96,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-016",
+   "date": "2026-07-07",
+   "tickers": "278A.T",
+   "stance": "PASS",
+   "type": "thesis",
+   "horizon_end": "2026-09-30",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-07-07",
+    "2026-09-30"
+   ],
+   "return_gbp_pct": 122.6,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 3.23,
+     "excess_pct": 119.37,
+     "right": false
+    },
+    "SPY": {
+     "return_gbp_pct": 2.9,
+     "excess_pct": 119.7,
+     "right": false
+    },
+    "60/40": {
+     "return_gbp_pct": 1.12,
+     "excess_pct": 121.48,
+     "right": false
+    }
+   },
+   "excess_pct": 119.37,
+   "right": false,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-015",
+   "date": "2026-07-09",
+   "tickers": "BOOK",
+   "stance": "DE-RISK",
+   "type": "thesis",
+   "status": "skipped",
+   "gap": "no price-scorable ticker (process or book-level entry)"
+  },
+  {
+   "id": "DEC-014",
+   "date": "2026-07-09",
+   "tickers": "MU",
+   "stance": "HOLD",
+   "type": "thesis",
+   "horizon_end": "2026-09-30",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-07-09",
+    "2026-09-30"
+   ],
+   "return_gbp_pct": 8.63,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 2.82,
+     "excess_pct": 5.82,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": 2.86,
+     "excess_pct": 5.77,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": 1.03,
+     "excess_pct": 7.61,
+     "right": true
+    }
+   },
+   "excess_pct": 5.82,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-013",
+   "date": "2026-07-08",
+   "tickers": "FCX",
+   "stance": "HOLD",
+   "type": "thesis",
+   "outcome_state": "superseded",
+   "horizon_end": "2026-07-23",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-07-08",
+    "2026-07-23"
+   ],
+   "return_gbp_pct": 11.4,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -0.04,
+     "excess_pct": 11.44,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": -0.35,
+     "excess_pct": 11.74,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": -0.31,
+     "excess_pct": 11.7,
+     "right": true
+    }
+   },
+   "excess_pct": 11.44,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-012",
+   "date": "2026-07-08",
+   "tickers": "RR.L",
+   "stance": "HOLD",
+   "type": "thesis",
+   "horizon_end": "2026-07-30",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-07-08",
+    "2026-07-30"
+   ],
+   "return_gbp_pct": 4.54,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -0.63,
+     "excess_pct": 5.17,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": -0.98,
+     "excess_pct": 5.52,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": -0.29,
+     "excess_pct": 4.84,
+     "right": true
+    }
+   },
+   "excess_pct": 5.17,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-011",
+   "date": "2026-07-08",
+   "tickers": "AMZN",
+   "stance": "HOLD",
+   "type": "thesis",
+   "horizon_end": "2026-07-29",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-07-08",
+    "2026-07-29"
+   ],
+   "return_gbp_pct": -6.76,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -0.43,
+     "excess_pct": -6.33,
+     "right": false
+    },
+    "SPY": {
+     "return_gbp_pct": -1.93,
+     "excess_pct": -4.84,
+     "right": false
+    },
+    "60/40": {
+     "return_gbp_pct": -0.29,
+     "excess_pct": -6.48,
+     "right": false
+    }
+   },
+   "excess_pct": -6.33,
+   "right": false,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-010",
+   "date": "2026-07-08",
+   "tickers": "GOOGL",
+   "stance": "TRIM",
+   "type": "thesis",
+   "horizon_end": "2026-07-22",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-07-08",
+    "2026-07-22"
+   ],
+   "return_gbp_pct": -5.33,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 1.02,
+     "excess_pct": -6.35,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": 0.43,
+     "excess_pct": -5.76,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": 0.5,
+     "excess_pct": -5.83,
+     "right": true
+    }
+   },
+   "excess_pct": -6.35,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-009",
+   "date": "2026-07-08",
+   "tickers": "ASML",
+   "stance": "HOLD",
+   "type": "thesis",
+   "horizon_end": "2026-07-15",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-07-08",
+    "2026-07-15"
+   ],
+   "return_gbp_pct": 0.67,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 0.66,
+     "excess_pct": 0.02,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": 0.18,
+     "excess_pct": 0.5,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": 0.6,
+     "excess_pct": 0.07,
+     "right": true
+    }
+   },
+   "excess_pct": 0.02,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-008",
+   "date": "2026-07-08",
+   "tickers": "CRWV",
+   "stance": "PASS",
+   "type": "thesis",
+   "horizon_end": "2026-08-10",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-07-08",
+    "2026-08-10"
+   ],
+   "return_gbp_pct": -2.85,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 2.98,
+     "excess_pct": -5.82,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": 2.82,
+     "excess_pct": -5.67,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": 1.92,
+     "excess_pct": -4.77,
+     "right": true
+    }
+   },
+   "excess_pct": -5.82,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-007",
+   "date": "2026-07-06",
+   "tickers": "CBRS",
+   "stance": "PASS",
+   "type": "thesis",
+   "horizon_end": "2026-08-15",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-07-06",
+    "2026-08-14"
+   ],
+   "return_gbp_pct": 12.79,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 1.33,
+     "excess_pct": 11.46,
+     "right": false
+    },
+    "SPY": {
+     "return_gbp_pct": 2.2,
+     "excess_pct": 10.59,
+     "right": false
+    },
+    "60/40": {
+     "return_gbp_pct": 0.35,
+     "excess_pct": 12.45,
+     "right": false
+    }
+   },
+   "excess_pct": 11.46,
+   "right": false,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-006",
+   "date": "2026-07-06",
+   "tickers": "BOOK",
+   "stance": "DE-RISK",
+   "type": "thesis",
+   "status": "skipped",
+   "gap": "no price-scorable ticker (process or book-level entry)"
+  },
+  {
+   "id": "DEC-005",
+   "date": "2026-07-03",
+   "tickers": "NVDA",
+   "stance": "HOLD",
+   "type": "thesis",
+   "horizon_end": "2026-08-26",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-07-02",
+    "2026-08-26"
+   ],
+   "return_gbp_pct": 5.57,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": 0.49,
+     "excess_pct": 5.08,
+     "right": true
+    },
+    "SPY": {
+     "return_gbp_pct": 0.91,
+     "excess_pct": 4.66,
+     "right": true
+    },
+    "60/40": {
+     "return_gbp_pct": -0.16,
+     "excess_pct": 5.72,
+     "right": true
+    }
+   },
+   "excess_pct": 5.08,
+   "right": true,
+   "status": "scored"
+  },
+  {
+   "id": "DEC-004",
+   "date": "2026-07-03",
+   "tickers": "JPY=X",
+   "stance": "WAIT-FOR",
+   "type": "thesis",
+   "horizon_end": "2026-07-31",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-07-03",
+    "2026-07-31"
+   ],
+   "return_gbp_pct": -1.8,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -2.04,
+     "excess_pct": 0.24,
+     "right": null
+    },
+    "SPY": {
+     "return_gbp_pct": -0.83,
+     "excess_pct": -0.97,
+     "right": null
+    },
+    "60/40": {
+     "return_gbp_pct": -1.83,
+     "excess_pct": 0.03,
+     "right": null
+    }
+   },
+   "excess_pct": 0.24,
+   "right": null,
+   "status": "scored",
+   "wait_for": {
+    "filled": false,
+    "first_fill": null,
+    "levels": [
+     "JPY=X close < 159.6 USD"
+    ],
+    "parsed_from_prose": true,
+    "buy_now_return_gbp_pct": -1.8,
+    "wait_return_gbp_pct": 0.0,
+    "waiting_gain_pct": 1.8
+   }
+  },
+  {
+   "id": "DEC-003",
+   "date": "2026-07-03",
+   "tickers": "NBIS",
+   "stance": "HOLD",
+   "type": "thesis",
+   "horizon_end": "2026-07-29",
+   "horizon_source": "Review-by",
+   "resolved": true,
+   "basket_n": null,
+   "score_window": [
+    "2026-07-02",
+    "2026-07-29"
+   ],
+   "return_gbp_pct": -31.41,
+   "benchmarks": {
+    "VWRP.L": {
+     "return_gbp_pct": -2.11,
+     "excess_pct": -29.29,
+     "right": false
+    },
+    "SPY": {
+     "return_gbp_pct": -2.27,
+     "excess_pct": -29.14,
+     "right": false
+    },
+    "60/40": {
+     "return_gbp_pct": -1.84,
+     "excess_pct": -29.56,
+     "right": false
+    }
+   },
+   "excess_pct": -29.29,
+   "right": false,
+   "status": "scored"
+  }
+ ],
+ "caveats": [
+  "prospective record only: never score the committee on dates before the call was logged",
+  "returns are close-to-close in GBP from the entry-date close (not the typed Ref-price) to the horizon; currency comes from the venue suffix, so a USD-quoted .L line is treated as GBP",
+  "aggregates use resolved entries only; below n=10 they are indicative, and no seat should be reweighted below n=30",
+  "WAIT-FOR levels marked parsed_from_prose were read from the Stance line by regex, not a Trigger line"
+ ],
+ "errors": [
+  "CTCE price/FX fetch: HTTP Error 404: Not Found",
+  "CLCO price/FX fetch: No price data for CLCO",
+  "FX price/FX fetch: No price data for FX",
+  "LJPY price/FX fetch: HTTP Error 404: Not Found",
+  "ISIN price/FX fetch: HTTP Error 404: Not Found",
+  "JE00B68GSP26 price/FX fetch: HTTP Error 404: Not Found",
+  "2026 price/FX fetch: HTTP Error 404: Not Found",
+  "AI-INFRA price/FX fetch: HTTP Error 404: Not Found",
+  "CLUSTER price/FX fetch: HTTP Error 404: Not Found"
+ ]
+}

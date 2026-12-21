@@ -1,0 +1,31 @@
+name: pip-audit
+
+# Weekly known-vulnerability audit of the runtime dependencies (PyPI advisory DB / OSV).
+# Read-only: no issue, no PR. Dependabot (.github/dependabot.yml) remains the update path.
+on:
+  schedule:
+    - cron: "41 6 * * 1"   # Mondays 06:41 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pip-audit-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: python -m pip install --upgrade pip
+      - run: pip install pip-audit
+      - name: Audit requirements.txt
+        run: pip-audit -r requirements.txt --desc

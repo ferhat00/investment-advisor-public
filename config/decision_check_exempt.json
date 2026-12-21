@@ -1,0 +1,15 @@
+{
+  "_comment": "Merged decisions/ entries that fail `tools/decision_log.py check` but cannot be repaired, because scripts/contract_check.py freezes every merged line except '- Outcome:'. `check` reports their errors under 'waived' instead of failing. Never add an entry that is not yet on main: fix it before it merges instead. An exemption whose entry no longer has errors is itself an error, so the list cannot go stale.",
+  "exempt": {
+    "DEC-20261127-154500": "FCX TRIM, PR #328: written by hand; missing v2 machine lines (Horizon-days, Run-mode, Model, Prompt-SHA, Edge, Source, P-thesis); Forecasts after Kill.",
+    "DEC-20261128-130857": "3696.HK BUY, PR #329: written by hand; Trigger/Kill prose outside the price grammar, Model and Prompt-SHA on one line, duplicated Forecasts.",
+    "DEC-20261130-195250": "CF WAIT-FOR, PR #335: written by hand; Trigger/Kill prose outside the price grammar, Model and Prompt-SHA on one line, duplicated Forecasts.",
+    "DEC-20261212-112204": "CSCO WAIT-FOR, PR #373: written by hand; Trigger/Kill prose outside the price grammar, Model and Prompt-SHA on one line, duplicated Forecasts, machine lines out of place.",
+    "DEC-20261212-115200": "GLW WAIT-FOR, PR #374: written by hand in free form; no '### ' entry header and no machine lines.",
+    "DEC-20261212-122258": "LITE WAIT-FOR, PR #375: written by hand in free form; no '### ' entry header and no machine lines.",
+    "DEC-20261214-181227": "WDC BUY, PR #380: written by hand in free form; no '### ' entry header.",
+    "DEC-20261208-180558": "SE WAIT-FOR, PR #349: Trigger/Kill prose outside the price grammar, Model and Prompt-SHA on one line, duplicated Forecasts, machine lines out of place.",
+    "DEC-20261219-081500": "META TRIM, PR #393: Trigger/Kill prose outside the price grammar, Model and Prompt-SHA on one line, missing Outcome and Link.",
+    "DEC-20261219-082400": "TLN TRIM, PR #395: Trigger/Kill prose outside the price grammar, Run-mode actual-agents, Model prose, missing Prompt-SHA, Outcome and Link."
+  }
+}

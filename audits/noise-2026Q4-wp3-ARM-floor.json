@@ -1,0 +1,63 @@
+{
+  "label": "WP3 noise floor: ARM digest, buy-side, the pre-WP3 persona run twice (p0 vs p0 repeat)",
+  "runs": [
+    "2026-12-08-ARM-wp3p0",
+    "2026-12-08-ARM-wp3p0r"
+  ],
+  "skipped": [],
+  "thresholds": {
+    "size_band_pp": 1.0,
+    "flip_band": 0.2
+  },
+  "seats": {
+    "buy-side": {
+      "stance": {
+        "2026-12-08-ARM-wp3p0": "AVOID",
+        "2026-12-08-ARM-wp3p0r": "NEUTRAL"
+      },
+      "stance_flip": true,
+      "overlay": null,
+      "overlay_flip": false,
+      "flipped": true,
+      "sizing_pct_nav": {
+        "2026-12-08-ARM-wp3p0": 0,
+        "2026-12-08-ARM-wp3p0r": 0
+      },
+      "sizing_range_pp": 0,
+      "p_thesis": {
+        "2026-12-08-ARM-wp3p0": 0.62,
+        "2026-12-08-ARM-wp3p0r": null
+      },
+      "p_thesis_range": null,
+      "fair_value": {
+        "2026-12-08-ARM-wp3p0": 115,
+        "2026-12-08-ARM-wp3p0r": 147
+      },
+      "fair_value_rel_range_pct": 24.43,
+      "conviction_range": 1
+    }
+  },
+  "committee": {
+    "seats_compared": 1,
+    "seats_flipped": 1,
+    "share_flipped": 1.0,
+    "median_p_thesis": {
+      "2026-12-08-ARM-wp3p0": 0.61,
+      "2026-12-08-ARM-wp3p0r": null
+    },
+    "median_p_thesis_range": null,
+    "median_fair_value": {
+      "2026-12-08-ARM-wp3p0": 104.0,
+      "2026-12-08-ARM-wp3p0r": 147
+    },
+    "median_fair_value_rel_range_pct": 34.26,
+    "size_pct_nav": {
+      "2026-12-08-ARM-wp3p0": 0.0,
+      "2026-12-08-ARM-wp3p0r": 0.0
+    },
+    "size_range_pp": 0.0,
+    "seat_sizing_max_range_pp": 0,
+    "seat_sizing_widest": "buy-side"
+  },
+  "verdict": "noisy"
+}

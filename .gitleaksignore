@@ -1,0 +1,9 @@
+# Reviewed gitleaks false positives (fingerprint = commit:file:rule:line).
+# Both are generic-api-key hits on ordinary strings, not credentials:
+#  - tests/test_math.py:189  a test label/dict key name ("... key", "<field name>")
+#  - theses/AZN-2026-08-09/build_bundle.py:177  committee seat name + prose text (file since renamed)
+d2d256f7a926d6c6e852ff7c69c8868d5745ddce:theses/AZN-2026-08-09/build_bundle.py:generic-api-key:177
+795e93d4f69a1f184afa6cbafd98061465c05c55:tests/test_math.py:generic-api-key:189
+# Same two strings as seen by `gitleaks dir` (working-tree scan; fingerprint has no commit).
+tests/test_math.py:generic-api-key:228
+theses/2026-08-09-AZN/build_bundle.py:generic-api-key:177

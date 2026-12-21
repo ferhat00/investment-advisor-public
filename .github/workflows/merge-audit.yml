@@ -1,0 +1,74 @@
+name: Merge audit
+
+# Detective control for "merge only after green". Branch protection is not available for a
+# private repo on the free plan, so nothing server-side stops a merge on a pending or skipped
+# check (#273/#274 merged ~2 minutes before `CI ok` finished and the limits gate skipped itself).
+# Nightly, scripts/merge_audit.py lists PRs merged in the last 7 days whose required checks were
+# missing, not green, wrongly skipped, or finished after the merge, and opens ONE tracking issue
+# (fixed label + title) or comments on it if already open. Read-only apart from that issue.
+on:
+  schedule:
+    - cron: "47 5 * * *"   # daily 05:47 UTC
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Look-back window in days"
+        default: "7"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: merge-audit-${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+      checks: read
+      issues: write   # the tracking issue only
+    steps:
+      - uses: actions/checkout@v7
+      - name: Audit merged PRs
+        id: audit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          DAYS: ${{ inputs.days || '7' }}
+        run: |
+          set +e
+          python scripts/merge_audit.py --days "$DAYS" --json merge_audit.json --md merge_audit.md
+          echo "rc=$?" >> "$GITHUB_OUTPUT"
+      - name: Job summary
+        if: ${{ always() }}
+        run: '[ -f merge_audit.md ] && cat merge_audit.md >> "$GITHUB_STEP_SUMMARY" || true'
+      - name: Open or update the tracking issue
+        if: ${{ steps.audit.outputs.rc == '1' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          LABEL: merge-audit
+          TITLE: "PRs merged without green checks"
+        run: |
+          gh label create "$LABEL" --color B60205 \
+            --description "Opened by .github/workflows/merge-audit.yml" 2>/dev/null || true
+          { cat merge_audit.md; echo; echo "Run: ${RUN_URL}"; } > body.md
+          num=$(gh issue list --state open --label "$LABEL" --limit 50 --json number,title \
+                  --jq "map(select(.title == \"$TITLE\")) | .[0].number // empty")
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --body-file body.md
+          else
+            gh issue create --title "$TITLE" --label "$LABEL" --body-file body.md
+          fi
+      # Exit contract of merge_audit.py: 0 clean, 1 findings (issue above), 2 the audit itself
+      # failed. 2 must not touch the issue (there is no valid report), only fail the job.
+      - name: Fail when the audit itself could not run
+        if: ${{ steps.audit.outputs.rc != '0' && steps.audit.outputs.rc != '1' }}
+        run: |
+          echo "::error title=Merge audit failed::merge_audit.py exited ${{ steps.audit.outputs.rc }}; see the Audit merged PRs step log. No issue was opened or updated."
+          exit 1

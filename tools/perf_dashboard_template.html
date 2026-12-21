@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Portfolio performance</title>
+<style>
+:root{color-scheme:light;--bg:#f6f6f5;--surface:#fff;--raise:#f1f1ef;--text:#191919;--text2:#666666;--line:#e4e4e1;--grid:#ececea;
+--s1:#257de0;--s2:#f47230;--neg:#ec4647;--mid:#efefef;--good:#006c10;--bad:#b3261e;--warnbg:#fdf3d8;--focus:#257de0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#111;--surface:#191919;--raise:#242424;--text:#efefef;--text2:#9c9c9c;
+--line:#303030;--grid:#2a2a2a;--s1:#338ced;--s2:#e76624;--neg:#eb6263;--mid:#383838;--good:#4cc65f;--bad:#ff8f88;--warnbg:#3a300f;--focus:#338ced}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111;--surface:#191919;--raise:#242424;--text:#efefef;--text2:#9c9c9c;
+--line:#303030;--grid:#2a2a2a;--s1:#338ced;--s2:#e76624;--neg:#eb6263;--mid:#383838;--good:#4cc65f;--bad:#ff8f88;--warnbg:#3a300f;--focus:#338ced}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,select,input{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 10px}
+button{cursor:pointer}button:hover{background:var(--raise)}:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+header,#filters,nav,main{max-width:1240px;margin:0 auto;padding:0 20px}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:18px;padding-bottom:10px}
+h1{font-size:19px;margin:0}header .sub{color:var(--text2);flex:1;min-width:200px}
+#filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-bottom:10px}
+.seg{display:inline-flex}.seg button{border-radius:0;margin-left:-1px}.seg button:first-child{border-radius:6px 0 0 6px;margin:0}.seg button:last-child{border-radius:0 6px 6px 0}
+.seg button[aria-pressed=true]{background:var(--text);color:var(--surface);border-color:var(--text)}
+label{color:var(--text2);display:inline-flex;gap:6px;align-items:center}
+nav{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line)}
+nav button{border:0;background:none;border-radius:0;padding:8px 12px;color:var(--text2);white-space:nowrap;border-bottom:2px solid transparent}
+nav button[aria-selected=true]{color:var(--text);font-weight:600;border-bottom-color:var(--text)}
+main{padding-top:16px;padding-bottom:60px}
+.note{background:var(--warnbg);border-radius:8px;padding:8px 12px;margin:0 0 12px}.note p{margin:2px 0}
+.hero{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:flex-end;margin-bottom:14px}.hero .big{font-size:52px;line-height:1.05;font-weight:600}
+.hero .cap{color:var(--text2)}.hero .side{padding-bottom:6px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.tile .l{color:var(--text2);font-size:12.5px}.tile .v{font-size:21px;font-weight:600}.tile .d{color:var(--text2);font-size:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:14px;min-width:0}
+.card h2{font-size:15px;margin:0}.card .s{color:var(--text2);font-size:12.5px;margin:2px 0 8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+@media(max-width:860px){.two,.three{grid-template-columns:1fr;gap:0}.tiles{grid-template-columns:1fr 1fr}.hero .big{font-size:48px}header,#filters,nav,main{padding-left:12px;padding-right:12px}}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:5px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
+th{color:var(--text2);font-weight:500}th.t,td.t{text-align:left}th button{border:0;background:none;padding:0;color:inherit;font-weight:500}
+td.pos{color:var(--good)}td.neg{color:var(--bad)}td.heat{border:1px solid var(--surface);border-radius:3px}
+details{margin-top:6px}summary{cursor:pointer;color:var(--text2);font-size:12.5px}
+#drop{position:fixed;inset:0;display:none;place-items:center;background:color-mix(in srgb,var(--bg) 85%,transparent);z-index:9;font-size:20px;border:3px dashed var(--s1)}
+#drop.on{display:grid}.empty{text-align:center;padding:70px 20px;color:var(--text2);border:2px dashed var(--line);border-radius:10px}
+.empty b{display:block;color:var(--text);font-size:18px;margin-bottom:6px}dl{margin:0}dt{font-weight:600;margin-top:8px}dd{margin:0;color:var(--text2)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;align-items:center}
+</style>
+</head>
+<body>
+<header><h1>Portfolio performance</h1><div class="sub" id="sub"></div>
+<button id="pick">Load CSV files</button><input id="file" type="file" accept=".csv,text/csv" multiple hidden>
+<button id="theme" aria-label="Switch light or dark">Light / dark</button></header>
+<div id="filters" hidden><span class="seg" id="presets"></span>
+<label>From <input type="date" id="from"></label><label>to <input type="date" id="to"></label>
+<label>Benchmark <select id="bench"></select></label></div>
+<nav id="tabs" role="tablist" hidden></nav>
+<main id="main"></main>
+<div id="drop">Drop the CSV files or the portfolio_data folder</div>
+<script type="application/json" id="embedded">/*__DATA__*/</script>
+<script>/*__PLOTLY__*/</script>
+<script>/*__ENGINE__*/</script>
+<script>
+"use strict";
+const E = PerfEngine, $ = id => document.getElementById(id);
+let files = {}, built = null, dropped = [], preset = "YTD", tab = "Overview", plots = [], cache = {};
+const st = { start: null, end: null, key: "spy_gbp", q: "", side: "", kind: "", sort: ["time", -1], shown: 200 };
+
+// ---- formatting and DOM (all text goes in through textContent)
+const ok = x => typeof x === "number" && Number.isFinite(x);
+const pct = (x, d = 1, sign = true) => ok(x) ? (sign && x > 0 ? "+" : x < 0 ? "\u2212" : "") + (Math.abs(x) * 100).toFixed(d) + "%" : "\u2013";
+const num = (x, d = 2) => ok(x) ? (x < 0 ? "\u2212" : "") + Math.abs(x).toLocaleString("en-GB", { minimumFractionDigits: d, maximumFractionDigits: d }) : "\u2013";
+const gbp = (x, d = 0, sign = false) => ok(x) ? (x < -0.5 * 10 ** -d ? "\u2212" : sign && x > 0 ? "+" : "") + "\u00a3" + Math.abs(x).toLocaleString("en-GB", { minimumFractionDigits: d, maximumFractionDigits: d }) : "\u2013";
+const days = x => ok(x) ? (x < 10 ? x.toFixed(1) : Math.round(x)) + " days" : "\u2013";
+function el(tag, attrs, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) if (k === "on") for (const [e, f] of Object.entries(v)) n.addEventListener(e, f); else if (k === "style") Object.assign(n.style, v); else if (v !== null && v !== undefined) n.setAttribute(k, v);
+  for (const c of kids.flat()) if (c !== null && c !== undefined) n.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  return n;
+}
+const plotText = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");   // Plotly reads a little HTML in labels
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const card = (title, sub, ...kids) => el("section", { class: "card" }, el("h2", {}, title), sub ? el("div", { class: "s" }, sub) : null, kids);
+const tile = (l, v, d) => el("div", { class: "tile" }, el("div", { class: "l" }, l), el("div", { class: "v" }, v), d ? el("div", { class: "d" }, d) : null);
+/** cols: [{h, f(row)->text, t:left-aligned, c(row)->signed number for colour}] */
+function table(cols, rows) {
+  return el("div", { class: "scroll" }, el("table", {}, el("thead", {}, el("tr", {}, cols.map(c => el("th", { class: c.t ? "t" : null, scope: "col" }, c.hn || c.h)))),
+    el("tbody", {}, rows.map(r => el("tr", {}, cols.map(c => { const s = c.c && c.c(r); return el("td", { class: [c.t ? "t" : "", ok(s) && s !== 0 ? (s > 0 ? "pos" : "neg") : ""].join(" ").trim() || null }, c.f(r)); }))))));
+}
+const asTable = (cols, rows) => el("details", {}, el("summary", {}, "Show as table"), table(cols, rows));
+
+// ---- charts
+function plot(height, traces, layout = {}, label = "") {
+  const n = el("div", { role: "img", "aria-label": label, style: { height: height + "px" } });
+  plots.push(() => {
+    const g = css("--grid"), t2 = css("--text2"), ax = { gridcolor: g, linecolor: g, zerolinecolor: css("--line"), tickfont: { color: t2 }, fixedrange: true, automargin: true };
+    const l = { paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)", font: { family: "system-ui,-apple-system,Segoe UI,Roboto,sans-serif", size: 12, color: css("--text") },
+      margin: { l: 10, r: 14, t: 8, b: 10 }, hovermode: "x unified", hoverlabel: { bgcolor: css("--surface"), bordercolor: css("--line"), font: { color: css("--text") } },
+      legend: { orientation: "h", x: 0, y: 1.01, yanchor: "bottom", font: { color: css("--text") } }, bargap: 0.35, barcornerradius: 4, ...layout };
+    l.xaxis = { ...ax, showgrid: false, ...(layout.xaxis || {}) }; l.yaxis = { ...ax, ...(layout.yaxis || {}) };
+    l.showlegend = layout.showlegend ?? traces().length > 1;
+    if (l.showlegend) l.margin = { ...l.margin, t: 30 };
+    Plotly.newPlot(n, traces(), l, { displayModeBar: false, responsive: true, locale: "gbp", locales: { gbp: { dictionary: {}, format: { currency: ["\u00a3", ""] } } } });
+  });
+  return n;
+}
+const line = (x, y, name, color, extra = {}) => ({ type: "scatter", mode: "lines", x, y, name, line: { color: css(color), width: 2 }, ...extra });
+const PCT = { tickformat: "+.0%" };
+function bars(labels, values, fmt, label, names) {
+  const h = Math.max(120, 30 + labels.length * 24);
+  return plot(h, () => [{ type: "bar", orientation: "h", y: labels.map(plotText), x: values, customdata: (names || labels).map(plotText), text: values.map(fmt), textposition: "outside", cliponaxis: false,
+    textfont: { color: css("--text") }, marker: { color: values.map(v => css(v < 0 ? "--neg" : "--s1")) }, hovertemplate: "%{customdata}: %{text}<extra></extra>" }],
+    { hovermode: "closest", yaxis: { autorange: "reversed", type: "category", showgrid: false }, xaxis: { showticklabels: false, showgrid: false, zeroline: true,
+      range: (() => { const lo = Math.min(0, ...values), hi = Math.max(0, ...values), p = (hi - lo || 1) * 0.22; return [lo < 0 ? lo - p : 0, hi > 0 ? hi + p : 0]; })() }, margin: { l: 10, r: 10, t: 4, b: 4 } }, label);
+}
+
+// ---- data
+const nav = () => files.nav || [], bench = () => files.benchmarks || [];
+const orders = () => cache.orders || (cache.orders = E.orders(files.trades || []));
+const bname = () => E.BENCHES[st.key];
+function bounds() {
+  const d = nav().length ? nav().map(r => r.date) : orders().map(o => o.time.slice(0, 10));
+  return d.length ? [d[0], d[d.length - 1]] : [null, null];
+}
+function setPreset(p) { const [a, b] = bounds(); preset = p; st.end = b; st.start = E.windowStart(b, p, a); if (st.start < a) st.start = a; }
+const stats = () => cache.core || (cache.core = nav().length ? E.core(nav(), bench(), st.start, st.end, st.key) : {});
+const trade = () => cache.trade || (cache.trade = E.trading(orders(), st.start, st.end, stats().avg_nav_gbp));
+const ser = () => cache.ser || (cache.ser = E.series(nav(), bench(), st.start, st.end, st.key));
+const closes = () => orders().filter(o => o.is_close && o.time.slice(0, 10) >= st.start && o.time.slice(0, 10) <= st.end);
+const need = (...names) => { const miss = names.filter(n => !(files[n] || []).length); return miss.length ? el("div", { class: "empty" }, el("b", {}, "This tab needs " + miss.map(m => m + ".csv").join(" and ")), "Drop the file here, or drop the whole portfolio_data folder.") : null; };
+const builtNote = () => card("Only in the built dashboard", null, el("p", {}, "Confidence intervals, risk contribution, held-versus-traded attribution and estimated costs need price data, so they appear when the page is built by the portfolio_perf.py run command, not from dropped files."));
+const boot = () => built && built.bootstrap && (preset === "YTD" || preset === "ALL") && st.key === "spy_gbp" ? built.bootstrap[preset] : null;
+
+// ---- tabs
+const TABS = {
+  Overview() {
+    const s = stats(), t = files.trades ? trade() : null, out = [];
+    if (!nav().length) return [need("nav")].concat(t ? TABS.Trading() : []);
+    const x = ser(), b0 = x.blevels[0], hasB = ok(s.bench_return), bt = boot();
+    out.push(el("div", { class: "hero" }, el("div", {}, el("div", { class: "cap" }, "Time-weighted return, " + s.base_date + " to " + s.end_date), el("div", { class: "big" }, pct(s.return))),
+      el("div", { class: "side" }, hasB ? el("div", {}, `${bname()} ${pct(s.bench_return)}, so ${(Math.abs(s.excess) * 100).toFixed(1)} percentage points ${s.excess >= 0 ? "ahead" : "behind"}`) : null,
+        el("div", { class: "cap" }, `${gbp(s.pnl_gbp, 0, true)} profit or loss, after ${gbp(s.net_flows_gbp, 0, true)} net deposits`))));
+    out.push(el("div", { class: "tiles" }, tile("Account value", gbp(x.nav[x.nav.length - 1]), nav()[nav().length - 1].provisional && x.dates[x.dates.length - 1] === nav()[nav().length - 1].date ? "provisional" : null),
+      tile("Sharpe ratio", num(s.sharpe), bt && ok(bt.sharpe_lo) ? `90% range ${num(bt.sharpe_lo, 1)} to ${num(bt.sharpe_hi, 1)}` : hasB ? `${bname()} ${num(s.bench_sharpe)}` : null),
+      tile("Volatility", pct(s.vol, 1, false), hasB ? `${bname()} ${pct(s.bench_vol, 1, false)}` : null), tile("Current drawdown", pct(s.drawdown), "from the peak in this period"),
+      tile("Maximum drawdown", pct(s.max_drawdown), hasB ? `${bname()} ${pct(s.bench_max_drawdown)}` : null), tile("Beta", num(s.beta), hasB ? "to " + bname() : "needs benchmarks.csv"),
+      t ? tile("Win rate", pct(t.win_rate, 0, false), `${t.closes} closed trades`) : null, t ? tile("Profit factor", num(t.profit_factor), `${gbp(t.realized_gbp, 0, true)} realised`) : null));
+    out.push(card("Growth", "Rebased to 0% at the start of the period; deposits removed", plot(320, () => [line(x.dates, x.levels.map(v => v / x.levels[0] - 1), "Portfolio", "--s1", { hovertemplate: "%{y:+.1%}" })]
+      .concat(hasB ? [line(x.dates, x.blevels.map(v => v / b0 - 1), bname(), "--s2", { hovertemplate: "%{y:+.1%}" })] : []), { yaxis: PCT }, "Cumulative return of the portfolio and the benchmark")));
+    const dd = E.drawdownPath(x.levels);
+    out.push(card("Drawdown", "Distance below the highest point so far in the period", plot(200, () => [line(x.dates, dd, "Portfolio", "--s1", { fill: "tozeroy", fillcolor: css("--s1") + "1a", hovertemplate: "%{y:.1%}" })]
+      .concat(hasB ? [line(x.dates, E.drawdownPath(x.blevels), bname(), "--s2", { hovertemplate: "%{y:.1%}" })] : []), { yaxis: { tickformat: ".0%" } }, "Drawdown of the portfolio and the benchmark")));
+    out.push(card("Account value", "In pounds, deposits and withdrawals included", plot(200, () => [line(x.dates, x.nav, "Account value", "--s1", { hovertemplate: "%{y:$,.0f}" })], { yaxis: { tickformat: "$~s" } }, "Account value")));
+    return out;
+  },
+  Returns() {
+    const miss = need("nav"); if (miss) return [miss];
+    const [a, z] = bounds(), out = [], rows = ["1M", "3M", "6M", "YTD", "1Y", "ALL"].map(w => ({ w, s: E.windowStart(z, w, a) })).filter(r => r.w === "ALL" || r.s > a);
+    for (const r of rows) { r.c = E.core(nav(), bench(), r.s, z, st.key); r.b = {}; for (const k in E.BENCHES) r.b[k] = E.core(nav(), bench(), r.s, z, k).bench_return; }
+    out.push(card("Returns by period", `To ${z}, whatever date range is selected above. Periods under a year are not annualised.`, table([{ h: "Period", t: 1, f: r => r.w === "ALL" ? "Since " + r.c.base_date : r.w },
+      { h: "Portfolio", f: r => pct(r.c.return), c: r => r.c.return }, { h: "Per year", f: r => pct(r.c.cagr), c: r => r.c.cagr }, { h: "Money-weighted", f: r => pct(r.c.mwr), c: r => r.c.mwr },
+      { h: "Profit or loss", f: r => gbp(r.c.pnl_gbp, 0, true), c: r => r.c.pnl_gbp }, ...Object.entries(E.BENCHES).map(([k, n]) => ({ h: n, f: r => pct(r.b[k]), c: r => r.b[k] }))], rows)));
+    const all = E.series(nav(), bench(), a, z, st.key), m = E.monthly(all.dates, all.levels), mb = all.blevels.every(ok) ? E.monthly(all.dates, all.blevels) : {};
+    const years = [...new Set(Object.keys(m).map(k => k.slice(0, 4)))], top = Math.max(...Object.values(m).map(Math.abs)), MN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    out.push(card("Monthly returns", "Blue is a gain, red is a loss, stronger is larger. All stored history.", el("div", { class: "scroll" }, el("table", {}, el("thead", {}, el("tr", {}, el("th", { class: "t" }, "Year"), MN.map(x => el("th", {}, x)))),
+      el("tbody", {}, years.map(y => el("tr", {}, el("td", { class: "t" }, y), MN.map((_, i) => { const v = m[`${y}-${String(i + 1).padStart(2, "0")}`];
+        return el("td", { class: "heat", style: ok(v) ? { background: `color-mix(in srgb, var(${v < 0 ? "--neg" : "--s1"}) ${Math.round(8 + 47 * Math.abs(v) / top)}%, var(--mid))` } : {} }, ok(v) ? pct(v) : ""); }))))))));
+    const mk = Object.keys(m).filter(k => k >= st.start.slice(0, 7) && k <= st.end.slice(0, 7));
+    out.push(card("Months against the benchmark", null, plot(240, () => [{ type: "bar", name: "Portfolio", x: mk, y: mk.map(k => m[k]), marker: { color: css("--s1") }, hovertemplate: "%{y:+.1%}" }]
+      .concat(mk.some(k => ok(mb[k])) ? [{ type: "bar", name: bname(), x: mk, y: mk.map(k => mb[k]), marker: { color: css("--s2") }, hovertemplate: "%{y:+.1%}" }] : []), { barmode: "group", bargroupgap: 0.12, yaxis: PCT, xaxis: { type: "category" } }, "Monthly returns"),
+      asTable([{ h: "Month", t: 1, f: k => k }, { h: "Portfolio", f: k => pct(m[k]), c: k => m[k] }, { h: bname(), f: k => pct(mb[k]), c: k => mb[k] }], mk)));
+    const x = ser(), before = all.r.filter((_, i) => all.rdates[i] <= x.dates[0]);
+    if (before.length >= 60 && x.r.length > 2) {
+      const c = E.cone(before, x.r.length), dt = [x.dates[0], ...x.rdates], lv = [1]; x.r.forEach(r => lv.push(lv[lv.length - 1] * (1 + r)));
+      out.push(card("Outlook cone", `What the ${before.length} trading days before ${x.dates[0]} implied, with a 90% range, against what happened. It describes the earlier period. It is not a forecast.`, plot(260, () => [
+        { type: "scatter", mode: "lines", x: dt, y: c.map(p => p.hi - 1), line: { width: 0 }, showlegend: false, hoverinfo: "skip" },
+        { type: "scatter", mode: "lines", x: dt, y: c.map(p => p.lo - 1), line: { width: 0 }, fill: "tonexty", fillcolor: css("--text2") + "22", name: "90% range", hoverinfo: "skip" },
+        line(dt, c.map(p => p.mid - 1), "Implied middle", "--text2", { line: { color: css("--text2"), width: 1.5, dash: "6px,4px" }, hovertemplate: "%{y:+.1%}" }),
+        line(dt, lv.map(v => v - 1), "Actual", "--s1", { hovertemplate: "%{y:+.1%}" })], { yaxis: PCT }, "Actual return against the range implied by earlier returns")));
+    } else out.push(card("Outlook cone", null, el("p", { class: "s" }, "Pick a period that starts at least 60 trading days after the history begins.")));
+    out.push(card("Daily returns", `${x.r.length} trading days`, plot(220, () => [{ type: "histogram", x: x.r, nbinsx: 40, marker: { color: css("--s1") }, hovertemplate: "%{x}: %{y} days<extra></extra>" }], { bargap: 0.08, barcornerradius: 2, hovermode: "closest", xaxis: { tickformat: "+.0%" } }, "Distribution of daily returns")));
+    return out;
+  },
+  Risk() {
+    const miss = need("nav"); if (miss) return [miss];
+    const s = stats(), out = [], r = E.rolling(nav(), bench(), st.start, st.end, st.key), P = (l, v, why) => ({ l, v, why });
+    const bt = boot();
+    if (bt && ok(bt.alpha_lo)) out.push(card("How sure can we be?", `Block bootstrap on ${bt.n} daily returns`, el("p", {}, `The Sharpe ratio is ${num(s.sharpe)}, with a 90% range of ${num(bt.sharpe_lo, 1)} to ${num(bt.sharpe_hi, 1)}. Annual alpha is ${pct(s.alpha)}, with a 90% range of ${pct(bt.alpha_lo)} to ${pct(bt.alpha_hi)}.`),
+      el("p", { class: "s" }, bt.alpha_lo < 0 && bt.alpha_hi > 0 ? "The alpha range includes zero, so this record alone does not show skill or the lack of it." : bt.alpha_lo > 0 ? "The whole alpha range is above zero." : "The whole alpha range is below zero.")));
+    out.push(el("div", { class: "two" }, card("Risk", null, table([{ h: "Measure", t: 1, f: x => x.l }, { h: "Value", f: x => x.v }, { h: "What it means", t: 1, f: x => x.why }], [
+      P("Volatility", pct(s.vol, 1, false), "per year"), P("Downside deviation", pct(s.downside_dev, 1, false), "per year, losses only"), P("Maximum drawdown", pct(s.max_drawdown), "worst fall from a peak"),
+      P("Current drawdown", pct(s.drawdown), "today against the peak"), P("Ulcer index", pct(s.ulcer, 1, false), "depth and length of drawdowns"), P("CDaR 95%", pct(s.cdar95), "average of the worst 5% of drawdown days"),
+      P("VaR 95%", pct(s.var95, 2, false), "1 day in 20 lost more than this"), P("CVaR 95%", pct(s.cvar95, 2, false), "average loss on those days"), P("Skew", num(s.skew), "below 0: larger losses than gains"),
+      P("Excess kurtosis", num(s.kurtosis), "above 0: more extreme days"), P("Best day", pct(s.best_day), ""), P("Worst day", pct(s.worst_day), ""), P("Positive days", pct(s.positive_days, 0, false), "")])),
+      card("Ratios", ok(s.beta) ? "Against " + bname() : "Drop benchmarks.csv for benchmark ratios", table([{ h: "Measure", t: 1, f: x => x.l }, { h: "Value", f: x => x.v }, { h: "What it means", t: 1, f: x => x.why }], [
+      P("Sharpe", num(s.sharpe), "return over cash per unit of risk"), P("Sortino", num(s.sortino), "same, counting only downside risk"), P("Calmar", num(s.calmar), s.days < 365 ? "needs a full year" : "yearly return over maximum drawdown"),
+      P("Omega", num(s.omega), "gains over losses, after cash"), P("Alpha", pct(s.alpha), "per year, not explained by the benchmark"), P("Beta", num(s.beta), "move per 1% benchmark move"), P("Correlation", num(s.correlation), ""),
+      P("Tracking error", pct(s.tracking_error, 1, false), "per year"), P("Information ratio", num(s.information_ratio), "excess return per unit of tracking error"), P("Up capture", pct(s.up_capture, 0, false), "share of the benchmark's up days"),
+      P("Down capture", pct(s.down_capture, 0, false), "share of the benchmark's down days")]))));
+    if (r.dates.length > 1) out.push(el("div", { class: "three" }, card("Rolling volatility", "63 trading days, per year", plot(190, () => [line(r.dates, r.vol, "Volatility", "--s1", { hovertemplate: "%{y:.1%}" })], { yaxis: { tickformat: ".0%", rangemode: "tozero" } }, "Rolling volatility")),
+      card("Rolling Sharpe", "63 trading days", plot(190, () => [line(r.dates, r.sharpe, "Sharpe", "--s1", { hovertemplate: "%{y:.2f}" })], {}, "Rolling Sharpe ratio")),
+      card("Rolling beta", "63 trading days, to " + bname(), plot(190, () => [line(r.dates, r.beta, "Beta", "--s1", { hovertemplate: "%{y:.2f}" })], {}, "Rolling beta"))));
+    out.push(card("Five deepest drawdowns", null, table([{ h: "Peak", t: 1, f: d => d.peak }, { h: "Lowest point", t: 1, f: d => d.trough }, { h: "Recovered", t: 1, f: d => d.recovered || "not yet" }, { h: "Depth", f: d => pct(d.depth), c: d => d.depth }, { h: "Days", f: d => num(d.days, 0) }], s.drawdowns || [])));
+    const rc = built && built.risk_contribution;
+    if (rc) out.push(card("Which holdings cause the risk", `Share of the book's volatility, from ${rc.days} days of prices at today's weights`, bars(rc.rows.slice(0, 12).map(x => x.symbol), rc.rows.slice(0, 12).map(x => x.vol_share), v => pct(v, 0, false), "Share of book volatility by holding"),
+      asTable([{ h: "Holding", t: 1, f: x => x.symbol }, { h: "Weight", f: x => pct(x.weight, 1, false) }, { h: "Share of volatility", f: x => pct(x.vol_share, 1, false) }, { h: "Share of worst-day losses", f: x => pct(x.es_share, 1, false) }], rc.rows)));
+    else out.push(builtNote());
+    return out;
+  },
+  Trading() {
+    const miss = need("trades"); if (miss) return [miss];
+    const t = trade(), out = [];
+    if (!t.closes) return [card("No closed trades in this period", null, el("p", { class: "s" }, `${t.orders} orders. Pick a longer period.`))];
+    out.push(el("div", { class: "tiles" }, tile("Realised profit or loss", gbp(t.realized_gbp, 0, true), `${t.closes} closed trades`), tile("Win rate", pct(t.win_rate, 0, false), `95% range ${pct(t.win_rate_lo, 0, false)} to ${pct(t.win_rate_hi, 0, false)}`),
+      tile("Profit factor", num(t.profit_factor), "gains over losses"), tile("Average win / loss", `${gbp(t.avg_win_gbp)} / ${gbp(t.avg_loss_gbp)}`, `payoff ${num(t.payoff)}`), tile("Per closed trade", gbp(t.expectancy_gbp, 0, true), "expectancy"),
+      tile("Typical hold, winners", days(t.median_hold_win), "median"), tile("Typical hold, losers", days(t.median_hold_loss), "median"), tile("Longest losing run", num(t.loss_streak, 0), `longest winning run ${t.win_streak}`),
+      tile("Bought back after a loss", num(t.rebuys_after_loss, 0), "within 7 days"), tile("Turnover", ok(t.turnover) ? num(t.turnover, 1) + "\u00d7" : "\u2013", "of average account value"), tile("Commission", gbp(t.commission_gbp), `${t.orders} orders`),
+      tile("Top 5 wins", pct(t.top5_win_share, 0, false), "of all gains")));
+    let acc = 0; const cl = closes(), cum = cl.map(o => acc += o.pnl_gbp);
+    out.push(card("Realised profit and loss, running total", "In pounds at the trade-date exchange rate; currency gains on the original cost are not included", plot(240, () => [line(cl.map(o => o.time), cum, "Running total", "--s1", { line: { color: css("--s1"), width: 2, shape: "hv" }, hovertemplate: "%{y:$,.0f}" })], { yaxis: { tickformat: "$,.0f" } }, "Cumulative realised profit and loss")));
+    const cols = h => [{ h, t: 1, f: x => x.n }, { h: "Closed trades", f: x => num(x.k, 0) }, { h: "Win rate", f: x => pct(x.wins / x.k, 0, false) }, { h: "Profit or loss", f: x => gbp(x.pnl_gbp, 0, true), c: x => x.pnl_gbp }];
+    const gr = o => Object.entries(o).map(([n, v]) => ({ n, k: v.n, wins: v.wins, pnl_gbp: v.pnl_gbp })), by = o => gr(o).sort((a, b) => b.pnl_gbp - a.pnl_gbp);
+    const M = gr(t.by_month);
+    out.push(card("By month", null, plot(220, () => [{ type: "bar", x: M.map(x => x.n), y: M.map(x => x.pnl_gbp), marker: { color: M.map(x => css(x.pnl_gbp < 0 ? "--neg" : "--s1")) }, hovertemplate: "%{x}: %{y:$,.0f}<extra></extra>" }], { hovermode: "closest", xaxis: { type: "category" }, yaxis: { tickformat: "$,.0f" } }, "Realised profit and loss by month"), asTable(cols("Month"), M)));
+    const S = by(t.by_symbol), best = S.filter(x => x.pnl_gbp > 0).slice(0, 8), worst = S.filter(x => x.pnl_gbp < 0).slice(-8).reverse();
+    out.push(el("div", { class: "two" }, card("Best names", null, best.length ? bars(best.map(x => x.n), best.map(x => x.pnl_gbp), v => gbp(v, 0, true), "Best names by realised profit") : "None"), card("Worst names", null, worst.length ? bars(worst.map(x => x.n), worst.map(x => x.pnl_gbp), v => gbp(v, 0, true), "Worst names by realised loss") : "None")));
+    const T = by(t.by_theme), H = gr(t.by_hold), ord = E.BUCKETS.map(b => b[0]).concat("unknown"); H.sort((a, b) => ord.indexOf(a.n) - ord.indexOf(b.n));
+    out.push(el("div", { class: "two" }, card("By theme", "Themes come from config/taxonomy.json", table(cols("Theme"), T)), card("By holding period", t.hold_unknown ? `${t.hold_unknown} closed trades were opened before the history starts, so their holding period is unknown` : null, table(cols("Held for"), H))));
+    out.push(el("details", { class: "card" }, el("summary", {}, `All ${S.length} names`), table(cols("Name"), S)));
+    const k = cl.filter(o => o.hold_days !== null && ok(o.ret));
+    if (k.length > 5) out.push(card("Holding period against result", "One dot per closed trade", plot(280, () => [{ type: "scatter", mode: "markers", x: k.map(o => Math.max(o.hold_days, 0.04)), y: k.map(o => o.ret), customdata: k.map(o => [plotText(o.symbol), o.time.slice(0, 10), gbp(o.pnl_gbp, 0, true)]),
+      marker: { size: 9, color: k.map(o => css(o.pnl_gbp < 0 ? "--neg" : "--s1")), opacity: 0.75, line: { color: css("--surface"), width: 1 } }, hovertemplate: "%{customdata[0]} %{customdata[1]}<br>%{y:+.1%}, %{customdata[2]}, held %{x:.1f} days<extra></extra>" }],
+      { hovermode: "closest", xaxis: { type: "log", title: { text: "Days held (log scale)", font: { color: css("--text2") } }, tickvals: [0.1, 1, 7, 30, 90, 365], ticktext: ["0.1", "1", "7", "30", "90", "365"] }, yaxis: PCT }, "Holding period against return")));
+    const c = built && built.costs;
+    if (c) out.push(card("Trading costs by year", "Commission is as charged. Currency, tax and spread costs are estimates at today's exchange rate.", table([{ h: "Year", t: 1, f: x => x[0] }, { h: "Traded", f: x => gbp(x[1].buy_value_gbp + x[1].sell_value_gbp) }, { h: "Commission", f: x => gbp(x[1].commission_gbp) }, { h: "Currency", f: x => gbp(x[1].fx_cost_gbp) },
+      { h: "Stamp duty and taxes", f: x => gbp(x[1].stamp_duty_est_gbp + x[1].transaction_tax_est_gbp) }, { h: "Spread", f: x => gbp(x[1].spread_est_gbp) }, { h: "Total", f: x => gbp(x[1].total_cost_est_gbp) }, { h: "Share of account", f: x => ok(x[1].cost_pct_nav) ? x[1].cost_pct_nav.toFixed(1) + "%" : "\u2013" }], Object.entries(c.by_year))));
+    const a = built && built.attribution;
+    if (a && a.decomposition_pp) { const d = a.decomposition_pp, pp = v => ok(v) ? (v > 0 ? "+" : v < 0 ? "\u2212" : "") + Math.abs(v).toFixed(1) + " pp" : "\u2013";
+      out.push(card("Did trading help?", `Year to date against ${d.vs}. "Held" is the portfolio from ${a.window.start} left untouched; "traded" is everything changed since.`, table([{ h: "", t: 1, f: x => x[0] }, { h: "Effect", f: x => pp(x[1]), c: x => x[1] }],
+        [["Held positions against the benchmark", d.inherited_book], ["Effect of trading", d.trading_effect], ["Total", d.total_excess]]),
+        asTable([{ h: "Theme", t: 1, f: x => x.cluster }, { h: "Average weight", f: x => num(x.avg_weight_pct, 1) + "%" }, { h: "If untouched", f: x => pp(x.frozen), c: x => x.frozen }, { h: "Actual", f: x => pp(x.actual), c: x => x.actual }, { h: "Trading effect", f: x => pp(x.trading_effect), c: x => x.trading_effect }], a.by_cluster_pp || []))); }
+    return out;
+  },
+  Trades() {
+    const miss = need("trades"); if (miss) return [miss];
+    const body = el("div"), cols = [["time", "Date", 1], ["symbol", "Name", 1], ["theme", "Theme", 1], ["side", "Side", 1], ["size", "Quantity"], ["net_gbp", "Value"], ["pnl_gbp", "Profit or loss"], ["ret", "Return"], ["hold_days", "Held"], ["commission_gbp", "Commission"]];
+    const draw = () => {
+      const q = st.q.toLowerCase(), [k, dir] = st.sort;
+      const rows = orders().filter(o => o.time.slice(0, 10) >= st.start && o.time.slice(0, 10) <= st.end && (!st.side || o.side === st.side) && (!st.kind || (o.is_close && (st.kind === "win") === (o.pnl_gbp > 0))) && (!q || `${o.symbol} ${o.name} ${o.theme}`.toLowerCase().includes(q)));
+      rows.sort((a, b) => { const x = a[k], y = b[k]; return x === null ? 1 : y === null ? -1 : (x < y ? -1 : x > y ? 1 : 0) * dir; });
+      const F = { time: o => o.time.slice(0, 10), symbol: o => o.symbol, theme: o => o.theme, side: o => o.side === "BUY" ? "Buy" : "Sell", size: o => o.size.toLocaleString("en-GB", { maximumFractionDigits: 2 }), net_gbp: o => o.converted ? gbp(o.net_gbp) : "no rate", pnl_gbp: o => o.is_close ? gbp(o.pnl_gbp, 0, true) : "", ret: o => o.is_close ? pct(o.ret) : "", hold_days: o => o.side === "SELL" ? (o.hold_days === null ? "unknown" : days(o.hold_days)) : "", commission_gbp: o => gbp(o.commission_gbp, 2) };
+      body.replaceChildren(el("div", { class: "s" }, `${rows.length} orders, ${gbp(rows.reduce((a, o) => a + o.pnl_gbp, 0), 0, true)} realised`), table(cols.map(([c, h, t]) => ({ t, h, hn: el("button", { on: { click() { st.sort = [c, st.sort[0] === c ? -st.sort[1] : t && c !== "time" ? 1 : -1]; draw(); } } }, h + (k === c ? (dir > 0 ? " \u2191" : " \u2193") : "")), f: F[c], c: c === "pnl_gbp" || c === "ret" ? o => o.is_close ? o[c] : null : null })), rows.slice(0, st.shown)),
+        rows.length > st.shown ? el("button", { on: { click() { st.shown += 500; draw(); } } }, `Show more (${rows.length - st.shown} hidden)`) : "");
+    };
+    const sel = (lab, key, opts) => { const s = el("select", { "aria-label": lab, on: { change() { st[key] = s.value; draw(); } } }, opts.map(([v, t]) => el("option", { value: v }, t))); s.value = st[key]; return s; };
+    const inp = el("input", { type: "search", placeholder: "Name, company or theme", "aria-label": "Filter trades", value: st.q, on: { input() { st.q = inp.value; draw(); } } });
+    draw(); return [card("Orders", "Fills are grouped into orders. Currency conversions are left out.", el("div", { class: "row" }, inp, sel("Side", "side", [["", "Buys and sells"], ["BUY", "Buys"], ["SELL", "Sells"]]), sel("Result", "kind", [["", "All results"], ["win", "Winners"], ["loss", "Losers"]])), body)];
+  },
+  Holdings() {
+    const miss = need("positions"); if (miss) return [miss];
+    const last = files.positions.reduce((a, r) => r.date > a ? r.date : a, ""), cur = files.positions.filter(r => r.date === last).sort((a, b) => b.value_gbp - a.value_gbp), held = cur.filter(r => r.asset_class !== "cash"), out = [];
+    const tot = k => { const m = new Map(); for (const r of cur) m.set(r[k], (m.get(r[k]) || 0) + r.weight); return [...m].sort((a, b) => b[1] - a[1]); };
+    const w = held.map(r => r.weight), sw = w.reduce((a, b) => a + b, 0), p = built && built.policy_drawdown;
+    if (p && p.rung) out.push(el("div", { class: "note", role: "status" }, el("p", {}, `\u26a0 Your own drawdown policy is at rung ${p.rung} ("${p.rung_name}"): ${p.depth_pct}% below this year's peak account value, against a ${p.limit_pct}% limit.`), el("p", {}, p.requires)));
+    out.push(el("div", { class: "tiles" }, tile("Holdings", held.length, "on " + last), tile("Cash", pct(cur.reduce((a, r) => a + (r.asset_class === "cash" ? r.weight : 0), 0), 1, false)), tile("Five largest", pct([...w].sort((a, b) => b - a).slice(0, 5).reduce((a, b) => a + b, 0), 0, false), "of the account"), tile("Effective holdings", num(sw * sw / w.reduce((a, b) => a + b * b, 0), 1), "if all were equal size"), tile("Unrealised", gbp(held.reduce((a, r) => a + r.unrealized_gbp, 0), 0, true))));
+    const T = tot("theme"), C = tot("currency");
+    out.push(el("div", { class: "two" }, card("By theme", null, bars(T.map(x => x[0]), T.map(x => x[1]), v => pct(v, 1, false), "Weight by theme")), card("By trading currency", null, bars(C.map(x => x[0]), C.map(x => x[1]), v => pct(v, 1, false), "Weight by currency"))));
+    out.push(card("Holdings", null, table([{ h: "Name", t: 1, f: r => r.symbol }, { h: "Theme", t: 1, f: r => r.theme }, { h: "Weight", f: r => pct(r.weight, 1, false) }, { h: "Value", f: r => gbp(r.value_gbp) }, { h: "Unrealised", f: r => r.asset_class === "cash" ? "" : gbp(r.unrealized_gbp, 0, true), c: r => r.unrealized_gbp }, { h: "Against cost", f: r => r.asset_class === "cash" ? "" : pct(r.price / r.avg_price - 1), c: r => r.asset_class === "cash" ? null : r.price / r.avg_price - 1 }, { h: "Price", f: r => r.asset_class === "cash" ? "" : num(r.price) + " " + r.currency }], cur)));
+    return out;
+  },
+  "Data quality"() {
+    const rng = { trades: r => r.trade_time.slice(0, 10), nav: r => r.date, positions: r => r.date, benchmarks: r => r.date, stats_history: r => r.as_of, sync_log: r => r.run_utc.slice(0, 10) };
+    const rows = Object.entries(files).filter(([, v]) => v.length).map(([k, v]) => ({ k, n: v.length, a: v.map(rng[k]).reduce((x, y) => y < x ? y : x), b: v.map(rng[k]).reduce((x, y) => y > x ? y : x) })), out = [];
+    out.push(card("Files", dropped.length ? "From the files you dropped" : "Embedded when this page was built", table([{ h: "File", t: 1, f: r => r.k + ".csv" }, { h: "Rows", f: r => num(r.n, 0) }, { h: "From", t: 1, f: r => r.a }, { h: "To", t: 1, f: r => r.b }], rows)));
+    const gaps = built ? built.gaps : []; if (gaps.length) out.push(card("Gaps in this run", null, el("ul", {}, gaps.map(g => el("li", {}, g)))));
+    const fl = nav().filter(r => r.flow_gbp); if (nav().length) out.push(card("Deposits and withdrawals", "Worked out from account value against return, not reported by IBKR", fl.length ? table([{ h: "Date", t: 1, f: r => r.date }, { h: "Amount", f: r => gbp(r.flow_gbp, 0, true) }], fl) : "None found"));
+    if ((files.sync_log || []).length) out.push(card("Runs", null, table([{ h: "Run (UTC)", t: 1, f: r => r.run_utc.replace("T", " ").replace("Z", "") }, { h: "New fills", f: r => num(r.trades_added, 0) }, { h: "New days", f: r => num(r.nav_days_added, 0) }, { h: "Revised days", f: r => num(r.nav_days_revised, 0) }, { h: "Warnings", t: 1, f: r => r.warnings || "none" }], [...files.sync_log].reverse().slice(0, 30))));
+    const D = (t, d) => [el("dt", {}, t), el("dd", {}, d)];
+    out.push(card("How the numbers work", null, el("dl", {}, D("Return", "Time-weighted, from IBKR's daily figures, so deposits don't count as gains. A period starts from the close before its first day, as on IBKR statements."), D("Benchmarks", "Total return in pounds, unhedged."), D("Risk per year", "Daily figures scaled by 260 weekdays. Cash is SONIA."),
+      D("Closed trades", "Sell orders with the profit or loss IBKR reports, after commission, converted at the trade-date rate. They leave out currency gains on the original cost, so they don't add up to the return."), D("Holding period", "First in, first out. Unknown when the position was opened before the stored history."), D("Privacy", "This page can't make network requests. Files you drop are read in the browser and go nowhere."))));
+    return out;
+  },
+};
+
+// ---- shell
+function render() {
+  cache = { orders: cache.orders }; plots = [];
+  const any = Object.values(files).some(v => v && v.length), [a, b] = bounds();
+  $("filters").hidden = $("tabs").hidden = !any;
+  if (!any) { $("sub").textContent = ""; $("main").replaceChildren(el("div", { class: "empty" }, el("b", {}, "Drop your portfolio_data CSV files here"), "One file, several, or the whole folder. Nothing leaves this page.")); return; }
+  $("sub").textContent = (dropped.length ? "Showing dropped files: " + dropped.join(", ") : built ? "Built " + built.built_utc.replace("T", " ").slice(0, 16) + " UTC" : "") + (b ? ". Data to " + b : "");
+  $("presets").replaceChildren(...["1M", "3M", "YTD", "1Y", "ALL"].map(p => el("button", { "aria-pressed": String(preset === p), on: { click() { setPreset(p); render(); } } }, p === "ALL" ? "All" : p)));
+  $("from").value = st.start || ""; $("to").value = st.end || ""; $("from").min = $("to").min = a || ""; $("from").max = $("to").max = b || ""; $("bench").value = st.key;
+  $("tabs").replaceChildren(...Object.keys(TABS).map(t => el("button", { role: "tab", "aria-selected": String(t === tab), on: { click() { tab = t; render(); } } }, t)));
+  $("main").replaceChildren(...TABS[tab]().filter(Boolean)); plots.forEach(f => f());
+}
+function readText(list) {       // [{name, text}] -> replaces built data on the first drop, adds to it afterwards
+  const bad = [], got = {};
+  for (const { name, text } of list) try { const x = E.load(text); (got[x.kind] = got[x.kind] || []).push(...x.rows); } catch (e) { bad.push(`${name}: ${e.message}`); }
+  if (Object.keys(got).length) {
+    if (!dropped.length) { files = {}; built = null; }
+    for (const k in got) { files[k] = E.merge(k, got[k]); if (!dropped.includes(k + ".csv")) dropped.push(k + ".csv"); }
+    cache = {}; const [a, b] = bounds(); if (b && (preset || st.start > b || st.end < a)) setPreset(preset || "YTD");
+  }
+  render();
+  if (bad.length) $("main").prepend(el("div", { class: "note", role: "alert" }, el("p", {}, "\u26a0 Some files could not be read"), bad.map(b => el("p", {}, b))));
+}
+async function walk(entry) {
+  if (entry.isFile) return [await new Promise((y, n) => entry.file(y, n))];
+  const rd = entry.createReader(), out = [];
+  for (;;) { const b = await new Promise((y, n) => rd.readEntries(y, n)); if (!b.length) break; for (const e of b) if (e.isFile) out.push(...await walk(e)); }
+  return out;
+}
+async function take(list) { const f = list.filter(x => /\.csv$/i.test(x.name)); readText(f.length ? await Promise.all(f.map(async x => ({ name: x.name, text: await x.text() }))) : [{ name: "No CSV files", text: "" }]); }
+let depth = 0;
+addEventListener("dragenter", e => { e.preventDefault(); depth++; $("drop").classList.add("on"); });
+addEventListener("dragover", e => e.preventDefault());
+addEventListener("dragleave", () => { if (--depth <= 0) { depth = 0; $("drop").classList.remove("on"); } });
+addEventListener("drop", async e => { e.preventDefault(); depth = 0; $("drop").classList.remove("on");
+  const ent = [...e.dataTransfer.items || []].map(i => i.webkitGetAsEntry && i.webkitGetAsEntry()).filter(Boolean), plain = [...e.dataTransfer.files];
+  take(ent.length ? (await Promise.all(ent.map(walk))).flat() : plain); });
+$("pick").onclick = () => $("file").click(); $("file").onchange = e => { take([...e.target.files]); e.target.value = ""; };
+$("theme").onclick = () => { const dark = getComputedStyle(document.documentElement).colorScheme === "dark"; document.documentElement.dataset.theme = dark ? "light" : "dark"; render(); };
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
+for (const [k, n] of Object.entries(E.BENCHES)) $("bench").append(el("option", { value: k }, n));
+$("bench").onchange = e => { st.key = e.target.value; render(); };
+for (const id of ["from", "to"]) $(id).onchange = () => { const f = $("from").value, t = $("to").value; if (f && t && f <= t) { st.start = f; st.end = t; preset = ""; render(); } };
+const emb = JSON.parse($("embedded").textContent);
+if (emb) { for (const [k, t] of Object.entries(emb.files)) files[k] = E.load(t).rows; built = emb.stats; setPreset("YTD"); }
+render();
+</script>
+</body>
+</html>

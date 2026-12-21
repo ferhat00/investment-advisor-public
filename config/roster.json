@@ -1,0 +1,510 @@
+{
+ "_doc": "Single source for the committee roster: seats, the core per request type, lens conditions as typed rules, instrument substitutions, profile budgets and the 'Use when' text of every generated agent description. tools/roster.py plans a run from it, tools/spawn.py renders the spawn prompts, scripts/build_agents.py takes each description's 'Use when' from `seats`, and tools/vocab.py / tools/seat_value.py read the groups. A rule reads a pack file field ({file, path, op, value}) or a CIO input ({input, op, value}); a rule whose field or input is missing is UNKNOWN, never false, and the plan lists it. Change this file in a PR; it is hashed into Prompt-SHA. Rules sharing a `group` are fallbacks for one fact: the first that can be read decides. A rule with `types` applies only on those request types.",
+ "overlays": [
+  "cro",
+  "wrapper-tax",
+  "trade-historian"
+ ],
+ "redteam": {
+  "adversarial": {
+   "long": "redteam-bear",
+   "not_long": "redteam-bull"
+  },
+  "standard": [
+   "redteam-tail",
+   "quant-researcher-r2"
+  ],
+  "cro_postdraft": "cro-postdraft",
+  "long_calls": [
+   "BUY",
+   "ADD",
+   "HOLD",
+   "WAIT-FOR",
+   "LONG"
+  ]
+ },
+ "profiles": {
+  "quick": {
+   "max_lenses": 0,
+   "core": {
+    "single-equity": [
+     "fundamental",
+     "forensic-bear",
+     "quant-researcher",
+     "tail-risk",
+     "passive-index"
+    ]
+   },
+   "redteam": "adversarial-only"
+  },
+  "standard": {
+   "max_lenses": 3,
+   "redteam": "full"
+  },
+  "deep": {
+   "max_lenses": 5,
+   "redteam": "full"
+  }
+ },
+ "inputs": {
+  "horizon_months": "number; default parsed from the digest question ('over 24 months', 'over 2+ years')",
+  "instrument": "equity | miner | energy | reit | trust | fund | bond",
+  "playbook": "bank | insurer | biotech | semis | em (names sector-specialist's playbook)",
+  "governance_event": "true when a proxy contest, 13D, board change or contested deal is live",
+  "esg_flag": "true for a flagged sector (energy producer, tobacco, defence, gambling) or an ESG controversy in the news",
+  "refinancing_24m": "true when a material refinancing falls inside 24 months",
+  "listed_years": "number of years since listing",
+  "via_etf": "true when a macro / bond view is expressed through an ETF / ETC / ETP",
+  "stressed": "true when the credit is stressed (bond-credit runs)",
+  "large_size": "true for a large entry or exit where execution is a question",
+  "systematic": "true when the question is rules-based or needs a factor screen reconciled",
+  "commodity_view": "true when the name is mainly a levered macro or commodity expression"
+ },
+ "request_types": {
+  "single-equity": {
+   "core": [
+    "fundamental",
+    "forensic-bear",
+    "quality",
+    "tail-risk",
+    "quant-researcher",
+    "passive-index"
+   ],
+   "lenses": [
+    "credit",
+    "income",
+    "deep-value-distressed",
+    "pe-vc",
+    "contrarian",
+    "activist",
+    "esg",
+    "position-trader",
+    "momentum-trader",
+    "swing-trader"
+   ]
+  },
+  "macro-theme": {
+   "aliases": [
+    "commodity",
+    "fx"
+   ],
+   "core": [
+    "macro-strategist",
+    "global-macro",
+    "technical",
+    "quant-researcher",
+    "tail-risk"
+   ],
+   "lenses": [
+    "position-trader",
+    "momentum-trader",
+    "fund-analyst",
+    "mean-reversion",
+    "algo-systematic",
+    "quantamental"
+   ]
+  },
+  "bond-credit": {
+   "core": [
+    "rates-strategist",
+    "credit",
+    "macro-strategist",
+    "quant-researcher",
+    "tail-risk"
+   ],
+   "lenses": [
+    "fund-analyst",
+    "deep-value-distressed",
+    "income"
+   ]
+  },
+  "fund": {
+   "core": [
+    "fund-analyst",
+    "passive-index",
+    "quant-researcher",
+    "tail-risk"
+   ],
+   "lenses": [
+    "market-maker"
+   ]
+  },
+  "portfolio-action": {
+   "core": [
+    "buy-side",
+    "passive-index",
+    "factor",
+    "quant-researcher",
+    "tail-risk"
+   ],
+   "round1_overlays": [
+    "cro"
+   ],
+   "lenses": [
+    "income",
+    "market-maker"
+   ]
+  },
+  "pair-arb": {
+   "aliases": [
+    "event",
+    "arb",
+    "pair"
+   ],
+   "core": [
+    "arbitrageur",
+    "credit",
+    "quant-researcher",
+    "tail-risk"
+   ],
+   "lenses": [
+    "market-maker",
+    "algo-systematic"
+   ]
+  },
+  "short-horizon": {
+   "aliases": [
+    "trade"
+   ],
+   "core": [
+    "swing-trader",
+    "technical",
+    "momentum-trader",
+    "quant-researcher",
+    "tail-risk"
+   ],
+   "lenses": [
+    "day-trader",
+    "mean-reversion",
+    "market-maker"
+   ]
+  }
+ },
+ "instruments": {
+  "miner": {
+   "specialist": "resources-analyst",
+   "lenses_on": [
+    "esg",
+    "global-macro"
+   ],
+   "why": "miner: commodity view and an extractive (ESG-flagged) sector"
+  },
+  "energy": {
+   "specialist": "resources-analyst",
+   "lenses_on": [
+    "esg",
+    "global-macro"
+   ],
+   "why": "energy producer: commodity view and an ESG-flagged sector"
+  },
+  "reit": {
+   "specialist": "real-assets",
+   "lenses_on": [],
+   "extra_lenses": [
+    "fund-analyst"
+   ],
+   "why": "REIT / property / infrastructure"
+  },
+  "trust": {
+   "specialist": "real-assets",
+   "lenses_on": [
+    "fund-analyst"
+   ],
+   "why": "property / infrastructure trust: vehicle layer"
+  }
+ },
+ "lens_rules": {
+  "credit": {
+   "any": [
+    {
+     "file": "credit.json",
+     "path": "net_debt_ebitda",
+     "op": ">",
+     "value": 2,
+     "label": "net debt/EBITDA > 2x"
+    },
+    {
+     "file": "credit.json",
+     "path": "interest_coverage_ebit",
+     "op": "<",
+     "value": 4,
+     "label": "interest cover < 4x"
+    },
+    {
+     "input": "refinancing_24m",
+     "op": "==",
+     "value": true,
+     "label": "refinancing inside 24 months"
+    }
+   ]
+  },
+  "income": {
+   "any": [
+    {
+     "file": "dividend.json",
+     "path": "dividend.yield_pct",
+     "op": ">",
+     "value": 2,
+     "label": "dividend yield > 2%",
+     "group": "yield"
+    },
+    {
+     "file": "data_pack.json",
+     "path": "quote.dividend_yield_pct",
+     "op": ">",
+     "value": 2,
+     "label": "dividend yield > 2% (quote)",
+     "group": "yield"
+    }
+   ]
+  },
+  "deep-value-distressed": {
+   "any": [
+    {
+     "file": "credit.json",
+     "path": "altman_z",
+     "op": "<",
+     "value": 1.81,
+     "label": "Altman Z in the distress zone (< 1.81)"
+    },
+    {
+     "file": "data_pack.json",
+     "path": "quote.pb",
+     "op": "<",
+     "value": 1,
+     "label": "price below book (P/B < 1; tangible book is not in the pack)"
+    },
+    {
+     "input": "stressed",
+     "op": "==",
+     "value": true,
+     "label": "stressed credit",
+     "types": [
+      "bond-credit"
+     ]
+    }
+   ]
+  },
+  "pe-vc": {
+   "any": [
+    {
+     "file": "data_pack.json",
+     "path": "quote.op_margin_pct",
+     "op": "<",
+     "value": 0,
+     "label": "pre-profit (negative operating margin)"
+    },
+    {
+     "input": "listed_years",
+     "op": "<",
+     "value": 5,
+     "label": "listed under 5 years"
+    }
+   ]
+  },
+  "contrarian": {
+   "any": [
+    {
+     "file": "crowding.json",
+     "path": "short.days_to_cover",
+     "op": ">=",
+     "value": 8,
+     "label": "days-to-cover >= 8"
+    },
+    {
+     "file": "data_pack.json",
+     "path": "quote.short_pct_float",
+     "op": ">=",
+     "value": 15,
+     "label": "short interest >= 15% of float"
+    },
+    {
+     "file": "sentiment.json",
+     "path": "market.composite_sentiment_percentile",
+     "op": "<=",
+     "value": 5,
+     "label": "sentiment percentile <= 5"
+    },
+    {
+     "file": "sentiment.json",
+     "path": "market.composite_sentiment_percentile",
+     "op": ">=",
+     "value": 95,
+     "label": "sentiment percentile >= 95"
+    }
+   ]
+  },
+  "activist": {
+   "any": [
+    {
+     "input": "governance_event",
+     "op": "==",
+     "value": true,
+     "label": "a live governance event"
+    }
+   ]
+  },
+  "esg": {
+   "any": [
+    {
+     "input": "esg_flag",
+     "op": "==",
+     "value": true,
+     "label": "flagged sector or ESG controversy"
+    }
+   ]
+  },
+  "position-trader": {
+   "any": [
+    {
+     "input": "horizon_months",
+     "op": "<",
+     "value": 6,
+     "label": "horizon under 6 months"
+    }
+   ]
+  },
+  "momentum-trader": {
+   "any": [
+    {
+     "input": "horizon_months",
+     "op": "<",
+     "value": 6,
+     "label": "horizon under 6 months"
+    }
+   ]
+  },
+  "swing-trader": {
+   "any": [
+    {
+     "input": "horizon_months",
+     "op": "<",
+     "value": 6,
+     "label": "horizon under 6 months"
+    }
+   ]
+  },
+  "fund-analyst": {
+   "any": [
+    {
+     "input": "via_etf",
+     "op": "==",
+     "value": true,
+     "label": "expressed through an ETF / ETC / ETP / trust"
+    },
+    {
+     "file": "data_pack.json",
+     "path": "quote.quote_type",
+     "op": "in",
+     "value": [
+      "ETF",
+      "MUTUALFUND"
+     ],
+     "label": "quote type is a fund"
+    }
+   ]
+  },
+  "market-maker": {
+   "any": [
+    {
+     "input": "large_size",
+     "op": "==",
+     "value": true,
+     "label": "large entry / exit; execution is a question"
+    }
+   ]
+  },
+  "mean-reversion": {
+   "any": [
+    {
+     "input": "horizon_months",
+     "op": "<",
+     "value": 6,
+     "label": "horizon under 6 months"
+    }
+   ]
+  },
+  "algo-systematic": {
+   "any": [
+    {
+     "input": "systematic",
+     "op": "==",
+     "value": true,
+     "label": "a rules-based question"
+    }
+   ]
+  },
+  "quantamental": {
+   "any": [
+    {
+     "input": "systematic",
+     "op": "==",
+     "value": true,
+     "label": "a factor screen to reconcile"
+    }
+   ]
+  },
+  "day-trader": {
+   "any": [
+    {
+     "input": "horizon_months",
+     "op": "<",
+     "value": 0.25,
+     "label": "intraday question"
+    }
+   ]
+  },
+  "global-macro": {
+   "any": [
+    {
+     "input": "commodity_view",
+     "op": "==",
+     "value": true,
+     "label": "the name is a levered macro expression"
+    }
+   ]
+  }
+ },
+ "seats": {
+  "fundamental": "every single-equity run (lean core); owns the valuation distribution, with the value, GARP and growth views as sections of its report",
+  "forensic-bear": "every single-equity run (lean core), round 1; its round-2 pass is the separate `redteam-bear` agent",
+  "quality": "every single-equity run (lean core)",
+  "tail-risk": "every run (core), round 1 on the name alone; its round-2 pass is the separate `redteam-tail` agent",
+  "quant-researcher": "every run (core; quarantine first); its round-2 replication pass is the separate `quant-researcher-r2` agent",
+  "passive-index": "every single-equity and fund run (core, the null hypothesis) and every portfolio-action run",
+  "sector-specialist": "single-equity runs on a bank / insurer, pre-revenue biotech, semis or EM name; the spawn prompt names the playbook",
+  "resources-analyst": "single-equity runs on a miner or energy producer, in place of sector-specialist",
+  "real-assets": "single-equity runs on a REIT, property or infrastructure name or trust, in place of sector-specialist",
+  "cro": "overlay on every run, given the house view; round 1 on a portfolio-action run; its post-draft check is the separate `cro-postdraft` agent",
+  "wrapper-tax": "overlay on every run, given the house view (ISA / SIPP / GIA placement, dividends, realisations)",
+  "trade-historian": "overlay on every run, given the house view and the prepared trade_stats files",
+  "credit": "core on bond-credit and pair-arb runs; a lens when net debt/EBITDA > 2x, interest cover < 4x or a refinancing falls inside 24 months",
+  "income": "a lens when the dividend yield is above 2%; portfolio-action and bond-credit runs",
+  "deep-value-distressed": "a lens when Altman Z is in the distress zone, price is below book, or the credit is stressed",
+  "pe-vc": "a lens when the company is pre-profit or listed under 5 years",
+  "contrarian": "a lens at a measured crowding or sentiment extreme (days-to-cover, short interest, sentiment percentile at a tail)",
+  "activist": "a lens when a governance event is live (proxy contest, 13D, board change, contested deal)",
+  "esg": "a lens on a flagged sector (energy, extractives, tobacco, defence, gambling) or an ESG controversy",
+  "position-trader": "a lens when the horizon is under 6 months; macro-theme runs",
+  "momentum-trader": "a lens when the horizon is under 6 months; core on short-horizon runs; macro-theme runs",
+  "swing-trader": "lead on short-horizon runs; a lens when the horizon is under 6 months",
+  "mean-reversion": "a lens on short-horizon and macro-theme runs",
+  "day-trader": "force-include only, or an explicitly intraday question",
+  "scalper": "force-include only (execution-quality input)",
+  "market-maker": "a lens on fund, portfolio-action, pair-arb and short-horizon runs when execution or size is a question",
+  "algo-systematic": "a lens on macro-theme and pair-arb runs when the question is rules-based",
+  "arbitrageur": "lead on pair / arb / event runs (M&A, converts, index events, spin-offs)",
+  "factor": "core on portfolio-action runs; otherwise force-include only (factor exposures are digest facts)",
+  "fund-analyst": "lead on fund runs; a lens when a view is expressed through an ETF / ETC / trust",
+  "rates-strategist": "co-lead on bond-credit runs (sovereigns, duration, curve, linkers)",
+  "global-macro": "core on macro-theme / commodity / fx runs; a lens on miners and energy producers (commodity view)",
+  "macro-strategist": "core on macro-theme / commodity / fx and bond-credit runs (on a single-equity run its content is digest facts)",
+  "technical": "core on macro-theme and short-horizon runs (on a single-equity run its content is digest facts)",
+  "quantamental": "a lens on macro-theme runs when a factor screen needs reconciling; otherwise force-include only",
+  "buy-side": "lead on portfolio-action runs; force-include only on a single-equity run",
+  "value": "force-include only (fundamental's report carries the value view)",
+  "garp": "force-include only (fundamental's report carries the GARP view)",
+  "growth": "force-include only (fundamental's report carries the growth view)",
+  "sell-side-equity": "force-include only, e.g. 'what does the Street think'"
+ }
+}

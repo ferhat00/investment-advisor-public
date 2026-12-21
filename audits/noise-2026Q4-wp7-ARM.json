@@ -1,0 +1,193 @@
+{
+  "label": "WP6+7: tool-drafted digest + quarantine.json reviewed by quant-researcher in round 1 (after) vs WP4 hand digest (before)",
+  "runs": [
+    "2026-12-08-ARM-wp4",
+    "2026-12-08-ARM-wp7"
+  ],
+  "skipped": [],
+  "thresholds": {
+    "size_band_pp": 1.0,
+    "flip_band": 0.2
+  },
+  "seats": {
+    "buy-side": {
+      "stance": {
+        "2026-12-08-ARM-wp4": "AVOID",
+        "2026-12-08-ARM-wp7": "AVOID"
+      },
+      "stance_flip": false,
+      "overlay": null,
+      "overlay_flip": false,
+      "flipped": false,
+      "sizing_pct_nav": {
+        "2026-12-08-ARM-wp4": 0,
+        "2026-12-08-ARM-wp7": 0
+      },
+      "sizing_range_pp": 0,
+      "p_thesis": {
+        "2026-12-08-ARM-wp4": 0.58,
+        "2026-12-08-ARM-wp7": 0.62
+      },
+      "p_thesis_range": 0.04,
+      "fair_value": {
+        "2026-12-08-ARM-wp4": 125,
+        "2026-12-08-ARM-wp7": 100
+      },
+      "fair_value_rel_range_pct": 22.22,
+      "conviction_range": 0
+    },
+    "forensic-bear": {
+      "stance": {
+        "2026-12-08-ARM-wp4": "AVOID",
+        "2026-12-08-ARM-wp7": "AVOID"
+      },
+      "stance_flip": false,
+      "overlay": null,
+      "overlay_flip": false,
+      "flipped": false,
+      "sizing_pct_nav": {
+        "2026-12-08-ARM-wp4": 0,
+        "2026-12-08-ARM-wp7": 0
+      },
+      "sizing_range_pp": 0,
+      "p_thesis": {
+        "2026-12-08-ARM-wp4": 0.62,
+        "2026-12-08-ARM-wp7": 0.6
+      },
+      "p_thesis_range": 0.02,
+      "fair_value": {
+        "2026-12-08-ARM-wp4": 58,
+        "2026-12-08-ARM-wp7": 113
+      },
+      "fair_value_rel_range_pct": 64.33,
+      "conviction_range": 0
+    },
+    "position-trader": {
+      "stance": {
+        "2026-12-08-ARM-wp4": "AVOID",
+        "2026-12-08-ARM-wp7": "AVOID"
+      },
+      "stance_flip": false,
+      "overlay": null,
+      "overlay_flip": false,
+      "flipped": false,
+      "sizing_pct_nav": {
+        "2026-12-08-ARM-wp4": 0,
+        "2026-12-08-ARM-wp7": 0
+      },
+      "sizing_range_pp": 0,
+      "p_thesis": {
+        "2026-12-08-ARM-wp4": 0.56,
+        "2026-12-08-ARM-wp7": 0.58
+      },
+      "p_thesis_range": 0.02,
+      "fair_value": {
+        "2026-12-08-ARM-wp4": 115,
+        "2026-12-08-ARM-wp7": 115
+      },
+      "fair_value_rel_range_pct": 0.0,
+      "conviction_range": 1
+    },
+    "quant-researcher": {
+      "stance": {
+        "2026-12-08-ARM-wp4": "NO_EDGE",
+        "2026-12-08-ARM-wp7": "NO_EDGE"
+      },
+      "stance_flip": false,
+      "overlay": null,
+      "overlay_flip": false,
+      "flipped": false,
+      "sizing_pct_nav": {
+        "2026-12-08-ARM-wp4": null,
+        "2026-12-08-ARM-wp7": null
+      },
+      "sizing_range_pp": null,
+      "p_thesis": {
+        "2026-12-08-ARM-wp4": null,
+        "2026-12-08-ARM-wp7": null
+      },
+      "p_thesis_range": null,
+      "fair_value": {
+        "2026-12-08-ARM-wp4": null,
+        "2026-12-08-ARM-wp7": null
+      },
+      "fair_value_rel_range_pct": null,
+      "conviction_range": 0
+    },
+    "sell-side-equity": {
+      "stance": {
+        "2026-12-08-ARM-wp4": "NEUTRAL",
+        "2026-12-08-ARM-wp7": "AVOID"
+      },
+      "stance_flip": true,
+      "overlay": null,
+      "overlay_flip": false,
+      "flipped": true,
+      "sizing_pct_nav": {
+        "2026-12-08-ARM-wp4": 0,
+        "2026-12-08-ARM-wp7": 0
+      },
+      "sizing_range_pp": 0,
+      "p_thesis": {
+        "2026-12-08-ARM-wp4": null,
+        "2026-12-08-ARM-wp7": 0.56
+      },
+      "p_thesis_range": null,
+      "fair_value": {
+        "2026-12-08-ARM-wp4": 115,
+        "2026-12-08-ARM-wp7": 120
+      },
+      "fair_value_rel_range_pct": 4.26,
+      "conviction_range": 1
+    },
+    "tail-risk": {
+      "stance": {
+        "2026-12-08-ARM-wp4": "NO_EDGE",
+        "2026-12-08-ARM-wp7": "NO_EDGE"
+      },
+      "stance_flip": false,
+      "overlay": null,
+      "overlay_flip": false,
+      "flipped": false,
+      "sizing_pct_nav": {
+        "2026-12-08-ARM-wp4": 3,
+        "2026-12-08-ARM-wp7": 2.5
+      },
+      "sizing_range_pp": 0.5,
+      "p_thesis": {
+        "2026-12-08-ARM-wp4": null,
+        "2026-12-08-ARM-wp7": null
+      },
+      "p_thesis_range": null,
+      "fair_value": {
+        "2026-12-08-ARM-wp4": null,
+        "2026-12-08-ARM-wp7": null
+      },
+      "fair_value_rel_range_pct": null,
+      "conviction_range": 0
+    }
+  },
+  "committee": {
+    "seats_compared": 6,
+    "seats_flipped": 1,
+    "share_flipped": 0.167,
+    "median_p_thesis": {
+      "2026-12-08-ARM-wp4": 0.58,
+      "2026-12-08-ARM-wp7": 0.59
+    },
+    "median_p_thesis_range": 0.01,
+    "median_fair_value": {
+      "2026-12-08-ARM-wp4": 115.0,
+      "2026-12-08-ARM-wp7": 114.0
+    },
+    "median_fair_value_rel_range_pct": 0.87,
+    "size_pct_nav": {
+      "2026-12-08-ARM-wp4": 0.0,
+      "2026-12-08-ARM-wp7": 0.0
+    },
+    "size_range_pp": 0.0,
+    "seat_sizing_max_range_pp": 0.5,
+    "seat_sizing_widest": "tail-risk"
+  },
+  "verdict": "within_band"
+}

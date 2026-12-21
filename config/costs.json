@@ -1,0 +1,133 @@
+{
+  "_doc": "Trading-cost and sizing assumptions for tools/size_book.py and the trade_stats.py ledger. Statute and broker-schedule figures; check them when the schedule changes. All rates are fractions (0.005 = 0.5%).",
+  "reviewed": "2026-11-12",
+  "base_currency": "GBP",
+  "stamp_duty": {
+    "rate": 0.005,
+    "applies_to": "purchases of UK-incorporated shares settled electronically (SDRT). Not on sales.",
+    "suffixes": ["L"],
+    "exempt_note": "ETFs / ETCs and AIM shares are exempt: pass --no-stamp for those lines (the tool cannot tell an ETF from a share by its symbol)."
+  },
+  "transaction_tax": {
+    "_doc": "Statutory transaction taxes outside the UK, by venue suffix ('' = US). Rates are fractions of trade value; side says which leg bears it. UK SDRT stays in stamp_duty above. These are UPPER BOUNDS for a line: the symbol cannot show an ETF or an exempt issuer, so pass --no-stamp for those. verified: 'official' = read on the tax authority's own page, 'official-partial' = part of the rule read on the official text, the rest inferred; 'secondary' = taken from a secondary source. Anything other than 'official' is flagged as unverified in size_book output.",
+    "reviewed": "2026-11-17",
+    "by_suffix": {
+      "HK": {
+        "name": "Hong Kong stamp duty",
+        "rate": 0.001,
+        "side": "both",
+        "scope": "all Hong Kong-listed stock; ETFs and REITs are exempt (Stamping Circulars 02/2015, 04/2024)",
+        "exempt_note": "ETFs and REITs exempt: pass --no-stamp for those lines.",
+        "effective": "2023-11-17 (was 0.13%)",
+        "verified": "official",
+        "source": "https://www.ird.gov.hk/eng/tax/sdu.htm"
+      },
+      "PA": {
+        "name": "France financial transaction tax (TTF)",
+        "rate": 0.004,
+        "side": "buy",
+        "scope": "shares of French issuers with market cap above EUR 1bn (annual list)",
+        "exempt_note": "ETFs and non-French issuers are not taxed: pass --no-stamp for those lines.",
+        "effective": "2025-04-01 (was 0.3%, loi de finances 2025 art. 98)",
+        "verified": "official",
+        "source": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053543343",
+        "note": "CGI art. 235 ter ZD V: the rate is 0.4%; set by loi n. 2025-127 art. 98, per BOFiP https://bofip.impots.gouv.fr/doctrine/pgp/14605-PGP"
+      },
+      "MI": {
+        "name": "Italy financial transaction tax",
+        "rate": 0.002,
+        "side": "buy",
+        "scope": "shares of Italian issuers with average market cap of at least EUR 500m (Consob list); regulated-market rate shown, OTC is 0.4%",
+        "exempt_note": "ETFs exempt: pass --no-stamp for those lines.",
+        "effective": "2026-01-01 (Budget Law 2026, L. 199/2025; was 0.1%)",
+        "verified": "official-partial",
+        "source": "https://www.normattiva.it/eli/id/2025/12/30/25G00212/ORIGINAL",
+        "note": "L. 199/2025 comma 29 raises the c.491 standard rate from 0.2% to 0.4% from 1 Jan 2026 (read on Normattiva); the regulated-market rate is the c.491 reduced rate (half the standard rate), giving 0.2%, but the reduced-rate sentence itself was not read. The OTC/off-exchange rate is 0.4%."
+      },
+      "MC": {
+        "name": "Spain financial transaction tax (ITF)",
+        "rate": 0.002,
+        "side": "buy",
+        "scope": "shares of Spanish companies with market cap above EUR 1bn at 1 December of the prior year",
+        "exempt_note": "Non-Spanish issuers and ETFs are not taxed: pass --no-stamp for those lines.",
+        "effective": "2021-01-16 (Ley 5/2020)",
+        "verified": "official",
+        "source": "https://sede.agenciatributaria.gob.es/Sede/declaraciones-informativas-otros-impuestos-tasas/impuesto-sobre-transacciones-financieras/preguntas-frecuentes-impuesto-transacciones-financieras.html",
+        "note": "scope is from the tax agency; the rate itself is from a secondary source"
+      },
+      "IR": {
+        "name": "Ireland stamp duty",
+        "rate": 0.01,
+        "side": "buy",
+        "scope": "shares of Irish-incorporated companies wherever traded; exemption for issuers below EUR 1bn market cap 2026-2030 (s.86B SDCA 1999, needs Revenue notification)",
+        "exempt_note": "ETF units: unverified. An Irish company listed in London attracts Irish duty, not UK SDRT, and the tool cannot tell that from the suffix: check the issuer's domicile.",
+        "effective": "current",
+        "verified": "official",
+        "source": "https://revenue.ie/en/property/stamp-duty/shares-stocks-marketable-securities/shares-and-share-options.aspx"
+      },
+      "": {
+        "name": "US SEC Section 31 fee",
+        "rate": 2.06e-05,
+        "side": "sell",
+        "scope": "sales of US-listed securities; a regulatory fee passed through by the broker",
+        "exempt_note": "None; applies to every US sale.",
+        "effective": "2026-04-04",
+        "verified": "official",
+        "source": "https://www.sec.gov/rules-regulations/fee-rate-advisories/2026-2"
+      }
+    },
+    "none_found": {
+      "suffixes": [
+        "DE",
+        "AS",
+        "T",
+        "AX"
+      ],
+      "note": "no current transaction tax found; not verified against official sources"
+    },
+    "none_assumed": {
+      "suffixes": [
+        "SW"
+      ],
+      "note": "Swiss Umsatzabgabe is levied on Swiss securities dealers; a foreign broker is exempt as counterparty, so assumed not to apply via IBKR; IBKR's position not verified"
+    }
+  },
+  "fx": {
+    "rate": 0.00002,
+    "min_usd": 2.0,
+    "usd_per_gbp": 1.30,
+    "note": "IBKR spot FX: 0.2bp of value, minimum USD 2 per conversion. On a GBP 1,000 tranche the minimum is ~0.15%, which is why small tranches are cost-inefficient. usd_per_gbp is only used to express the minimum in GBP."
+  },
+  "commission": {
+    "default": {"rate": 0.0005, "min_gbp": 1.0},
+    "by_suffix": {
+      "": {"rate": 0.0002, "min_gbp": 0.8},
+      "L": {"rate": 0.0005, "min_gbp": 1.0},
+      "DE": {"rate": 0.0005, "min_gbp": 1.1},
+      "PA": {"rate": 0.0005, "min_gbp": 1.1},
+      "AS": {"rate": 0.0005, "min_gbp": 1.1},
+      "HK": {"rate": 0.0008, "min_gbp": 1.8},
+      "T": {"rate": 0.0008, "min_gbp": 0.5},
+      "AX": {"rate": 0.0008, "min_gbp": 3.0}
+    },
+    "note": "Approximate IBKR tiered schedules expressed as rate + minimum in GBP. Indicative, not a quote."
+  },
+  "half_spread": {"default": 0.0005, "note": "one-way spread/impact estimate for a liquid large cap; raise it for small caps"},
+  "dividend_wht": {
+    "default": 0.15,
+    "by_suffix": {"": 0.15, "L": 0.0, "DE": 0.26375, "PA": 0.25, "AS": 0.15, "SW": 0.35, "HK": 0.0, "T": 0.15315, "AX": 0.0},
+    "note": "Withholding on dividends as suffered in an ISA (not reclaimable there). US 15% assumes a W-8BEN is on file."
+  },
+  "sizing": {
+    "kelly_fraction": 0.25,
+    "risk_pct_nav": 0.03,
+    "es_budget_pct_nav": 0.01,
+    "es_confidence": 0.95,
+    "min_tranche_gbp": 750,
+    "max_cost_pct_of_tranche": 0.003,
+    "round_to_pct_nav": 0.25,
+    "shrink_k": 20,
+    "default_track_n": 0,
+    "note": "kelly_fraction: quarter Kelly on a shrunk edge (full Kelly on a scenario tree is far too aggressive). risk_pct_nav: the standing 3% NAV risk per idea, taken against the bear scenario. es_budget_pct_nav: one idea may add at most this much one-month 95% expected shortfall. shrink_k: prior weight; scenario probabilities are pulled toward equal weights by k/(n+k) (stated-probability weight n/(n+k) x skill factor s = clip(1 - Brier ci95 upper / no_skill, 0, 1) from the scorecard), n = resolved probability forecasts (aggregate.brier.n on the newest audits/scorecard-*.json; size_book reads it when --track-n is not given). default_track_n = 0: with no resolved forecasts the stated probabilities get weight 0, i.e. equal weights."
+  }
+}

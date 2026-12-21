@@ -1,0 +1,20 @@
+{
+ "_doc": "Entity registry: one issuer, several listings. tools/entities.py reads it so that prior context, lessons and reviews find the same company under its other tickers (a BIDU decision when the run is on 9888.HK). A listing is a yfinance ticker; `aliases` are other spellings that mean this issuer in this repo (an IBKR contract symbol, a name). `ads_ratio` is ordinary shares per ADS/ADR for an American listing. Same-root tickers (ENR / ENR.DE, 3750 / 3750.HK) already match without an entry: add a name here only when its listings share no root, or to record an ADS ratio. IBKR contract symbols go in tools/common.py IBKR_YAHOO, which the resolver also reads. Themes come from config/taxonomy.json and peers from config/peers.json; they are not repeated here.",
+ "reviewed": "2026-12-11",
+ "entities": {
+  "alibaba": {"name": "Alibaba Group", "listings": ["BABA", "9988.HK"], "ads_ratio": {"BABA": 8}},
+  "baidu": {"name": "Baidu", "listings": ["BIDU", "9888.HK"], "ads_ratio": {"BIDU": 8}},
+  "jd": {"name": "JD.com", "listings": ["JD", "9618.HK"], "ads_ratio": {"JD": 2}},
+  "netease": {"name": "NetEase", "listings": ["NTES", "9999.HK"], "ads_ratio": {"NTES": 5}},
+  "trip-com": {"name": "Trip.com Group", "listings": ["TCOM", "9961.HK"], "ads_ratio": {"TCOM": 1}},
+  "li-auto": {"name": "Li Auto", "listings": ["LI", "2015.HK"], "ads_ratio": {"LI": 2}},
+  "tencent": {"name": "Tencent Holdings", "listings": ["0700.HK", "TCEHY"], "aliases": ["NNND"], "ads_ratio": {"TCEHY": 1}},
+  "sk-hynix": {"name": "SK hynix", "listings": ["000660.KS"], "aliases": ["HY9H", "HY9H.F", "HY9H.DE", "HY9H.SG", "HY9H.MU"]},
+  "asml": {"name": "ASML Holding", "listings": ["ASML.AS", "ASML"]},
+  "rio-tinto": {"name": "Rio Tinto", "listings": ["RIO.L", "RIO.AX", "RIO"], "ads_ratio": {"RIO": 1}},
+  "bhp": {"name": "BHP Group", "listings": ["BHP.AX", "BHP.L", "BHP"], "ads_ratio": {"BHP": 2}},
+  "astrazeneca": {"name": "AstraZeneca", "listings": ["AZN.L", "AZN"]},
+  "structure-therapeutics": {"name": "Structure Therapeutics", "listings": ["GPCR"], "ads_ratio": {"GPCR": 3}},
+  "shell": {"name": "Shell", "listings": ["SHEL.L", "SHEL"], "ads_ratio": {"SHEL": 2}}
+ }
+}

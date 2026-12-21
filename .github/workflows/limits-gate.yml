@@ -1,0 +1,69 @@
+name: Limits gate
+
+# Offline PR gate on the canonical standing limits (DEC-20261020-083200, merged in #218):
+# cash 5-30% NAV, gold 5-15% NAV with bullion >=65% of the sleeve, one AI cluster 10-50% NAV.
+# tools/limits_gate.py re-runs the gates from tools/portfolio_context.py against the positions
+# snapshots committed in the theses/<run>/ folders this PR touches and fails ONLY on a breach the
+# proposal would cause or worsen versus its baseline (see the tool's docstring). No IBKR, no
+# yfinance, no secrets: every number comes from files already in the repo.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: limits-gate-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONIOENCODING: utf-8
+
+jobs:
+  # Only theses/ output, the gate itself, or what it imports (tools/) can change its verdict.
+  # Job-level skip (not on.pull_request.paths) so the `gate` check still reports when skipped.
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      relevant: ${{ steps.filter.outputs.run }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: filter
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PATTERN: '^(theses|tools)/|^tests/test_limits_gate\.py$|^requirements\.txt$|^\.github/(scripts/|workflows/limits-gate\.yml$)'
+        run: bash .github/scripts/changed_paths.sh "$PATTERN"
+
+  gate:
+    needs: changes
+    if: needs.changes.outputs.relevant == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0   # the gate diffs base...HEAD and reads base-branch snapshots via git show
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: python -m pip install --upgrade pip
+      - run: pip install -r requirements.txt
+      - name: Limits gate unit tests
+        run: python tests/test_limits_gate.py
+      # PR-derived values reach the shell through env:, never ${{ }} inside run: (injection).
+      - name: Gate touched run folders against the base branch
+      # Immutable event SHAs, not origin/<base>...HEAD: the branch ref moves when the PR merges
+      # mid-run and the range would collapse to nothing (the #273/#274 self-skip).
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python tools/limits_gate.py pr --base "$BASE_SHA" --head "$HEAD_SHA" --json limits_gate.json

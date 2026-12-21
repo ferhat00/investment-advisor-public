@@ -1,0 +1,29 @@
+Shares,URL,Text,Insider,Position,Transaction,Start Date,Ownership,Value
+0,,,Example Mining Plc,,,2026-12-01,D,
+3782,,Sold at price 95.79 per share.,Jones (Peter),,,2026-12-01,D,362266
+11,,Bought at price 89.35 per share.,Smith (Anna),,,2026-10-19,D,982
+6,,Bought at price 89.35 per share.,Brown (Lee),,,2026-10-19,D,536
+6,,Bought at price 89.35 per share.,Jones (Peter),,,2026-10-19,D,536
+6,,,Jones (Peter),,,2026-10-19,D,
+139,,Bought at price 94.67 per share.,Jones (Peter),,,2026-09-24,D,13159
+183,,Bought at price 94.67 per share.,Brown (Lee),,,2026-09-24,D,17324
+14,,Bought at price 94.67 per share.,Green (Matthew),,,2026-09-24,D,1325
+3,,Bought at price 94.67 per share.,Smith (Anna),,,2026-09-24,D,284
+95000,,,Example Mining Plc,,,2026-07-31,D,
+11,,Bought at price 89.46 per share.,Smith (Anna),,,2026-07-17,D,984
+6,,Bought at price 89.46 per share.,Brown (Lee),,,2026-07-17,D,536
+6,,Bought at price 89.46 per share.,Jones (Peter),,,2026-07-17,D,536
+125,,Bought at price 99.78 per share.,Jones (Peter),,,2026-04-16,D,12472
+206,,Bought at price 99.78 per share.,Brown (Lee),,,2026-04-16,D,20554
+15,,Bought at price 99.78 per share.,Green (Matthew),,,2026-04-16,D,1496
+1022,,Sold at price 118.19 per share.,Green (Matthew),,,2026-03-02,D,120793
+62774,,Bought at price 92.27 per share.,Northern Pension Fund,,,2026-02-05,D,5792031
+400614,,Increase at price 92.32 per share.,Sample Bank Plc,,,2026-02-05,D,36985485
+59781,,Bought at price 92.32 per share.,"Example Asset Management, Ltd.",,,2026-02-05,D,5519101
+6200,,Bought at price 92.80 per share.,Demo Superannuation Holdco Pty. Ltd.,,,2026-02-05,D,575329
+319713,,Sold at price 96.90 per share.,Test Global Asset Management Ltd (Uk),,,2026-02-04,D,30980509
+23199,,Bought at price 95.62 per share.,"Sample Capital Master Fund, Ltd.",,,2026-02-04,D,2218241
+5652,,Bought at price 98.03 per share.,Example Investment Management,,,2026-02-04,D,554088
+1221,,Bought at price 95.10 per share.,Sample Bank of Australia,,,2026-02-03,D,116114
+502912,,,Example Employment Trust,,,2026-02-03,D,
+1793,,Bought at price 92.93 per share.,"Sample Capital Master Fund, Ltd.",,,2026-02-02,D,166621

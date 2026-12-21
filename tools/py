@@ -1,0 +1,44 @@
+#!/bin/sh
+# Repo Python launcher: a drop-in for `python3` that runs the project's interpreter.
+#
+#   tools/py tools/<tool>.py [args...]
+#   tools/py -c "import pandas as pd; ..."     tools/py - <<'EOF' ... EOF     tools/py scratch/x.py
+#
+# Some hosts' python3 on PATH (a python.org framework build, for one) has no numpy, and
+# tools/common.py and most tools import numpy at module level. Seats and the CIO therefore run
+# tools through this launcher, which picks, in order:
+#   1. this checkout's .venv          (.venv/bin/python, or .venv/Scripts/python.exe on Windows)
+#   2. the main checkout's .venv      when this checkout is a git worktree (.claude/worktrees/*
+#                                     have no .venv of their own)
+#   3. python3, then python, from PATH (CI, containers, an activated venv)
+# Arguments, stdin and the exit code pass through unchanged (exec). POSIX sh only.
+
+root=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd) || exit 1
+
+for py in "$root/.venv/bin/python" "$root/.venv/Scripts/python.exe"; do
+    if [ -x "$py" ]; then exec "$py" "$@"; fi
+done
+
+# A worktree's .git is a file; the main checkout is the parent of the shared git directory.
+if [ -f "$root/.git" ] && command -v git >/dev/null 2>&1; then
+    common=$(git -C "$root" rev-parse --git-common-dir 2>/dev/null) || common=''
+    case $common in
+        '' | /* | [A-Za-z]:*) ;;
+        *) common=$root/$common ;;
+    esac
+    if [ -n "$common" ]; then
+        main=$(CDPATH='' cd -- "$common/.." 2>/dev/null && pwd) || main=''
+        if [ -n "$main" ]; then
+            for py in "$main/.venv/bin/python" "$main/.venv/Scripts/python.exe"; do
+                if [ -x "$py" ]; then exec "$py" "$@"; fi
+            done
+        fi
+    fi
+fi
+
+for py in python3 python; do
+    if command -v "$py" >/dev/null 2>&1; then exec "$py" "$@"; fi
+done
+
+echo "tools/py: no Python found (no .venv in this checkout or the main checkout, and no python3 or python on PATH)" >&2
+exit 127

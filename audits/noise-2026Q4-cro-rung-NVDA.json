@@ -1,0 +1,66 @@
+{
+  "label": "cro, NVDA, old vs new cro.md (new house view)",
+  "runs": [
+    "2026-11-12-NVDA-p0",
+    "2026-11-12-NVDA-p1"
+  ],
+  "skipped": [],
+  "thresholds": {
+    "size_band_pp": 1.0,
+    "flip_band": 0.2
+  },
+  "seats": {
+    "cro": {
+      "stance": {
+        "2026-11-12-NVDA-p0": "NEUTRAL",
+        "2026-11-12-NVDA-p1": "NEUTRAL"
+      },
+      "stance_flip": false,
+      "overlay": {
+        "2026-11-12-NVDA-p0": "HALT-ADDS",
+        "2026-11-12-NVDA-p1": "HALT-ADDS"
+      },
+      "overlay_flip": false,
+      "flipped": false,
+      "sizing_pct_nav": {
+        "2026-11-12-NVDA-p0": 0,
+        "2026-11-12-NVDA-p1": 0
+      },
+      "sizing_range_pp": 0,
+      "p_thesis": {
+        "2026-11-12-NVDA-p0": null,
+        "2026-11-12-NVDA-p1": null
+      },
+      "p_thesis_range": null,
+      "fair_value": {
+        "2026-11-12-NVDA-p0": null,
+        "2026-11-12-NVDA-p1": null
+      },
+      "fair_value_rel_range_pct": null,
+      "conviction_range": 0
+    }
+  },
+  "committee": {
+    "seats_compared": 1,
+    "seats_flipped": 0,
+    "share_flipped": 0.0,
+    "median_p_thesis": {
+      "2026-11-12-NVDA-p0": null,
+      "2026-11-12-NVDA-p1": null
+    },
+    "median_p_thesis_range": null,
+    "median_fair_value": {
+      "2026-11-12-NVDA-p0": null,
+      "2026-11-12-NVDA-p1": null
+    },
+    "median_fair_value_rel_range_pct": null,
+    "size_pct_nav": {
+      "2026-11-12-NVDA-p0": 1.5,
+      "2026-11-12-NVDA-p1": 1.5
+    },
+    "size_range_pp": 0.0,
+    "seat_sizing_max_range_pp": 0,
+    "seat_sizing_widest": "cro"
+  },
+  "verdict": "within_band"
+}

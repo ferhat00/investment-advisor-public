@@ -1,0 +1,190 @@
+{
+  "_doc": "Known vendor data defects, flagged as `known_defect` in <run>/quarantine.json on every run of a matching name (tools/pack_validate.py; a defect matches any listing of the same issuer through config/entities.json). Add one when a seat or the validator finds a defect that recurs; keep `source` (the run or decision that found it) and a `fix` a seat can apply. `field` is the pack path the defect corrupts. `peers: true` also applies the entry to each matching peer in valuation_comps.json, with `{ticker}` in `field` replaced by the peer's ticker. `listing_only: true` matches the listed ticker itself, not the issuer's other listings (a London quote of a USD reporter is mixed; its NYSE listing is not).",
+  "reviewed": "2026-12-11",
+  "defects": [
+    {
+      "id": "ads-share-count",
+      "tickers": [
+        "BIDU",
+        "BABA",
+        "JD",
+        "NTES",
+        "LI",
+        "GPCR"
+      ],
+      "field": "data_pack.json:quote.shares_out",
+      "severity": "error",
+      "check": "Yahoo reports ordinary shares next to the ADS price, so price x shares (and market_cap, EV, per-share values) is overstated by the ADS ratio",
+      "fix": "divide shares_out and market_cap by the ADS ratio in config/entities.json (BIDU 8, BABA 8, JD 2, NTES 5, LI 2, GPCR 3) before any per-share or multiple work",
+      "source": "BIDU and BABA runs, 2026-11 (quant-researcher quarantine); GPCR added on GLP1-SCAN 2026-12-19 after Q3 2026 10-Q confirmed 1 ADS = 3 ordinary shares"
+    },
+    {
+      "id": "cny-financials-usd-price",
+      "tickers": [
+        "BIDU",
+        "BABA",
+        "JD",
+        "NTES",
+        "TCOM",
+        "LI",
+        "0700.HK"
+      ],
+      "field": "data_pack.json:financial_trends",
+      "severity": "warn",
+      "check": "statements are in the reporting currency (CNY, or HKD/CNY for Tencent) while the price is USD or HKD",
+      "fix": "convert statement figures at the period FX rate before comparing them with price or market cap",
+      "source": "BIDU run 2026-11-26"
+    },
+    {
+      "id": "gbp-usd-valuation-mix",
+      "tickers": [
+        "RIO.L"
+      ],
+      "field": "valuation_epv.json",
+      "severity": "warn",
+      "check": "valuation.py epv and reverse put a GBX/GBP price next to USD-reported statements, so per-share values and 'EPV covers price' reads are off by the FX rate and the pence unit",
+      "fix": "convert per-share values to pence at the run's GBPUSD before comparing them with the price",
+      "source": "RIO.L audit runs 2026-12-09 (forensic-bear)"
+    },
+    {
+      "id": "lse-usd-reporter-ev-mix",
+      "tickers": [
+        "RIO.L",
+        "GLEN.L",
+        "AAL.L",
+        "ANTO.L",
+        "FRES.L",
+        "BHP.L",
+        "SHEL.L",
+        "BP.L",
+        "HSBA.L",
+        "STAN.L",
+        "EDV.L"
+      ],
+      "field": "data_pack.json:quote.ev_ebitda",
+      "severity": "error",
+      "check": "a London listing that reports in USD: Yahoo's EV/EBITDA puts a GBP market cap over USD debt and EBITDA, so the multiple is off by the FX rate (RIO.L 5.1x quoted vs about 6.3x in one currency)",
+      "fix": "recompute EV/EBITDA in one currency (market cap at the run's GBPUSD) before any peer comparison",
+      "source": "RIO.L WP7 noise audit, 2026-12-11 (quant-researcher and forensic-bear, independently)",
+      "listing_only": true
+    },
+    {
+      "id": "lse-usd-reporter-comps-mix",
+      "tickers": [
+        "RIO.L",
+        "GLEN.L",
+        "AAL.L",
+        "ANTO.L",
+        "FRES.L",
+        "BHP.L",
+        "SHEL.L",
+        "BP.L",
+        "HSBA.L",
+        "STAN.L",
+        "EDV.L"
+      ],
+      "field": "valuation_comps.json:{ticker}",
+      "severity": "warn",
+      "peers": true,
+      "check": "the comps row of a London listing that reports in USD mixes a GBP price or market cap with USD statements, so its multiples are off by the FX rate",
+      "fix": "recompute the row's multiples in one currency, or leave it out of the peer composite",
+      "source": "RIO.L WP7 noise audit, 2026-12-11 (quant-researcher)",
+      "listing_only": true
+    },
+    {
+      "id": "cad-reporter-usd-listing",
+      "tickers": [
+        "CCJ"
+      ],
+      "field": "valuation_dcf.json:fair_value",
+      "severity": "error",
+      "check": "Cameco reports in CAD and CCJ is quoted in USD: every valuation_*.json and price multiple run on CCJ mixes the two (off by USDCAD, about 1.4x)",
+      "fix": "run valuation.py on CCO.TO and convert per-share values at the run USDCAD; recompute multiples in one currency",
+      "source": "DEC-20261020-055246 data-integrity note; recurred 2026-12-16 CCJ run",
+      "listing_only": true
+    },
+    {
+      "id": "cad-reporter-usd-listing-factors",
+      "field": "factors.json:CCJ",
+      "check": "FCF yield and value score divide C$ free cash flow by a US$ market cap (3.87% against 2.68% in one currency); EV/EBITDA of 40.7x mixes currencies (about 35x all in C$)",
+      "fix": "recompute FCF yield, value score and EV/EBITDA in one currency at the run USDCAD",
+      "tickers": [
+        "CCJ"
+      ],
+      "severity": "error",
+      "listing_only": true,
+      "source": "2026-12-16 CCJ run, quant-researcher round 1"
+    },
+    {
+      "id": "cad-reporter-base-rate-bucket",
+      "field": "base_rates.json:size_bucket",
+      "check": "base_rates.py on CCO.TO reads C$3.48bn revenue as US$ and picks the $2.5B-7.5B cohort; about US$2.4bn belongs in $500M-2.5B",
+      "fix": "convert revenue to USD before picking the base-rate size cohort",
+      "tickers": [
+        "CCJ"
+      ],
+      "severity": "error",
+      "listing_only": true,
+      "source": "2026-12-16 CCJ run, quant-researcher round 1"
+    },
+    {
+      "id": "vendor-ev-ebitda-unreconciled",
+      "tickers": [
+        "AMZN"
+      ],
+      "field": "data_pack.json:quote.ev_ebitda",
+      "severity": "error",
+      "check": "quoted EV/EBITDA does not reconcile with (market_cap + total_debt - total_cash)/ebitda_ttm; valuation_comps inherits the field",
+      "fix": "recompute EV/EBITDA from the pack quote fields; do not quote the vendor multiple",
+      "source": "2026-12-19 AMZN deep run (quant-researcher round 1)"
+    },
+    {
+      "id": "shares-out-vs-latest-diluted",
+      "tickers": [
+        "AMZN"
+      ],
+      "field": "data_pack.json:quote.shares_out",
+      "severity": "warn",
+      "check": "vendor shares_out is the prior period-end count; the latest 10-Q diluted count is higher",
+      "fix": "use the latest 10-Q diluted count for per-share and market-cap work and state the basis",
+      "source": "2026-12-19 AMZN deep run (quant-researcher round 1)"
+    },
+    {
+      "id": "avav-opinc-ex-impairment",
+      "tickers": [
+        "AVAV"
+      ],
+      "field": "data_pack.json:financials.operating_income (FY26)",
+      "severity": "warn",
+      "check": "vendor FY26 operating income -70.3M differs from XBRL -311.0M; the 240.7M gap is most likely the Space goodwill impairment excluded by the vendor (inference, not read from the 10-K line)",
+      "fix": "use sources/filing_facts.json operating_income for FY26 and state which basis a margin uses",
+      "source": "AVAV run 2026-12-21 (quant-researcher quarantine; SEC XBRL 10-K filed 2026-06-29)"
+    },
+    {
+      "id": "avav-capex-basis",
+      "tickers": [
+        "AVAV"
+      ],
+      "field": "data_pack.json:financial_trends.capex / free_cash_flow (FY26)",
+      "severity": "warn",
+      "check": "vendor FY26 capex 86.2M and free cash flow -164.6M versus XBRL capex 62.5M and free cash flow about -140.9M",
+      "fix": "use XBRL capex and operating cash flow (-78.4M) for FY26 free cash flow",
+      "source": "AVAV run 2026-12-21 (quant-researcher quarantine; SEC XBRL 10-K filed 2026-06-29)"
+    },
+    {
+      "id": "zero-filled-growth",
+      "tickers": [
+        "AVAV",
+        "KTOS",
+        "DRS",
+        "MRCY",
+        "RCAT"
+      ],
+      "field": "factors.json: revenue and earnings growth legs",
+      "severity": "warn",
+      "check": "revenue and earnings growth read 0.0 for every name in the set: blanks filled with zeros, so the growth leg of the factor composite carries no information",
+      "fix": "treat growth-based factor scores as missing until the vendor series is fixed",
+      "source": "AVAV run 2026-12-21 (quant-researcher quarantine; SEC XBRL 10-K filed 2026-06-29)"
+    }
+  ]
+}

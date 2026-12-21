@@ -1,0 +1,5 @@
+date,symbol,yahoo,theme,asset_class,currency,qty,price,avg_price,value_gbp,unrealized_gbp,weight,taken_utc
+2025-06-29,AAA,AAA,ai,equity,USD,50,120,100,4800,800,0.2750716332,2025-06-29T12:00:00Z
+2025-06-29,BBB,BBB,gold,equity,GBP,60,90,95,5400,-300,0.3094555874,2025-06-29T12:00:00Z
+2025-06-29,CASH,,cash,cash,GBP,3000,1,1,3000,0,0.1719197708,2025-06-29T12:00:00Z
+2025-06-29,CCC,CCC,copper,equity,EUR,100,50,45,4250,425,0.2435530086,2025-06-29T12:00:00Z

@@ -1,0 +1,995 @@
+{
+ "_doc": "Curated peer registry and regional sector benchmarks. tools/sector_screen.py resolves peers in this order: this file, then yfinance's industry screen, then the US large-cap sector fallback (US-listed names only). A name that resolves nowhere is reported with status 'degraded' and a gap, never as an empty success. Add a name here when it is covered a second time; keep 3-6 peers that a specialist would actually compare it with, as Yahoo symbols. `sector` uses yfinance's sector vocabulary so the sector-ETF and seat routing work when Yahoo's profile endpoint does not answer (which is the normal case for non-US lines).",
+ "reviewed": "2026-11-12",
+ "review_every_days": 180,
+ "region_by_suffix": {
+  "": "US",
+  "L": "UK",
+  "DE": "EU",
+  "PA": "EU",
+  "AS": "EU",
+  "MI": "EU",
+  "MC": "EU",
+  "BR": "EU",
+  "SW": "EU",
+  "ST": "EU",
+  "CO": "EU",
+  "HE": "EU",
+  "OL": "EU",
+  "VI": "EU",
+  "LS": "EU",
+  "F": "EU",
+  "T": "JP",
+  "HK": "HK",
+  "KS": "KR",
+  "KQ": "KR",
+  "AX": "AU",
+  "TO": "CA"
+ },
+ "sector_etf": {
+  "US": {
+   "Technology": "XLK",
+   "Financial Services": "XLF",
+   "Healthcare": "XLV",
+   "Energy": "XLE",
+   "Industrials": "XLI",
+   "Consumer Cyclical": "XLY",
+   "Consumer Defensive": "XLP",
+   "Basic Materials": "XLB",
+   "Real Estate": "XLRE",
+   "Utilities": "XLU",
+   "Communication Services": "XLC"
+  },
+  "EU": {
+   "Technology": "EXV3.DE",
+   "Financial Services": "EXV1.DE",
+   "Healthcare": "EXV4.DE",
+   "Energy": "EXH1.DE",
+   "Industrials": "EXH4.DE",
+   "Consumer Cyclical": "EXH8.DE",
+   "Consumer Defensive": "EXH3.DE",
+   "Basic Materials": "EXV6.DE",
+   "Utilities": "EXH9.DE",
+   "Communication Services": "EXV2.DE",
+   "Real Estate": "EXI5.DE"
+  }
+ },
+ "region_index": {
+  "US": "SPY",
+  "EU": "EXSA.DE",
+  "UK": "ISF.L",
+  "JP": "1306.T",
+  "HK": "2800.HK",
+  "KR": "069500.KS",
+  "AU": "IOZ.AX",
+  "CA": "XIU.TO"
+ },
+ "region_index_note": "Used for relative strength when a region has no sector ETF mapped (UK, JP, HK, KR, AU, CA): the read is then 'vs the home market', and the output says so.",
+ "names": {
+    "042660.KS": {"sector": "Industrials", "industry": "Shipbuilding", "peers": ["329180.KS", "010140.KS", "009540.KS"]},
+    "010140.KS": {"sector": "Industrials", "industry": "Shipbuilding", "peers": ["329180.KS", "042660.KS", "010620.KS", "009540.KS"]},
+    "000660.KS": {
+   "sector": "Technology",
+   "industry": "Memory",
+   "peers": [
+    "005930.KS",
+    "MU",
+    "SNDK",
+    "WDC"
+   ]
+  },
+  "0700.HK": {
+   "sector": "Communication Services",
+   "industry": "China internet",
+   "peers": [
+    "9988.HK",
+    "3690.HK",
+    "9618.HK",
+    "9999.HK",
+    "1024.HK"
+   ]
+  },
+  "0981.HK": {
+   "sector": "Technology",
+   "industry": "Foundry",
+   "peers": [
+    "1347.HK",
+    "TSM",
+    "UMC",
+    "GFS"
+   ]
+  },
+  "1024.HK": {
+   "sector": "Communication Services",
+   "industry": "China internet",
+   "peers": [
+    "0700.HK",
+    "9626.HK",
+    "9988.HK",
+    "3690.HK"
+   ]
+  },
+  "1211.HK": {
+   "sector": "Consumer Cyclical",
+   "industry": "China EV",
+   "peers": [
+    "0175.HK",
+    "2015.HK",
+    "9868.HK",
+    "TSLA"
+   ]
+  },
+  "3750.HK": {
+   "sector": "Industrials",
+   "industry": "EV batteries",
+   "peers": [
+    "1211.HK",
+    "373220.KS",
+    "006400.KS",
+    "6752.T",
+    "TSLA"
+   ]
+  },
+  "6324.T": {
+   "sector": "Industrials",
+   "industry": "Factory automation",
+   "peers": [
+    "6954.T",
+    "6506.T",
+    "6861.T",
+    "ROK"
+   ]
+  },
+  "6506.T": {
+   "sector": "Industrials",
+   "industry": "Factory automation",
+   "peers": [
+    "6954.T",
+    "6861.T",
+    "ABBN.SW",
+    "ROK"
+   ]
+  },
+  "7011.T": {
+   "sector": "Industrials",
+   "industry": "Heavy industry / power",
+   "peers": [
+    "7012.T",
+    "7013.T",
+    "GEV",
+    "ENR.DE"
+   ]
+  },
+  "8035.T": {
+   "sector": "Technology",
+   "industry": "Semiconductor equipment",
+   "peers": [
+    "AMAT",
+    "LRCX",
+    "KLAC",
+    "ASML",
+    "6857.T"
+   ]
+  },
+  "8306.T": {
+   "sector": "Financial Services",
+   "industry": "Japan megabanks",
+   "peers": [
+    "8316.T",
+    "8411.T",
+    "8308.T"
+   ]
+  },
+  "9988.HK": {
+   "sector": "Consumer Cyclical",
+   "industry": "China internet",
+   "peers": [
+    "0700.HK",
+    "9618.HK",
+    "PDD",
+    "3690.HK"
+   ]
+  },
+  "AAPL": {
+   "sector": "Technology",
+   "industry": "Consumer electronics",
+   "peers": [
+    "MSFT",
+    "GOOGL",
+    "AMZN",
+    "META",
+    "005930.KS"
+   ]
+  },
+  "AVAV": {
+   "sector": "Industrials",
+   "industry": "Defence tech / UAS, loitering munitions, counter-UAS",
+   "peers": [
+    "KTOS",
+    "DRS",
+    "MRCY",
+    "RCAT"
+   ]
+  },
+  "AEM": {
+   "sector": "Basic Materials",
+   "industry": "Gold miners",
+   "peers": [
+    "NEM",
+    "KGC",
+    "WPM",
+    "FNV",
+    "AU"
+   ]
+  },
+  "ALB": {
+   "sector": "Basic Materials",
+   "industry": "Lithium",
+   "peers": [
+    "SQM",
+    "LAC",
+    "PLS.AX",
+    "LAR"
+   ]
+  },
+  "AMAT": {
+   "sector": "Technology",
+   "industry": "Semiconductor equipment",
+   "peers": [
+    "LRCX",
+    "KLAC",
+    "ASML",
+    "8035.T"
+   ]
+  },
+  "AMD": {
+   "sector": "Technology",
+   "industry": "Semiconductors",
+   "peers": [
+    "NVDA",
+    "INTC",
+    "AVGO",
+    "QCOM",
+    "MRVL"
+   ]
+  },
+  "AMZN": {
+   "sector": "Consumer Cyclical",
+   "industry": "Internet retail / cloud",
+   "peers": [
+    "MSFT",
+    "GOOGL",
+    "WMT",
+    "BABA",
+    "COST"
+   ]
+  },
+  "ANTO.L": {
+   "sector": "Basic Materials",
+   "industry": "Copper",
+   "peers": [
+    "FCX",
+    "SCCO",
+    "GLEN.L",
+    "AAL.L",
+    "TECK"
+   ]
+  },
+  "ASML.AS": {
+   "sector": "Technology",
+   "industry": "Semiconductor equipment",
+   "peers": [
+    "AMAT",
+    "LRCX",
+    "KLAC",
+    "ASM.AS",
+    "8035.T"
+   ]
+  },
+  "AVGO": {
+   "sector": "Technology",
+   "industry": "Semiconductors",
+   "peers": [
+    "MRVL",
+    "NVDA",
+    "QCOM",
+    "AMD",
+    "TXN"
+   ]
+  },
+  "AZN": {
+   "sector": "Healthcare",
+   "industry": "Large pharma",
+   "peers": [
+    "LLY",
+    "MRK",
+    "PFE",
+    "NVS",
+    "GSK"
+   ]
+  },
+  "AZN.L": {
+   "sector": "Healthcare",
+   "industry": "Large pharma",
+   "peers": [
+    "GSK.L",
+    "NOVN.SW",
+    "SAN.PA",
+    "NVO"
+   ]
+  },
+  "BABA": {
+   "sector": "Consumer Cyclical",
+   "industry": "China internet",
+   "peers": [
+    "PDD",
+    "JD",
+    "0700.HK",
+    "3690.HK"
+   ]
+  },
+  "BARC.L": {
+   "sector": "Financial Services",
+   "industry": "UK banks",
+   "peers": [
+    "LLOY.L",
+    "NWG.L",
+    "HSBA.L",
+    "STAN.L"
+   ]
+  },
+  "BE": {
+   "sector": "Industrials",
+   "industry": "Fuel cells / on-site power",
+   "peers": [
+    "GEV",
+    "PLUG",
+    "FCEL",
+    "CAT",
+    "ENR.DE"
+   ]
+  },
+  "BKG.L": {
+   "sector": "Consumer Cyclical",
+   "industry": "Residential Construction",
+   "peers": [
+    "VTY.L",
+    "PSN.L",
+    "BTRW.L",
+    "TW.L",
+    "BWY.L"
+   ]
+  },
+  "BTRW.L": {
+   "sector": "Consumer Cyclical",
+   "industry": "Residential Construction",
+   "peers": [
+    "VTY.L",
+    "PSN.L",
+    "TW.L",
+    "BKG.L",
+    "BWY.L"
+   ]
+  },
+  "BWY.L": {
+   "sector": "Consumer Cyclical",
+   "industry": "Residential Construction",
+   "peers": [
+    "VTY.L",
+    "PSN.L",
+    "BTRW.L",
+    "TW.L",
+    "BKG.L"
+   ]
+  },
+  "CBRS": {
+   "sector": "Technology",
+   "industry": "AI accelerators",
+   "peers": [
+    "NVDA",
+    "AMD",
+    "AVGO",
+    "MRVL",
+    "CRWV"
+   ]
+  },
+  "CCJ": {
+   "sector": "Energy",
+   "industry": "Uranium",
+   "peers": [
+    "NXE",
+    "UEC",
+    "DNN",
+    "PDN.AX"
+   ]
+  },
+  "CI": {
+   "sector": "Healthcare",
+   "industry": "Managed care",
+   "peers": [
+    "UNH",
+    "ELV",
+    "CVS",
+    "HUM"
+   ]
+  },
+  "CNC": {
+   "sector": "Healthcare",
+   "industry": "Managed care",
+   "peers": [
+    "MOH",
+    "ELV",
+    "HUM",
+    "UNH",
+    "OSCR"
+   ]
+  },
+  "CRWD": {
+   "sector": "Technology",
+   "industry": "Cybersecurity",
+   "peers": [
+    "PANW",
+    "ZS",
+    "FTNT",
+    "S",
+    "NET"
+   ]
+  },
+  "CRWV": {
+   "sector": "Technology",
+   "industry": "AI cloud / neocloud",
+   "peers": [
+    "NBIS",
+    "IREN",
+    "ORCL",
+    "APLD",
+    "DLR"
+   ]
+  },
+  "CVE.TO": {
+   "sector": "Energy",
+   "industry": "Oil & Gas Integrated",
+   "peers": [
+    "SU.TO",
+    "CNQ.TO",
+    "IMO.TO",
+    "COP"
+   ]
+  },
+  "CVS": {
+   "sector": "Healthcare",
+   "industry": "Managed care / pharmacy",
+   "peers": [
+    "CI",
+    "UNH",
+    "ELV",
+    "HUM"
+   ]
+  },
+  "DELL": {
+   "sector": "Technology",
+   "industry": "Servers / infrastructure",
+   "peers": [
+    "HPE",
+    "SMCI",
+    "HPQ",
+    "CSCO",
+    "NTAP"
+   ]
+  },
+  "DRO.AX": {
+   "sector": "Industrials",
+   "industry": "Counter-drone / defence tech",
+   "peers": [
+    "EOS.AX",
+    "AVAV",
+    "KTOS"
+   ]
+  },
+  "ELV": {
+   "sector": "Healthcare",
+   "industry": "Managed care",
+   "peers": [
+    "UNH",
+    "CI",
+    "HUM",
+    "CNC",
+    "MOH"
+   ]
+  },
+  "ENR.DE": {
+   "sector": "Industrials",
+   "industry": "Power equipment",
+   "peers": [
+    "GEV",
+    "SU.PA",
+    "ABBN.SW",
+    "7011.T",
+    "6501.T",
+    "VWS.CO"
+   ]
+  },
+  "RIO.L": {
+   "sector": "Basic Materials",
+   "industry": "Diversified mining",
+   "peers": [
+    "BHP",
+    "GLEN.L",
+    "AAL.L",
+    "VALE",
+    "FCX"
+   ]
+  },
+  "FCX": {
+   "sector": "Basic Materials",
+   "industry": "Copper",
+   "peers": [
+    "SCCO",
+    "TECK",
+    "ANTO.L",
+    "BHP",
+    "RIO"
+   ]
+  },
+  "GEV": {
+   "sector": "Industrials",
+   "industry": "Power equipment",
+   "peers": [
+    "ENR.DE",
+    "7011.T",
+    "ETN",
+    "SU.PA",
+    "BE"
+   ]
+  },
+  "GOOGL": {
+   "sector": "Communication Services",
+   "industry": "Internet platforms",
+   "peers": [
+    "META",
+    "MSFT",
+    "AMZN",
+    "AAPL",
+    "NFLX"
+   ]
+  },
+  "GRAB": {
+   "sector": "Technology",
+   "industry": "SEA super-app (mobility / delivery / fintech)",
+   "peers": [
+    "UBER",
+    "DASH",
+    "SE",
+    "DIDIY",
+    "GOTO.JK"
+   ]
+  },
+  "HLN.L": {
+   "sector": "Consumer Defensive",
+   "industry": "Consumer health",
+   "peers": [
+    "KVUE",
+    "PG",
+    "RKT.L",
+    "ULVR.L"
+   ]
+  },
+  "HPE": {
+   "sector": "Technology",
+   "industry": "Servers / infrastructure",
+   "peers": [
+    "DELL",
+    "SMCI",
+    "CSCO",
+    "NTAP"
+   ]
+  },
+  "HUM": {
+   "sector": "Healthcare",
+   "industry": "Managed care",
+   "peers": [
+    "UNH",
+    "ELV",
+    "CNC",
+    "MOH",
+    "CVS"
+   ]
+  },
+  "IMB.L": {
+   "sector": "Consumer Defensive",
+   "industry": "Tobacco",
+   "peers": [
+    "BATS.L",
+    "PM",
+    "MO",
+    "2914.T"
+   ]
+  },
+  "INTC": {
+   "sector": "Technology",
+   "industry": "Semiconductors",
+   "peers": [
+    "AMD",
+    "TSM",
+    "NVDA",
+    "TXN",
+    "QCOM"
+   ]
+  },
+  "IREN": {
+   "sector": "Technology",
+   "industry": "AI cloud / bitcoin-miner conversion",
+   "peers": [
+    "CRWV",
+    "NBIS",
+    "APLD",
+    "CIFR",
+    "WULF"
+   ]
+  },
+  "LAC": {
+   "sector": "Basic Materials",
+   "industry": "Lithium",
+   "peers": [
+    "ALB",
+    "SQM",
+    "PLS.AX",
+    "LAR",
+    "SGML"
+   ]
+  },
+  "LAES": {
+   "sector": "Technology",
+   "industry": "Semiconductors - secure elements and post-quantum chips",
+   "peers": [
+    "WKEY",
+    "NXPI",
+    "STM",
+    "ARQQ",
+    "IONQ"
+   ]
+  },
+  "LAR": {
+   "sector": "Basic Materials",
+   "industry": "Lithium",
+   "peers": [
+    "LAC",
+    "ALB",
+    "SQM",
+    "PLS.AX",
+    "SGML"
+   ]
+  },
+  "LMT": {
+   "sector": "Industrials",
+   "industry": "Defence",
+   "peers": [
+    "RTX",
+    "NOC",
+    "GD",
+    "LHX",
+    "BA"
+   ]
+  },
+  "META": {
+   "sector": "Communication Services",
+   "industry": "Internet platforms",
+   "peers": [
+    "GOOGL",
+    "SNAP",
+    "PINS",
+    "MSFT",
+    "AMZN"
+   ]
+  },
+  "MOH": {
+   "sector": "Healthcare",
+   "industry": "Managed care",
+   "peers": [
+    "CNC",
+    "ELV",
+    "HUM",
+    "UNH",
+    "OSCR"
+   ]
+  },
+  "MRNA": {
+   "sector": "Healthcare",
+   "industry": "mRNA vaccines",
+   "peers": [
+    "BNTX",
+    "PFE",
+    "NVAX"
+   ]
+  },
+  "MRVL": {
+   "sector": "Technology",
+   "industry": "Semiconductors",
+   "peers": [
+    "AVGO",
+    "NVDA",
+    "AMD",
+    "CRDO",
+    "ALAB"
+   ]
+  },
+  "MSFT": {
+   "sector": "Technology",
+   "industry": "Software / cloud",
+   "peers": [
+    "GOOGL",
+    "AMZN",
+    "ORCL",
+    "AAPL",
+    "META"
+   ]
+  },
+  "MU": {
+   "sector": "Technology",
+   "industry": "Memory",
+   "peers": [
+    "SNDK",
+    "WDC",
+    "STX",
+    "000660.KS",
+    "005930.KS"
+   ]
+  },
+  "NBIS": {
+   "sector": "Technology",
+   "industry": "AI cloud / neocloud",
+   "peers": [
+    "CRWV",
+    "IREN",
+    "ORCL",
+    "APLD",
+    "DLR"
+   ]
+  },
+  "NVDA": {
+   "sector": "Technology",
+   "industry": "Semiconductors",
+   "peers": [
+    "AMD",
+    "AVGO",
+    "MRVL",
+    "TSM",
+    "INTC"
+   ]
+  },
+  "NVO": {
+   "sector": "Healthcare",
+   "industry": "Obesity / diabetes",
+   "peers": [
+    "LLY",
+    "AMGN",
+    "AZN",
+    "SNY",
+    "ZEAL.CO"
+   ]
+  },
+  "NWG.L": {
+   "sector": "Financial Services",
+   "industry": "UK banks",
+   "peers": [
+    "LLOY.L",
+    "BARC.L",
+    "HSBA.L",
+    "STAN.L"
+   ]
+  },
+  "OKLO": {
+   "sector": "Utilities",
+   "industry": "Advanced nuclear",
+   "peers": [
+    "SMR",
+    "CCJ",
+    "BWXT",
+    "LEU",
+    "NNE"
+   ]
+  },
+  "OSCR": {
+   "sector": "Healthcare",
+   "industry": "Managed care",
+   "peers": [
+    "CNC",
+    "MOH",
+    "ELV",
+    "CLOV"
+   ]
+  },
+  "PAAS": {
+   "sector": "Basic Materials",
+   "industry": "Silver miners",
+   "peers": [
+    "AG",
+    "HL",
+    "CDE",
+    "FSM",
+    "WPM"
+   ]
+  },
+  "PLS.AX": {
+   "sector": "Basic Materials",
+   "industry": "Lithium",
+   "peers": [
+    "MIN.AX",
+    "IGO.AX",
+    "LTR.AX",
+    "ALB",
+    "SQM"
+   ]
+  },
+  "PSN.L": {
+   "sector": "Consumer Cyclical",
+   "industry": "Residential Construction",
+   "peers": [
+    "VTY.L",
+    "BTRW.L",
+    "TW.L",
+    "BKG.L",
+    "BWY.L"
+   ]
+  },
+  "RHM.DE": {
+   "sector": "Industrials",
+   "industry": "Defence",
+   "peers": [
+    "BA.L",
+    "LDO.MI",
+    "HO.PA",
+    "SAAB-B.ST",
+    "HAG.DE"
+   ]
+  },
+  "RR.L": {
+   "sector": "Industrials",
+   "industry": "Aerospace engines",
+   "peers": [
+    "GE",
+    "SAF.PA",
+    "MTX.DE",
+    "RTX",
+    "BA.L"
+   ]
+  },
+  "SHEL.L": {
+   "sector": "Energy",
+   "industry": "Integrated oil & gas",
+   "peers": [
+    "BP.L",
+    "TTE.PA",
+    "XOM",
+    "CVX",
+    "EQNR"
+   ]
+  },
+  "SNDK": {
+   "sector": "Technology",
+   "industry": "Memory",
+   "peers": [
+    "MU",
+    "WDC",
+    "STX",
+    "000660.KS"
+   ]
+  },
+  "SNOW": {
+   "sector": "Technology",
+   "industry": "Data software",
+   "peers": [
+    "DDOG",
+    "MDB",
+    "PLTR",
+    "ORCL",
+    "NET"
+   ]
+  },
+  "SNPS": {
+   "sector": "Technology",
+   "industry": "EDA software",
+   "peers": [
+    "CDNS",
+    "ARM",
+    "ADSK"
+   ]
+  },
+  "ARM": {
+   "sector": "Technology",
+   "industry": "Semiconductors",
+   "peers": [
+    "CDNS",
+    "SNPS",
+    "QCOM",
+    "AVGO",
+    "AMD"
+   ]
+  },
+  "SQM": {
+   "sector": "Basic Materials",
+   "industry": "Lithium",
+   "peers": [
+    "ALB",
+    "LAC",
+    "PLS.AX",
+    "LAR"
+   ]
+  },
+  "SU.PA": {
+   "sector": "Industrials",
+   "industry": "Electrical equipment",
+   "peers": [
+    "ABBN.SW",
+    "SIE.DE",
+    "ETN",
+    "LR.PA",
+    "ENR.DE"
+   ]
+  },
+  "TLN": {
+   "sector": "Utilities",
+   "industry": "Independent power producers",
+   "peers": [
+    "VST",
+    "CEG",
+    "NRG",
+    "PEG"
+   ]
+  },
+  "TSLA": {
+   "sector": "Consumer Cyclical",
+   "industry": "EV",
+   "peers": [
+    "1211.HK",
+    "GM",
+    "F",
+    "RIVN",
+    "TM"
+   ]
+  },
+  "TW.L": {
+   "sector": "Consumer Cyclical",
+   "industry": "Residential Construction",
+   "peers": [
+    "VTY.L",
+    "PSN.L",
+    "BTRW.L",
+    "BKG.L",
+    "BWY.L"
+   ]
+  },
+  "UNH": {
+   "sector": "Healthcare",
+   "industry": "Managed care",
+   "peers": [
+    "ELV",
+    "CI",
+    "HUM",
+    "CVS",
+    "CNC"
+   ]
+  },
+  "VTY.L": {
+   "sector": "Consumer Cyclical",
+   "industry": "Residential Construction",
+   "peers": [
+    "PSN.L",
+    "BTRW.L",
+    "TW.L",
+    "BKG.L",
+    "BWY.L"
+   ]
+  },
+  "WPM": {
+   "sector": "Basic Materials",
+   "industry": "Precious-metal streaming",
+   "peers": [
+    "FNV",
+    "RGLD",
+    "OR",
+    "TFPM"
+   ]
+  }
+ }
+}

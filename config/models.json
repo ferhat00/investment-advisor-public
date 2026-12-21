@@ -1,0 +1,152 @@
+{
+  "_doc": "Platform presets for the committee: abstract seat tiers (haiku|sonnet|opus from persona frontmatter) map to concrete model ids the host understands. Persona files keep Claude-style tier aliases; tools/models.py and tools/spawn.py resolve them for the active platform+preset. CIO model is the orchestrating id recorded on run_manifest.model / DEC Model. inherit=true means every seat uses the CIO model (hosts that reject per-seat routing). Change a preset's map here — do not hard-code provider ids in ORCHESTRATOR.md.",
+  "reviewed": "2026-12-18",
+  "tiers": ["haiku", "sonnet", "opus"],
+  "default_platform": "claude",
+  "env": {
+    "platform": "COMMITTEE_PLATFORM",
+    "preset": "COMMITTEE_PRESET",
+    "cio_model": "COMMITTEE_MODEL"
+  },
+  "platforms": {
+    "claude": {
+      "label": "Claude Code",
+      "model_match": ["claude", "opus", "sonnet", "haiku", "fable"],
+      "mode_default": "committee",
+      "launcher": null,
+      "default_preset": "tiered",
+      "detect_hints": ["CLAUDECODE", "CLAUDE_CODE"],
+      "presets": {
+        "tiered": {
+          "description": "TOKEN_EFFICIENCY §3: Opus on load-bearing + red team; Sonnet on routine seats; Haiku baseline. Claude Code reads the same aliases from .claude/agents frontmatter.",
+          "cio": "claude-sonnet-5-5",
+          "inherit": false,
+          "map": {"haiku": "haiku", "sonnet": "sonnet", "opus": "opus"}
+        },
+        "all-sonnet": {
+          "description": "Every seat on Sonnet (cost control; weaker red team).",
+          "cio": "claude-sonnet-5-5",
+          "inherit": false,
+          "map": {"haiku": "sonnet", "sonnet": "sonnet", "opus": "sonnet"}
+        },
+        "all-opus": {
+          "description": "Every seat on Opus (max judgment, highest cost).",
+          "cio": "claude-opus-5-5",
+          "inherit": false,
+          "map": {"haiku": "opus", "sonnet": "opus", "opus": "opus"}
+        }
+      }
+    },
+    "grok": {
+      "label": "Grok CLI",
+      "model_match": ["grok"],
+      "mode_default": "committee",
+      "launcher": "scripts/grok.sh",
+      "default_preset": "all-grok",
+      "detect_hints": ["GROK_CONFIG", "GROK_SEAT_MODEL"],
+      "presets": {
+        "all-grok": {
+          "description": "All seats inherit the parent Grok model (Grok rejects Claude sonnet|opus frontmatter; scripts/grok.sh forces inheritance).",
+          "cio": "grok-4.7",
+          "inherit": true,
+          "map": {"haiku": "grok-4.7", "sonnet": "grok-4.7", "opus": "grok-4.7"}
+        },
+        "grok-4.6": {
+          "description": "Same inheritance pattern on grok-4.6.",
+          "cio": "grok-4.6",
+          "inherit": true,
+          "map": {"haiku": "grok-4.6", "sonnet": "grok-4.6", "opus": "grok-4.6"}
+        }
+      }
+    },
+    "grokbot": {
+      "label": "Grokbot",
+      "model_match": ["grok"],
+      "mode_default": "committee",
+      "launcher": "scripts/grokbot.sh",
+      "default_preset": "tiered",
+      "detect_hints": ["GROKBOT"],
+      "presets": {
+        "tiered": {
+          "description": "Fast Grok for baseline, mid for routine seats, strongest for load-bearing + red team.",
+          "cio": "grok-4.7",
+          "inherit": false,
+          "map": {"haiku": "grok-4.1-fast", "sonnet": "grok-4.6", "opus": "grok-4.7"}
+        },
+        "all-grok": {
+          "description": "Single Grok model for CIO and every seat.",
+          "cio": "grok-4.7",
+          "inherit": true,
+          "map": {"haiku": "grok-4.7", "sonnet": "grok-4.7", "opus": "grok-4.7"}
+        }
+      }
+    },
+    "muse": {
+      "label": "Muse",
+      "mode_default": "committee",
+      "launcher": "scripts/muse.sh",
+      "default_preset": "spark",
+      "detect_hints": ["MUSE"],
+      "presets": {
+        "spark": {
+          "description": "Muse Spark for CIO and seats (multi-seat committee on one Muse family).",
+          "cio": "muse-spark",
+          "inherit": false,
+          "map": {"haiku": "muse-spark", "sonnet": "muse-spark", "opus": "muse-spark"}
+        },
+        "inherit": {
+          "description": "Every seat inherits the CIO Muse model.",
+          "cio": "muse-spark",
+          "inherit": true,
+          "map": {"haiku": "muse-spark", "sonnet": "muse-spark", "opus": "muse-spark"}
+        }
+      }
+    },
+    "kilo": {
+      "label": "Kilo Code (OpenRouter)",
+      "mode_default": "committee",
+      "launcher": "scripts/kilo.sh",
+      "general_agent": "general",
+      "default_preset": "session-model",
+      "detect_hints": ["KILO"],
+      "presets": {
+        "session-model": {
+          "description": "Every seat runs on the model chosen in the Kilo session (Kilo subagents inherit it). Needs --model with that id, e.g. deepseek/deepseek-v4.1-flash-1214.",
+          "cio": null,
+          "inherit": true,
+          "requires_model": true
+        },
+        "tiered-openrouter": {
+          "description": "Anthropic via OpenRouter: Haiku / Sonnet / Opus tiers match persona aliases. Only if this Kilo setup routes a model per subagent; by default subagents inherit the session model (use session-model).",
+          "cio": "openrouter/anthropic/claude-sonnet-4.5",
+          "inherit": false,
+          "map": {
+            "haiku": "openrouter/anthropic/claude-haiku-4.5",
+            "sonnet": "openrouter/anthropic/claude-sonnet-4.5",
+            "opus": "openrouter/anthropic/claude-opus-4.5"
+          }
+        },
+        "cheap-openrouter": {
+          "description": "Low-cost OpenRouter stack (DeepSeek flash for all seats).",
+          "cio": "openrouter/deepseek/deepseek-v4-flash",
+          "inherit": true,
+          "map": {
+            "haiku": "openrouter/deepseek/deepseek-v4-flash",
+            "sonnet": "openrouter/deepseek/deepseek-v4-flash",
+            "opus": "openrouter/deepseek/deepseek-v4-flash"
+          }
+        },
+        "grok-openrouter": {
+          "description": "xAI Grok via OpenRouter for every seat.",
+          "cio": "openrouter/x-ai/grok-4.7",
+          "inherit": true,
+          "map": {
+            "haiku": "openrouter/x-ai/grok-4.7",
+            "sonnet": "openrouter/x-ai/grok-4.7",
+            "opus": "openrouter/x-ai/grok-4.7"
+          }
+        }
+      }
+    }
+  }
+}

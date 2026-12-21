@@ -1,0 +1,213 @@
+name: CI
+
+# Cost model (CI protects main, the weekly run protects what CI skips):
+#   pull_request -> path-filtered (see `changes`), Python 3.12 only.
+#   push to main -> always runs test and lint, Python 3.12 only.
+#   weekly (Sunday) / manual -> always runs the full 3.10-3.13 matrix.
+# A thesis-only PR (theses/ output, no code) skips test and lint but still runs the fast `contract`
+# job (forecasts immutable, run folders data-only, run-folder lint, decision log form; see
+# scripts/contract_check.py), which fires on PRs touching theses/, decisions/ or DECISION_LOG.md.
+# Branch protection should require the single `CI ok` check, not the individual jobs: the matrix
+# job names differ between PRs and main, and `CI ok` is the one check that always reports (a
+# skipped job counts as passing; a failed or cancelled one fails it).
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "23 5 * * 0"   # Sundays, full matrix
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONIOENCODING: utf-8   # matches tests/run_all.sh; keeps roster/log regex reads UTF-8 safe
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      code: ${{ steps.filter.outputs.run }}
+      contract: ${{ steps.filter_contract.outputs.run }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: ${{ github.event_name == 'pull_request' && 0 || 1 }}
+      - id: filter
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          # What the tests and linter read: code, tests, the roster/decision files the smoke
+          # invariants parse, dependencies, lint config, and this pipeline itself.
+          PATTERN: '^(tools|tests|scripts|agents|decisions|config|audits|\.claude)/|^(ORCHESTRATOR|README|DECISION_LOG)\.md$|^requirements[^/]*\.txt$|^ruff\.toml$|^\.github/(scripts/|workflows/ci\.yml$)'
+        run: bash .github/scripts/changed_paths.sh "$PATTERN"
+      # Second pass over the same diff for the contract job (each step has its own run= output).
+      - id: filter_contract
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PATTERN: '^(theses|decisions)/|^DECISION_LOG\.md$|^scripts/contract_check\.py$|^\.github/workflows/ci\.yml$'
+        run: bash .github/scripts/changed_paths.sh "$PATTERN"
+
+  test:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ${{ fromJSON((github.event_name == 'pull_request' || github.event_name == 'push') && '["3.12"]' || '["3.10","3.11","3.12","3.13"]') }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: python -m pip install --upgrade pip
+      - run: pip install -r requirements.txt
+      - name: Numeric golden tests
+        run: python tests/test_math.py
+      - name: Indicator, regime and Kelly tests
+        run: python tests/test_indicators.py
+      - name: Limits gate tests
+        run: python tests/test_limits_gate.py
+      - name: Verdict contract + tally tests
+        run: python tests/test_verdicts.py
+      - name: Pack runner tests
+        run: python tests/test_run_pack.py
+      - name: Pack validator (quarantine.json, defect registry) tests
+        run: python tests/test_pack_validate.py
+      - name: Digest builder (fact ids, anchors, quarantine, check) tests
+        run: python tests/test_digest.py
+      - name: Insider classification (Form 4 codes, filer relationship, non-Form-4 issuers) tests
+        run: python tests/test_edgar_insiders.py
+      - name: In-loop gates (stop lint, round-1 read guard) tests
+        run: python tests/test_gates.py
+      - name: Point-in-time facts / staleness tests
+        run: python tests/test_pit_facts.py
+      - name: Decision log / scoring / review tests
+        run: python tests/test_decisions.py
+      - name: Prior-context tests
+        run: python tests/test_prior_context.py
+      - name: Lessons lifecycle (ids, events, failure routing, gc) tests
+        run: python tests/test_lessons.py
+      - name: Roster planner / spawn prompt tests
+        run: python tests/test_roster.py
+      - name: Scorecard / digest / lessons tests
+        run: python tests/test_scorecard.py
+      - name: Data layer / provenance / sizing / ledger tests
+        run: python tests/test_data_layer.py
+      - name: Keyless sources (FCA/BoE/ONS/ECB/EIA/Companies House/GDELT) tests
+        run: python tests/test_free_sources.py
+      - name: Price fallback chain / IBKR staging / OpenBB bridge tests
+        run: python tests/test_price_fallback.py
+      - name: Path filter + merge audit tests
+        run: python tests/test_changed_paths.py
+      - name: Contract check + merge rule tests
+        run: python tests/test_contract.py
+      - name: Broker read-only hook tests
+        run: python tests/test_broker_guard.py
+      - name: Seat write-guard hook tests
+        run: python tests/test_seat_write_guard.py
+      - name: Persona build (frontmatter keys, round-1 / round-2 split) tests
+        run: python tests/test_build_agents.py
+      - name: Repo Python launcher (tools/py picks .venv, else python3) tests
+        run: python tests/test_launcher.py
+      - name: Run trace (per-subagent tokens/time from transcripts) tests
+        run: python tests/test_run_trace.py
+      - name: Ledger tools (seat value / adherence / noise audit) tests
+        run: python tests/test_ledgers.py
+      - name: Book attribution (actual vs frozen vs benchmark) tests
+        run: python tests/test_book_attribution.py
+      - name: Holdings register (live decision, kill rule, fair value, tail share) tests
+        run: python tests/test_holdings_review.py
+      - name: Fill tags (orders tagged to decisions, off-committee, re-buys) tests
+        run: python tests/test_fill_tags.py
+      - name: Investment policy (config/policy.json readings) tests
+        run: python tests/test_policy.py
+      # Compares the Python and JavaScript statistics with the runner's own Node.
+      - name: Portfolio performance (sync, statistics, dashboard, mirror guard) tests
+        env:
+          REQUIRE_NODE: "1"
+        run: python tests/test_portfolio_perf.py
+      - name: Escalation (repeated unexecuted calls, declined outcome) tests
+        run: python tests/test_escalation.py
+      - name: Working orders (resting orders, snapshot reconciliation) tests
+        run: python tests/test_working_orders.py
+      - name: Universe screen (monthly systematic queue) tests
+        run: python tests/test_universe_screen.py
+      - name: Cluster stress / run cost tests
+        run: python tests/test_cluster_stress.py
+      - name: Thesis browser tests
+        run: python tests/test_thesis_browser.py
+      - name: CLI smoke + repo invariants (offline)
+        run: python tests/smoke_cli.py --offline
+
+  lint:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+
+  # Fast PR-only contract: pre-registered forecasts stay immutable, run folders carry data not code,
+  # touched runs lint clean, the decision log parses. Offline; needs full history for the diff.
+  contract:
+    needs: changes
+    if: github.event_name == 'pull_request' && needs.changes.outputs.contract == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0   # three-dot diff and base-side reads via git show
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: python -m pip install --upgrade pip
+      - run: pip install -r requirements.txt
+      # Immutable event SHAs, not origin/<base>...HEAD (see limits-gate.yml: the #273/#274 self-skip).
+      - name: Contract check against the base branch
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python scripts/contract_check.py --base "$BASE_SHA" --head "$HEAD_SHA"
+
+  # The single required check. Skipped jobs (no code change) pass; failed or cancelled ones fail.
+  ci-ok:
+    name: CI ok
+    if: ${{ always() }}
+    needs: [changes, test, lint, contract]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "job results: $RESULTS"
+          case " $RESULTS " in
+            *" failure "*|*" cancelled "*) echo "::error::a CI job failed or was cancelled"; exit 1 ;;
+          esac

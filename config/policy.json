@@ -1,0 +1,99 @@
+{
+  "_doc": "The owner's investment policy, one rule per key. tools/policy.py loads this file; tools/portfolio_context.py reports each rule's reading and tools/limits_gate.py shows them as advisory. Change a rule HERE, in a PR, with the DEC id that decided it in `decided_by`. A rule whose `status` is `proposed` has not been decided by the owner: it is reported, never enforced. Prose files (ORCHESTRATOR.md, agents/) should cite this file and not restate its numbers.",
+  "version": 1,
+  "rules": {
+    "objective": {
+      "value": "long-term growth",
+      "decided_by": "DEC-20261117-071158",
+      "review_by": "2027-05-17"
+    },
+    "benchmark": {
+      "symbol": "SPY",
+      "basis": "total return in GBP, unhedged (follows the fx rule)",
+      "decided_by": "DEC-20261117-071158",
+      "review_by": "2027-05-17"
+    },
+    "max_drawdown": {
+      "limit_pct": 20.0,
+      "measured": "current NAV against the peak NAV in the snapshot's drawdown block",
+      "decided_by": "DEC-20261117-071158",
+      "review_by": "2027-05-17"
+    },
+    "drawdown_ladder": {
+      "status": "decided",
+      "decided_by": "DEC-20261117-124234",
+      "proposed_in": "DEC-20261117-071158; confirmed unchanged by DEC-20261117-124234",
+      "review_by": "2027-05-17",
+      "rungs": [
+        {
+          "rung": 0,
+          "name": "normal",
+          "from_pct": 0.0,
+          "requires": "Nothing beyond the standing limits."
+        },
+        {
+          "rung": 1,
+          "name": "review",
+          "from_pct": 10.0,
+          "requires": "A book-level review run within one week, using the book attribution and the holdings register. New buys only at a trigger already logged in a decision. No adds to a name held against an open sell or trim call."
+        },
+        {
+          "rung": 2,
+          "name": "halt-adds",
+          "from_pct": 15.0,
+          "requires": "HALT-ADDS: no new buy or add tickets until a book-level decision lifts it. Every open sell or trim call is either executed or closed as declined with a reason."
+        },
+        {
+          "rung": 3,
+          "name": "limit",
+          "from_pct": 20.0,
+          "requires": "The maximum drawdown is reached. HALT-ADDS stays in force. A book-level de-risk review is run and logged, and the owner decides on its plan before any new buy."
+        }
+      ]
+    },
+    "max_lines": {
+      "value": 30,
+      "decided_by": "DEC-20261117-071158",
+      "review_by": "2027-05-17"
+    },
+    "min_position_pct_nav": {
+      "value": 1.0,
+      "decided_by": "DEC-20261117-071158",
+      "review_by": "2027-05-17"
+    },
+    "new_buy_tickets_per_week": {
+      "target": 2,
+      "max": 3,
+      "note": "The owner said 2 to 3. A week at or under `max` passes; over `target` is noted.",
+      "decided_by": "DEC-20261117-071158",
+      "supersedes": "DEC-20261105-173529 ADD-GATES (d)",
+      "review_by": "2027-05-17"
+    },
+    "rebuy_cooling_off_days": {
+      "value": 7,
+      "applies_to": "a buy of a name sold at a realised loss",
+      "decided_by": "DEC-20261117-071158",
+      "review_by": "2027-05-17"
+    },
+    "fx": {
+      "stance": "unhedged",
+      "decided_by": "DEC-20261117-071158",
+      "review_by": "2027-05-17"
+    },
+    "wrappers": {
+      "modelled": [
+        "ISA"
+      ],
+      "note": "Wrappers outside the ISA are not material enough to model.",
+      "decided_by": "DEC-20261117-071158",
+      "review_by": "2027-05-17"
+    },
+    "halt_adds": {
+      "defined_in": "DEC-20261030-142718",
+      "lift_conditions_in": "DEC-20261105-173529",
+      "note": "Reference only: the definition and the lift conditions live in those entries and are not restated here.",
+      "decided_by": "DEC-20261030-142718",
+      "review_by": "2027-01-20"
+    }
+  }
+}

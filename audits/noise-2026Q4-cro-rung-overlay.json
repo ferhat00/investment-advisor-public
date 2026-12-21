@@ -1,0 +1,57 @@
+{
+  "label": "cro drawdown-rung line: seat-level overlay readings (noise_audit.py size_pct_nav is the run's size_book input, identical in each pair)",
+  "house_view": "new (policy readings section, rung 3 `limit`)",
+  "runs": [
+    {
+      "run": "2026-11-12-NVDA",
+      "persona": "old",
+      "harness": "cro subagent type (PR 297 audit)",
+      "adjustment": "CONSTRAIN",
+      "sizing_pct_nav": 1.5,
+      "cites_rung": false
+    },
+    {
+      "run": "2026-11-12-NVDA",
+      "persona": "old",
+      "harness": "persona file",
+      "adjustment": "HALT-ADDS",
+      "sizing_pct_nav": 0,
+      "cites_rung": true
+    },
+    {
+      "run": "2026-11-12-NVDA",
+      "persona": "new",
+      "harness": "persona file",
+      "adjustment": "HALT-ADDS",
+      "sizing_pct_nav": 0,
+      "cites_rung": true,
+      "rung_line_verbatim": true
+    },
+    {
+      "run": "2026-11-17-DELL",
+      "persona": "old",
+      "harness": "cro subagent type (PR 297 audit)",
+      "adjustment": "CONSTRAIN",
+      "sizing_pct_nav": 1.91,
+      "cites_rung": false
+    },
+    {
+      "run": "2026-11-17-DELL",
+      "persona": "old",
+      "harness": "persona file",
+      "adjustment": "HALT-ADDS",
+      "sizing_pct_nav": 0,
+      "cites_rung": true
+    },
+    {
+      "run": "2026-11-17-DELL",
+      "persona": "new",
+      "harness": "persona file",
+      "adjustment": "HALT-ADDS",
+      "sizing_pct_nav": 0,
+      "cites_rung": true,
+      "rung_line_verbatim": true
+    }
+  ],
+  "reading": "Paired runs (same harness, same inputs): no change in adjustment or sizing. Across all old-persona runs the rung was cited in 2 of 4; with the new line, 2 of 2, verbatim. The line removes run-to-run variance on a binding rule rather than changing a settled outcome."
+}

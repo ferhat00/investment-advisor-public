@@ -1,0 +1,521 @@
+{
+ "_doc": "Seed universe for tools/universe_screen.py (G-14b): large, liquid main-market names from the S&P 100, FTSE 100 and Euro Stoxx 50 as the author understood them at the review date. It is a SEED LIST for the owner to curate, not an authoritative index membership; constituents change, so add, drop or correct tickers. Keys are yfinance tickers. Main-market shares on recognised exchanges are ISA-qualifying; ETFs/funds are out of scope for this stock screen. Names in `exclude` are skipped even if listed in `universe`.",
+ "reviewed": "2026-11-17",
+ "isa_note": "Shares admitted to trading on a recognised stock exchange (NYSE, Nasdaq, LSE main market, Euronext, Xetra, Borsa Italiana, BME) qualify for a Stocks and Shares ISA. Confirm with the broker before placing any order; the committee specifies orders, the user places them.",
+ "universe": {
+  "AAPL": {
+   "region": "US"
+  },
+  "MSFT": {
+   "region": "US"
+  },
+  "AMZN": {
+   "region": "US"
+  },
+  "GOOGL": {
+   "region": "US"
+  },
+  "META": {
+   "region": "US"
+  },
+  "NVDA": {
+   "region": "US"
+  },
+  "TSLA": {
+   "region": "US"
+  },
+  "BRK-B": {
+   "region": "US"
+  },
+  "AVGO": {
+   "region": "US"
+  },
+  "LLY": {
+   "region": "US"
+  },
+  "JPM": {
+   "region": "US"
+  },
+  "V": {
+   "region": "US"
+  },
+  "UNH": {
+   "region": "US"
+  },
+  "XOM": {
+   "region": "US"
+  },
+  "MA": {
+   "region": "US"
+  },
+  "COST": {
+   "region": "US"
+  },
+  "PG": {
+   "region": "US"
+  },
+  "JNJ": {
+   "region": "US"
+  },
+  "HD": {
+   "region": "US"
+  },
+  "ABBV": {
+   "region": "US"
+  },
+  "WMT": {
+   "region": "US"
+  },
+  "NFLX": {
+   "region": "US"
+  },
+  "BAC": {
+   "region": "US"
+  },
+  "KO": {
+   "region": "US"
+  },
+  "CRM": {
+   "region": "US"
+  },
+  "ORCL": {
+   "region": "US"
+  },
+  "CVX": {
+   "region": "US"
+  },
+  "MRK": {
+   "region": "US"
+  },
+  "AMD": {
+   "region": "US"
+  },
+  "PEP": {
+   "region": "US"
+  },
+  "TMO": {
+   "region": "US"
+  },
+  "CSCO": {
+   "region": "US"
+  },
+  "ACN": {
+   "region": "US"
+  },
+  "MCD": {
+   "region": "US"
+  },
+  "ABT": {
+   "region": "US"
+  },
+  "LIN": {
+   "region": "US"
+  },
+  "ADBE": {
+   "region": "US"
+  },
+  "DIS": {
+   "region": "US"
+  },
+  "WFC": {
+   "region": "US"
+  },
+  "IBM": {
+   "region": "US"
+  },
+  "GE": {
+   "region": "US"
+  },
+  "QCOM": {
+   "region": "US"
+  },
+  "TXN": {
+   "region": "US"
+  },
+  "CAT": {
+   "region": "US"
+  },
+  "VZ": {
+   "region": "US"
+  },
+  "AMGN": {
+   "region": "US"
+  },
+  "INTU": {
+   "region": "US"
+  },
+  "PM": {
+   "region": "US"
+  },
+  "NOW": {
+   "region": "US"
+  },
+  "ISRG": {
+   "region": "US"
+  },
+  "AMAT": {
+   "region": "US"
+  },
+  "UBER": {
+   "region": "US"
+  },
+  "GS": {
+   "region": "US"
+  },
+  "BKNG": {
+   "region": "US"
+  },
+  "T": {
+   "region": "US"
+  },
+  "RTX": {
+   "region": "US"
+  },
+  "MS": {
+   "region": "US"
+  },
+  "SPGI": {
+   "region": "US"
+  },
+  "LOW": {
+   "region": "US"
+  },
+  "HON": {
+   "region": "US"
+  },
+  "PFE": {
+   "region": "US"
+  },
+  "NEE": {
+   "region": "US"
+  },
+  "BLK": {
+   "region": "US"
+  },
+  "C": {
+   "region": "US"
+  },
+  "DHR": {
+   "region": "US"
+  },
+  "UNP": {
+   "region": "US"
+  },
+  "BA": {
+   "region": "US"
+  },
+  "COP": {
+   "region": "US"
+  },
+  "SBUX": {
+   "region": "US"
+  },
+  "MDT": {
+   "region": "US"
+  },
+  "PLD": {
+   "region": "US"
+  },
+  "DE": {
+   "region": "US"
+  },
+  "LMT": {
+   "region": "US"
+  },
+  "GILD": {
+   "region": "US"
+  },
+  "MMM": {
+   "region": "US"
+  },
+  "FDX": {
+   "region": "US"
+  },
+  "MO": {
+   "region": "US"
+  },
+  "MDLZ": {
+   "region": "US"
+  },
+  "CL": {
+   "region": "US"
+  },
+  "TGT": {
+   "region": "US"
+  },
+  "BMY": {
+   "region": "US"
+  },
+  "CVS": {
+   "region": "US"
+  },
+  "DUK": {
+   "region": "US"
+  },
+  "SO": {
+   "region": "US"
+  },
+  "USB": {
+   "region": "US"
+  },
+  "MU": {
+   "region": "US"
+  },
+  "LRCX": {
+   "region": "US"
+  },
+  "ADI": {
+   "region": "US"
+  },
+  "AXP": {
+   "region": "US"
+  },
+  "SCHW": {
+   "region": "US"
+  },
+  "AZN.L": {
+   "region": "UK"
+  },
+  "SHEL.L": {
+   "region": "UK"
+  },
+  "HSBA.L": {
+   "region": "UK"
+  },
+  "ULVR.L": {
+   "region": "UK"
+  },
+  "BP.L": {
+   "region": "UK"
+  },
+  "GSK.L": {
+   "region": "UK"
+  },
+  "RIO.L": {
+   "region": "UK"
+  },
+  "DGE.L": {
+   "region": "UK"
+  },
+  "BATS.L": {
+   "region": "UK"
+  },
+  "REL.L": {
+   "region": "UK"
+  },
+  "LSEG.L": {
+   "region": "UK"
+  },
+  "NG.L": {
+   "region": "UK"
+  },
+  "BARC.L": {
+   "region": "UK"
+  },
+  "LLOY.L": {
+   "region": "UK"
+  },
+  "VOD.L": {
+   "region": "UK"
+  },
+  "GLEN.L": {
+   "region": "UK"
+  },
+  "AAL.L": {
+   "region": "UK"
+  },
+  "CPG.L": {
+   "region": "UK"
+  },
+  "RKT.L": {
+   "region": "UK"
+  },
+  "TSCO.L": {
+   "region": "UK"
+  },
+  "NWG.L": {
+   "region": "UK"
+  },
+  "STAN.L": {
+   "region": "UK"
+  },
+  "PRU.L": {
+   "region": "UK"
+  },
+  "AV.L": {
+   "region": "UK"
+  },
+  "LGEN.L": {
+   "region": "UK"
+  },
+  "BA.L": {
+   "region": "UK"
+  },
+  "RR.L": {
+   "region": "UK"
+  },
+  "IMB.L": {
+   "region": "UK"
+  },
+  "EXPN.L": {
+   "region": "UK"
+  },
+  "ANTO.L": {
+   "region": "UK"
+  },
+  "SSE.L": {
+   "region": "UK"
+  },
+  "III.L": {
+   "region": "UK"
+  },
+  "SGE.L": {
+   "region": "UK"
+  },
+  "WPP.L": {
+   "region": "UK"
+  },
+  "INF.L": {
+   "region": "UK"
+  },
+  "HLMA.L": {
+   "region": "UK"
+  },
+  "ABF.L": {
+   "region": "UK"
+  },
+  "SPX.L": {
+   "region": "UK"
+  },
+  "SN.L": {
+   "region": "UK"
+  },
+  "SMIN.L": {
+   "region": "UK"
+  },
+  "ITRK.L": {
+   "region": "UK"
+  },
+  "BNZL.L": {
+   "region": "UK"
+  },
+  "ASML.AS": {
+   "region": "EU"
+  },
+  "PRX.AS": {
+   "region": "EU"
+  },
+  "ADYEN.AS": {
+   "region": "EU"
+  },
+  "INGA.AS": {
+   "region": "EU"
+  },
+  "AD.AS": {
+   "region": "EU"
+  },
+  "MC.PA": {
+   "region": "EU"
+  },
+  "OR.PA": {
+   "region": "EU"
+  },
+  "RMS.PA": {
+   "region": "EU"
+  },
+  "TTE.PA": {
+   "region": "EU"
+  },
+  "SAN.PA": {
+   "region": "EU"
+  },
+  "AIR.PA": {
+   "region": "EU"
+  },
+  "SU.PA": {
+   "region": "EU"
+  },
+  "AI.PA": {
+   "region": "EU"
+  },
+  "BNP.PA": {
+   "region": "EU"
+  },
+  "CS.PA": {
+   "region": "EU"
+  },
+  "EL.PA": {
+   "region": "EU"
+  },
+  "DG.PA": {
+   "region": "EU"
+  },
+  "KER.PA": {
+   "region": "EU"
+  },
+  "SAF.PA": {
+   "region": "EU"
+  },
+  "ENEL.MI": {
+   "region": "EU"
+  },
+  "ISP.MI": {
+   "region": "EU"
+  },
+  "UCG.MI": {
+   "region": "EU"
+  },
+  "RACE.MI": {
+   "region": "EU"
+  },
+  "ENI.MI": {
+   "region": "EU"
+  },
+  "IBE.MC": {
+   "region": "EU"
+  },
+  "SAN.MC": {
+   "region": "EU"
+  },
+  "BBVA.MC": {
+   "region": "EU"
+  },
+  "ITX.MC": {
+   "region": "EU"
+  },
+  "SAP.DE": {
+   "region": "EU"
+  },
+  "SIE.DE": {
+   "region": "EU"
+  },
+  "ALV.DE": {
+   "region": "EU"
+  },
+  "DTE.DE": {
+   "region": "EU"
+  },
+  "MBG.DE": {
+   "region": "EU"
+  },
+  "IFX.DE": {
+   "region": "EU"
+  },
+  "DHL.DE": {
+   "region": "EU"
+  },
+  "MUV2.DE": {
+   "region": "EU"
+  },
+  "BAS.DE": {
+   "region": "EU"
+  },
+  "ADS.DE": {
+   "region": "EU"
+  },
+  "ABI.BR": {
+   "region": "EU"
+  }
+ },
+ "exclude": []
+}

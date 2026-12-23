@@ -20,4 +20,4 @@ plotly>=7.1.0
 matplotlib>=3.11.2 ; python_version >= "3.11"   # static chart and PDF output
 matplotlib>=3.8 ; python_version < "3.11"       # 3.11 requires-python >=3.11
 nbformat>=5.11.1       # tools/sotp_report.py build_notebook — tunable assumption notebooks
-reportlab>=5.1.0      # tools/sotp_report.py build_pdf — deep-profile thesis PDFs
+reportlab>=5.1.3      # tools/sotp_report.py build_pdf — deep-profile thesis PDFs

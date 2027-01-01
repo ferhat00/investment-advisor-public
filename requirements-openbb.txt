@@ -1,0 +1,37 @@
+# OPTIONAL: OpenBB Platform (ODP v5) with every KEYLESS data provider, for tools/openbb_bridge.py.
+#
+# Not part of requirements.txt, the lock, or CI: every tool runs without it, and the bridge reports
+# "n/a (manual — pip install -r requirements-openbb.txt)" when it is absent. Install into the
+# project venv:  pip install -r requirements-openbb.txt   (then: python tools/openbb_bridge.py status)
+#
+# Left out on purpose: providers that need an API key (fred, bls, us-eia, and the paid vendors),
+# the CLI, charting (pywry) and devtools. The software is AGPL-3.0-licensed; the licence does not
+# cover the data each provider returns (each source's own terms apply).
+openbb-core[pandas]>=2.0.1
+
+# Routers: they define obb.equity / obb.economy / ... ; providers only supply fetchers.
+openbb-commodity>=2.0.0
+openbb-currency>=2.0.0
+openbb-derivatives>=2.0.0
+openbb-economy>=2.0.0
+openbb-equity>=2.0.0
+openbb-etf>=2.0.0
+openbb-fixedincome>=2.0.0
+openbb-index>=2.0.0
+openbb-news>=2.0.0
+
+# Keyless providers
+openbb-cboe>=2.0.0              # US equity/index/ETF history, options chains (delayed)
+openbb-cftc>=2.0.0              # Commitments of Traders
+openbb-deribit>=2.0.0           # crypto options/futures
+openbb-ecb>=2.0.0               # ECB statistics
+openbb-famafrench>=2.0.0        # Fama-French factor returns
+openbb-federal-reserve>=2.0.0   # Fed H.15 rates, money measures
+openbb-finra>=2.0.0             # FINRA equity short interest
+openbb-government-us>=2.0.0     # US Treasury rates and auctions
+openbb-imf>=3.0.0               # IMF statistics
+openbb-jodi>=2.0.0              # JODI oil and gas data
+openbb-nasdaq>=2.0.0            # Nasdaq calendars and listings
+openbb-oecd>=2.0.0              # OECD statistics
+openbb-sec>=2.0.0               # SEC filings and ownership
+openbb-tmx>=2.0.0               # TMX (Canada) quotes and history

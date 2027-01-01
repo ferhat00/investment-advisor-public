@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Starts the GitHub Actions runner at boot as the standard user "ci" (README, "CI runner").
+  Install as /Library/LaunchDaemons/local.actions-runner.plist, owned by root:wheel, mode 644.
+  Modelled on the runner's own bin/actions.runner.plist.template.
+-->
+<plist version="1.0">
+  <dict>
+    <key>Label</key>
+    <string>local.actions-runner</string>
+    <key>ProgramArguments</key>
+    <array>
+      <string>/Users/ci/actions-runner/runsvc.sh</string>
+    </array>
+    <key>UserName</key>
+    <string>ci</string>
+    <key>WorkingDirectory</key>
+    <string>/Users/ci/actions-runner</string>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>StandardOutPath</key>
+    <string>/Users/ci/actions-runner/_diag/launchd.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/ci/actions-runner/_diag/launchd.err.log</string>
+    <key>EnvironmentVariables</key>
+    <dict>
+      <key>HOME</key>
+      <string>/Users/ci</string>
+      <key>ACTIONS_RUNNER_SVC</key>
+      <string>1</string>
+    </dict>
+    <key>ProcessType</key>
+    <string>Interactive</string>
+    <key>SessionCreate</key>
+    <true/>
+  </dict>
+</plist>

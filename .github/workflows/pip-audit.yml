@@ -1,0 +1,29 @@
+name: pip-audit
+
+# Weekly known-vulnerability audit of the runtime dependencies (PyPI advisory DB / OSV).
+# Read-only: no issue, no PR. Dependabot (.github/dependabot.yml) remains the update path.
+on:
+  schedule:
+    - cron: "41 6 * * 1"   # Mondays 06:41 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pip-audit-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ${{ github.repository == 'ferhat00/investment-advisor-public' && 'ubuntu-latest' || 'self-hosted' }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+          activate-environment: true
+      - run: uv pip install pip-audit
+      - name: Audit requirements.txt
+        run: pip-audit -r requirements.txt --desc

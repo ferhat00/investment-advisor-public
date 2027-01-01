@@ -1,0 +1,10 @@
+Shares,URL,Text,Insider,Position,Transaction,Start Date,Ownership,Value
+10000,,Purchase at price 50.00 per share.,DOE JANE,Chief Executive Officer,,2026-11-02,D,500000
+2000,,Purchase at price 51.50 per share.,ROE RICHARD,Director,,2026-11-10,D,103000
+1500,,Purchase at price 49.00 per share.,POE ALEX,Chief Financial Officer,,2026-11-20,D,73500
+250000,,Purchase at price 50.10 per share.,EXAMPLE CAPITAL PARTNERS LP,Beneficial Owner of more than 10% of a Class of Security,,2026-11-05,D,12525000
+5000,,Stock Award(Grant) at price 0.00 per share.,MOE SAM,Director,,2026-05-07,D,0
+33000,,Conversion of Exercise of derivative security at price 0.00 per share.,DOE JANE,Officer,,2026-10-30,D,0
+14000,,,DOE JANE,Officer,,2026-10-30,D,
+3000,,Sale at price 60.00 per share.,DOE JANE,Officer and Director,,2026-06-15,D,180000
+9000,,Stock Gift at price 0.00 per share.,ROE RICHARD,Director,,2026-09-25,D,0

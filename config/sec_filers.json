@@ -1,0 +1,1077 @@
+{
+ "_doc": "Maps config/universe.json tickers to SEC filers for tools/screen_backtest.py (point-in-time fundamentals from XBRL companyfacts). `ciks` lists the current filer first, then predecessor filers whose history belongs to the same business (a ticker can now point at a holding company with no history: XOM -> ExxonMobil Holdings from 2026, history under Exxon Mobil Corp). `form` is the annual form: 10-K (10-Q quarterly too) or 20-F (annual only; the local-line ticker of a UK or EU issuer). `financial` is true for SIC 6000-6399 (banks, credit, brokers, insurers), the cut the audit also reports without them. A universe ticker absent here has no SEC XBRL filings and is listed as untested. Built from the SEC ticker file and submissions on 2026-12-30; re-check when the universe changes. `share_basis` \"wavg\" pins the share count to the annual weighted average: Rio Tinto and Unilever each file a cover count for one of two listings only, while their cash flows are the group's.",
+ "filers": {
+  "AAPL": {
+   "entity": "Apple Inc.",
+   "ciks": [
+    320193
+   ],
+   "form": "10-K",
+   "sic": 3571,
+   "financial": false
+  },
+  "MSFT": {
+   "entity": "MICROSOFT CORP",
+   "ciks": [
+    789019
+   ],
+   "form": "10-K",
+   "sic": 7372,
+   "financial": false
+  },
+  "AMZN": {
+   "entity": "AMAZON COM INC",
+   "ciks": [
+    1018724
+   ],
+   "form": "10-K",
+   "sic": 5961,
+   "financial": false
+  },
+  "GOOGL": {
+   "entity": "Alphabet Inc.",
+   "ciks": [
+    1652044,
+    1288776
+   ],
+   "form": "10-K",
+   "sic": 7370,
+   "financial": false
+  },
+  "META": {
+   "entity": "Meta Platforms, Inc.",
+   "ciks": [
+    1326801
+   ],
+   "form": "10-K",
+   "sic": 7370,
+   "financial": false
+  },
+  "NVDA": {
+   "entity": "NVIDIA CORP",
+   "ciks": [
+    1045810
+   ],
+   "form": "10-K",
+   "sic": 3674,
+   "financial": false
+  },
+  "TSLA": {
+   "entity": "Tesla, Inc.",
+   "ciks": [
+    1318605
+   ],
+   "form": "10-K",
+   "sic": 3711,
+   "financial": false
+  },
+  "BRK-B": {
+   "entity": "BERKSHIRE HATHAWAY INC",
+   "ciks": [
+    1067983
+   ],
+   "form": "10-K",
+   "sic": 6331,
+   "financial": true
+  },
+  "AVGO": {
+   "entity": "Broadcom Inc.",
+   "ciks": [
+    1730168,
+    1649338,
+    1441634
+   ],
+   "form": "10-K",
+   "sic": 3674,
+   "financial": false
+  },
+  "LLY": {
+   "entity": "ELI LILLY & Co",
+   "ciks": [
+    59478
+   ],
+   "form": "10-K",
+   "sic": 2834,
+   "financial": false
+  },
+  "JPM": {
+   "entity": "JPMORGAN CHASE & CO",
+   "ciks": [
+    19617
+   ],
+   "form": "10-K",
+   "sic": 6021,
+   "financial": true
+  },
+  "V": {
+   "entity": "VISA INC.",
+   "ciks": [
+    1403161
+   ],
+   "form": "10-K",
+   "sic": 7389,
+   "financial": false
+  },
+  "UNH": {
+   "entity": "UNITEDHEALTH GROUP INC",
+   "ciks": [
+    731766
+   ],
+   "form": "10-K",
+   "sic": 6324,
+   "financial": true
+  },
+  "XOM": {
+   "entity": "ExxonMobil Holdings Corp",
+   "ciks": [
+    2115436,
+    34088
+   ],
+   "form": "10-K",
+   "sic": 2911,
+   "financial": false
+  },
+  "MA": {
+   "entity": "Mastercard Inc",
+   "ciks": [
+    1141391
+   ],
+   "form": "10-K",
+   "sic": 7389,
+   "financial": false
+  },
+  "COST": {
+   "entity": "COSTCO WHOLESALE CORP /NEW",
+   "ciks": [
+    909832
+   ],
+   "form": "10-K",
+   "sic": 5331,
+   "financial": false
+  },
+  "PG": {
+   "entity": "PROCTER & GAMBLE Co",
+   "ciks": [
+    80424
+   ],
+   "form": "10-K",
+   "sic": 2840,
+   "financial": false
+  },
+  "JNJ": {
+   "entity": "JOHNSON & JOHNSON",
+   "ciks": [
+    200406
+   ],
+   "form": "10-K",
+   "sic": 2834,
+   "financial": false
+  },
+  "HD": {
+   "entity": "HOME DEPOT, INC.",
+   "ciks": [
+    354950
+   ],
+   "form": "10-K",
+   "sic": 5211,
+   "financial": false
+  },
+  "ABBV": {
+   "entity": "AbbVie Inc.",
+   "ciks": [
+    1551152
+   ],
+   "form": "10-K",
+   "sic": 2834,
+   "financial": false
+  },
+  "WMT": {
+   "entity": "Walmart Inc.",
+   "ciks": [
+    104169
+   ],
+   "form": "10-K",
+   "sic": 5331,
+   "financial": false
+  },
+  "NFLX": {
+   "entity": "NETFLIX INC",
+   "ciks": [
+    1065280
+   ],
+   "form": "10-K",
+   "sic": 7841,
+   "financial": false
+  },
+  "BAC": {
+   "entity": "BANK OF AMERICA CORP /DE/",
+   "ciks": [
+    70858
+   ],
+   "form": "10-K",
+   "sic": 6021,
+   "financial": true
+  },
+  "KO": {
+   "entity": "COCA COLA CO",
+   "ciks": [
+    21344
+   ],
+   "form": "10-K",
+   "sic": 2080,
+   "financial": false
+  },
+  "CRM": {
+   "entity": "Salesforce, Inc.",
+   "ciks": [
+    1108524
+   ],
+   "form": "10-K",
+   "sic": 7372,
+   "financial": false
+  },
+  "ORCL": {
+   "entity": "ORACLE CORP",
+   "ciks": [
+    1341439
+   ],
+   "form": "10-K",
+   "sic": 7372,
+   "financial": false
+  },
+  "CVX": {
+   "entity": "CHEVRON CORP",
+   "ciks": [
+    93410
+   ],
+   "form": "10-K",
+   "sic": 2911,
+   "financial": false
+  },
+  "MRK": {
+   "entity": "Merck & Co., Inc.",
+   "ciks": [
+    310158
+   ],
+   "form": "10-K",
+   "sic": 2834,
+   "financial": false
+  },
+  "AMD": {
+   "entity": "ADVANCED MICRO DEVICES INC",
+   "ciks": [
+    2488
+   ],
+   "form": "10-K",
+   "sic": 3674,
+   "financial": false
+  },
+  "PEP": {
+   "entity": "PEPSICO INC",
+   "ciks": [
+    77476
+   ],
+   "form": "10-K",
+   "sic": 2080,
+   "financial": false
+  },
+  "TMO": {
+   "entity": "THERMO FISHER SCIENTIFIC INC.",
+   "ciks": [
+    97745
+   ],
+   "form": "10-K",
+   "sic": 3829,
+   "financial": false
+  },
+  "CSCO": {
+   "entity": "CISCO SYSTEMS, INC.",
+   "ciks": [
+    858877
+   ],
+   "form": "10-K",
+   "sic": 3576,
+   "financial": false
+  },
+  "ACN": {
+   "entity": "Accenture plc",
+   "ciks": [
+    1467373
+   ],
+   "form": "10-K",
+   "sic": 7389,
+   "financial": false
+  },
+  "MCD": {
+   "entity": "MCDONALDS CORP",
+   "ciks": [
+    63908
+   ],
+   "form": "10-K",
+   "sic": 5812,
+   "financial": false
+  },
+  "ABT": {
+   "entity": "ABBOTT LABORATORIES",
+   "ciks": [
+    1800
+   ],
+   "form": "10-K",
+   "sic": 2834,
+   "financial": false
+  },
+  "LIN": {
+   "entity": "LINDE PLC",
+   "ciks": [
+    1707925,
+    884905
+   ],
+   "form": "10-K",
+   "sic": 2810,
+   "financial": false
+  },
+  "ADBE": {
+   "entity": "ADOBE INC.",
+   "ciks": [
+    796343
+   ],
+   "form": "10-K",
+   "sic": 7372,
+   "financial": false
+  },
+  "DIS": {
+   "entity": "Walt Disney Co",
+   "ciks": [
+    1744489,
+    1001039
+   ],
+   "form": "10-K",
+   "sic": 7990,
+   "financial": false
+  },
+  "WFC": {
+   "entity": "WELLS FARGO & COMPANY/MN",
+   "ciks": [
+    72971
+   ],
+   "form": "10-K",
+   "sic": 6021,
+   "financial": true
+  },
+  "IBM": {
+   "entity": "INTERNATIONAL BUSINESS MACHINES CORP",
+   "ciks": [
+    51143
+   ],
+   "form": "10-K",
+   "sic": 3570,
+   "financial": false
+  },
+  "GE": {
+   "entity": "GENERAL ELECTRIC CO",
+   "ciks": [
+    40545
+   ],
+   "form": "10-K",
+   "sic": 3600,
+   "financial": false
+  },
+  "QCOM": {
+   "entity": "QUALCOMM INC/DE",
+   "ciks": [
+    804328
+   ],
+   "form": "10-K",
+   "sic": 3663,
+   "financial": false
+  },
+  "TXN": {
+   "entity": "TEXAS INSTRUMENTS INC",
+   "ciks": [
+    97476
+   ],
+   "form": "10-K",
+   "sic": 3674,
+   "financial": false
+  },
+  "CAT": {
+   "entity": "CATERPILLAR INC",
+   "ciks": [
+    18230
+   ],
+   "form": "10-K",
+   "sic": 3531,
+   "financial": false
+  },
+  "VZ": {
+   "entity": "VERIZON COMMUNICATIONS INC",
+   "ciks": [
+    732712
+   ],
+   "form": "10-K",
+   "sic": 4813,
+   "financial": false
+  },
+  "AMGN": {
+   "entity": "AMGEN INC",
+   "ciks": [
+    318154
+   ],
+   "form": "10-K",
+   "sic": 2836,
+   "financial": false
+  },
+  "INTU": {
+   "entity": "INTUIT INC.",
+   "ciks": [
+    896878
+   ],
+   "form": "10-K",
+   "sic": 7372,
+   "financial": false
+  },
+  "PM": {
+   "entity": "Philip Morris International Inc.",
+   "ciks": [
+    1413329
+   ],
+   "form": "10-K",
+   "sic": 2111,
+   "financial": false
+  },
+  "NOW": {
+   "entity": "ServiceNow, Inc.",
+   "ciks": [
+    1373715
+   ],
+   "form": "10-K",
+   "sic": 7372,
+   "financial": false
+  },
+  "ISRG": {
+   "entity": "INTUITIVE SURGICAL INC",
+   "ciks": [
+    1035267
+   ],
+   "form": "10-K",
+   "sic": 3842,
+   "financial": false
+  },
+  "AMAT": {
+   "entity": "APPLIED MATERIALS INC /DE",
+   "ciks": [
+    6951
+   ],
+   "form": "10-K",
+   "sic": 3674,
+   "financial": false
+  },
+  "UBER": {
+   "entity": "Uber Technologies, Inc",
+   "ciks": [
+    1543151
+   ],
+   "form": "10-K",
+   "sic": 7389,
+   "financial": false
+  },
+  "GS": {
+   "entity": "GOLDMAN SACHS GROUP INC",
+   "ciks": [
+    886982
+   ],
+   "form": "10-K",
+   "sic": 6211,
+   "financial": true
+  },
+  "BKNG": {
+   "entity": "Booking Holdings Inc.",
+   "ciks": [
+    1075531
+   ],
+   "form": "10-K",
+   "sic": 4700,
+   "financial": false
+  },
+  "T": {
+   "entity": "AT&T INC.",
+   "ciks": [
+    732717
+   ],
+   "form": "10-K",
+   "sic": 4813,
+   "financial": false
+  },
+  "RTX": {
+   "entity": "RTX Corp",
+   "ciks": [
+    101829
+   ],
+   "form": "10-K",
+   "sic": 3724,
+   "financial": false
+  },
+  "MS": {
+   "entity": "MORGAN STANLEY",
+   "ciks": [
+    895421
+   ],
+   "form": "10-K",
+   "sic": 6211,
+   "financial": true
+  },
+  "SPGI": {
+   "entity": "S&P Global Inc.",
+   "ciks": [
+    64040
+   ],
+   "form": "10-K",
+   "sic": 7320,
+   "financial": false
+  },
+  "LOW": {
+   "entity": "LOWES COMPANIES INC",
+   "ciks": [
+    60667
+   ],
+   "form": "10-K",
+   "sic": 5211,
+   "financial": false
+  },
+  "HON": {
+   "entity": "HONEYWELL INTERNATIONAL INC",
+   "ciks": [
+    773840
+   ],
+   "form": "10-K",
+   "sic": 3724,
+   "financial": false
+  },
+  "PFE": {
+   "entity": "PFIZER INC",
+   "ciks": [
+    78003
+   ],
+   "form": "10-K",
+   "sic": 2834,
+   "financial": false
+  },
+  "NEE": {
+   "entity": "NEXTERA ENERGY INC",
+   "ciks": [
+    753308
+   ],
+   "form": "10-K",
+   "sic": 4911,
+   "financial": false
+  },
+  "BLK": {
+   "entity": "BlackRock, Inc.",
+   "ciks": [
+    2012383,
+    1364742
+   ],
+   "form": "10-K",
+   "sic": 6211,
+   "financial": true
+  },
+  "C": {
+   "entity": "CITIGROUP INC",
+   "ciks": [
+    831001
+   ],
+   "form": "10-K",
+   "sic": 6021,
+   "financial": true
+  },
+  "DHR": {
+   "entity": "DANAHER CORP /DE/",
+   "ciks": [
+    313616
+   ],
+   "form": "10-K",
+   "sic": 3823,
+   "financial": false
+  },
+  "UNP": {
+   "entity": "UNION PACIFIC CORP",
+   "ciks": [
+    100885
+   ],
+   "form": "10-K",
+   "sic": 4011,
+   "financial": false
+  },
+  "BA": {
+   "entity": "BOEING CO",
+   "ciks": [
+    12927
+   ],
+   "form": "10-K",
+   "sic": 3721,
+   "financial": false
+  },
+  "COP": {
+   "entity": "CONOCOPHILLIPS",
+   "ciks": [
+    1163165
+   ],
+   "form": "10-K",
+   "sic": 2911,
+   "financial": false
+  },
+  "SBUX": {
+   "entity": "STARBUCKS CORP",
+   "ciks": [
+    829224
+   ],
+   "form": "10-K",
+   "sic": 5810,
+   "financial": false
+  },
+  "MDT": {
+   "entity": "Medtronic plc",
+   "ciks": [
+    1613103,
+    64670
+   ],
+   "form": "10-K",
+   "sic": 3845,
+   "financial": false
+  },
+  "PLD": {
+   "entity": "Prologis, Inc.",
+   "ciks": [
+    1045609
+   ],
+   "form": "10-K",
+   "sic": 6798,
+   "financial": false
+  },
+  "DE": {
+   "entity": "DEERE & CO",
+   "ciks": [
+    315189
+   ],
+   "form": "10-K",
+   "sic": 3523,
+   "financial": false
+  },
+  "LMT": {
+   "entity": "LOCKHEED MARTIN CORP",
+   "ciks": [
+    936468
+   ],
+   "form": "10-K",
+   "sic": 3760,
+   "financial": false
+  },
+  "GILD": {
+   "entity": "GILEAD SCIENCES, INC.",
+   "ciks": [
+    882095
+   ],
+   "form": "10-K",
+   "sic": 2836,
+   "financial": false
+  },
+  "MMM": {
+   "entity": "3M CO",
+   "ciks": [
+    66740
+   ],
+   "form": "10-K",
+   "sic": 3841,
+   "financial": false
+  },
+  "FDX": {
+   "entity": "FEDEX CORP",
+   "ciks": [
+    1048911
+   ],
+   "form": "10-K",
+   "sic": 4513,
+   "financial": false
+  },
+  "MO": {
+   "entity": "ALTRIA GROUP, INC.",
+   "ciks": [
+    764180
+   ],
+   "form": "10-K",
+   "sic": 2111,
+   "financial": false
+  },
+  "MDLZ": {
+   "entity": "Mondelez International, Inc.",
+   "ciks": [
+    1103982
+   ],
+   "form": "10-K",
+   "sic": 2000,
+   "financial": false
+  },
+  "CL": {
+   "entity": "COLGATE PALMOLIVE CO",
+   "ciks": [
+    21665
+   ],
+   "form": "10-K",
+   "sic": 2844,
+   "financial": false
+  },
+  "TGT": {
+   "entity": "TARGET CORP",
+   "ciks": [
+    27419
+   ],
+   "form": "10-K",
+   "sic": 5331,
+   "financial": false
+  },
+  "BMY": {
+   "entity": "BRISTOL MYERS SQUIBB CO",
+   "ciks": [
+    14272
+   ],
+   "form": "10-K",
+   "sic": 2834,
+   "financial": false
+  },
+  "CVS": {
+   "entity": "CVS HEALTH Corp",
+   "ciks": [
+    64803
+   ],
+   "form": "10-K",
+   "sic": 5912,
+   "financial": false
+  },
+  "DUK": {
+   "entity": "Duke Energy CORP",
+   "ciks": [
+    1326160
+   ],
+   "form": "10-K",
+   "sic": 4931,
+   "financial": false
+  },
+  "SO": {
+   "entity": "SOUTHERN CO",
+   "ciks": [
+    92122
+   ],
+   "form": "10-K",
+   "sic": 4911,
+   "financial": false
+  },
+  "USB": {
+   "entity": "US BANCORP \\DE\\",
+   "ciks": [
+    36104
+   ],
+   "form": "10-K",
+   "sic": 6021,
+   "financial": true
+  },
+  "MU": {
+   "entity": "MICRON TECHNOLOGY INC",
+   "ciks": [
+    723125
+   ],
+   "form": "10-K",
+   "sic": 3674,
+   "financial": false
+  },
+  "LRCX": {
+   "entity": "LAM RESEARCH CORP",
+   "ciks": [
+    707549
+   ],
+   "form": "10-K",
+   "sic": 3559,
+   "financial": false
+  },
+  "ADI": {
+   "entity": "ANALOG DEVICES INC",
+   "ciks": [
+    6281
+   ],
+   "form": "10-K",
+   "sic": 3674,
+   "financial": false
+  },
+  "AXP": {
+   "entity": "AMERICAN EXPRESS CO",
+   "ciks": [
+    4962
+   ],
+   "form": "10-K",
+   "sic": 6199,
+   "financial": true
+  },
+  "SCHW": {
+   "entity": "SCHWAB CHARLES CORP",
+   "ciks": [
+    316709
+   ],
+   "form": "10-K",
+   "sic": 6211,
+   "financial": true
+  },
+  "AZN.L": {
+   "entity": "ASTRAZENECA PLC",
+   "ciks": [
+    901832
+   ],
+   "form": "20-F",
+   "sic": 2834,
+   "financial": false
+  },
+  "SHEL.L": {
+   "entity": "Shell plc",
+   "ciks": [
+    1306965
+   ],
+   "form": "20-F",
+   "sic": 1311,
+   "financial": false
+  },
+  "HSBA.L": {
+   "entity": "HSBC HOLDINGS PLC",
+   "ciks": [
+    1089113
+   ],
+   "form": "20-F",
+   "sic": 6035,
+   "financial": true
+  },
+  "ULVR.L": {
+   "entity": "UNILEVER PLC",
+   "ciks": [
+    217410
+   ],
+   "form": "20-F",
+   "sic": 2840,
+   "financial": false,
+   "share_basis": "wavg"
+  },
+  "BP.L": {
+   "entity": "BP PLC",
+   "ciks": [
+    313807
+   ],
+   "form": "20-F",
+   "sic": 2911,
+   "financial": false
+  },
+  "GSK.L": {
+   "entity": "GSK plc",
+   "ciks": [
+    1131399
+   ],
+   "form": "20-F",
+   "sic": 2834,
+   "financial": false
+  },
+  "RIO.L": {
+   "entity": "RIO TINTO PLC",
+   "ciks": [
+    863064
+   ],
+   "form": "20-F",
+   "sic": 1000,
+   "financial": false,
+   "share_basis": "wavg"
+  },
+  "DGE.L": {
+   "entity": "DIAGEO PLC",
+   "ciks": [
+    835403
+   ],
+   "form": "20-F",
+   "sic": 2080,
+   "financial": false
+  },
+  "BATS.L": {
+   "entity": "British American Tobacco p.l.c.",
+   "ciks": [
+    1303523
+   ],
+   "form": "20-F",
+   "sic": 2111,
+   "financial": false
+  },
+  "REL.L": {
+   "entity": "RELX PLC",
+   "ciks": [
+    929869
+   ],
+   "form": "20-F",
+   "sic": 7389,
+   "financial": false
+  },
+  "NG.L": {
+   "entity": "NATIONAL GRID PLC",
+   "ciks": [
+    1004315
+   ],
+   "form": "20-F",
+   "sic": 4922,
+   "financial": false
+  },
+  "BARC.L": {
+   "entity": "BARCLAYS PLC",
+   "ciks": [
+    312069
+   ],
+   "form": "20-F",
+   "sic": 6029,
+   "financial": true
+  },
+  "LLOY.L": {
+   "entity": "Lloyds Banking Group plc",
+   "ciks": [
+    1160106
+   ],
+   "form": "20-F",
+   "sic": 6029,
+   "financial": true
+  },
+  "VOD.L": {
+   "entity": "VODAFONE GROUP PUBLIC LTD CO",
+   "ciks": [
+    839923
+   ],
+   "form": "20-F",
+   "sic": 4812,
+   "financial": false
+  },
+  "NWG.L": {
+   "entity": "NatWest Group plc",
+   "ciks": [
+    844150
+   ],
+   "form": "20-F",
+   "sic": 6029,
+   "financial": true
+  },
+  "PRU.L": {
+   "entity": "PRUDENTIAL PLC",
+   "ciks": [
+    1116578
+   ],
+   "form": "20-F",
+   "sic": 6311,
+   "financial": true
+  },
+  "WPP.L": {
+   "entity": "WPP plc",
+   "ciks": [
+    806968
+   ],
+   "form": "20-F",
+   "sic": 7311,
+   "financial": false
+  },
+  "SN.L": {
+   "entity": "SMITH & NEPHEW PLC",
+   "ciks": [
+    845982
+   ],
+   "form": "20-F",
+   "sic": 3842,
+   "financial": false
+  },
+  "ASML.AS": {
+   "entity": "ASML HOLDING NV",
+   "ciks": [
+    937966
+   ],
+   "form": "20-F",
+   "sic": 3559,
+   "financial": false
+  },
+  "INGA.AS": {
+   "entity": "ING GROEP NV",
+   "ciks": [
+    1039765
+   ],
+   "form": "20-F",
+   "sic": 6029,
+   "financial": true
+  },
+  "TTE.PA": {
+   "entity": "TotalEnergies SE",
+   "ciks": [
+    879764
+   ],
+   "form": "20-F",
+   "sic": 1311,
+   "financial": false
+  },
+  "SAN.PA": {
+   "entity": "Sanofi",
+   "ciks": [
+    1121404
+   ],
+   "form": "20-F",
+   "sic": 2834,
+   "financial": false
+  },
+  "RACE.MI": {
+   "entity": "Ferrari N.V.",
+   "ciks": [
+    1648416
+   ],
+   "form": "20-F",
+   "sic": 3711,
+   "financial": false
+  },
+  "ENI.MI": {
+   "entity": "ENI SPA",
+   "ciks": [
+    1002242
+   ],
+   "form": "20-F",
+   "sic": 1311,
+   "financial": false
+  },
+  "SAN.MC": {
+   "entity": "Banco Santander, S.A.",
+   "ciks": [
+    891478
+   ],
+   "form": "20-F",
+   "sic": 6029,
+   "financial": true
+  },
+  "BBVA.MC": {
+   "entity": "BANCO BILBAO VIZCAYA ARGENTARIA, S.A.",
+   "ciks": [
+    842180
+   ],
+   "form": "20-F",
+   "sic": 6029,
+   "financial": true
+  },
+  "SAP.DE": {
+   "entity": "SAP SE",
+   "ciks": [
+    1000184
+   ],
+   "form": "20-F",
+   "sic": 7372,
+   "financial": false
+  },
+  "ABI.BR": {
+   "entity": "Anheuser-Busch InBev SA/NV",
+   "ciks": [
+    1668717
+   ],
+   "form": "20-F",
+   "sic": 2082,
+   "financial": false
+  }
+ }
+}

@@ -1,0 +1,3 @@
+# Dev/CI-only tooling (not needed at runtime). Pinned so a new release cannot turn lint red
+# without a change here; Dependabot raises the pin.
+ruff==0.17.6

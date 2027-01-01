@@ -1,0 +1,37 @@
+{
+ "_doc": "Failure-mode taxonomy for lessons. `python tools/decision_review.py close <ID> --lesson ... --failure-mode <mode>` refuses a mode that is not listed here and prints the route: what kind of fix the lesson calls for. A lesson is the right fix only for knowledge failures; a data failure is a tool fix, a reasoning failure a persona edit (in a PR with a noise audit), a process failure a rule. Add a mode here, in a PR, when a new kind of failure recurs; keep the class.",
+ "classes": {
+  "data": {"meaning": "an input number or fact was wrong or missing (vendor field, unit, share count, currency)",
+           "route": "tool-fix", "action": "Fix the tool or data source and add a regression test; record the defect so the pack validator flags it on every run."},
+  "knowledge": {"meaning": "a fact the committee did not know or did not check (a filing note, a capital structure, a covenant)",
+                "route": "lesson", "action": "Keep the lesson; prior_context feeds it to the next run on the same name, theme or peer."},
+  "reasoning": {"meaning": "the inputs were right and the inference from them was wrong",
+                "route": "persona-edit", "action": "Propose the persona edit in a PR with a before/after noise audit (ORCHESTRATOR.md)."},
+  "process": {"meaning": "the plan, gate or order design or its execution failed (a trigger that could not fill, a gate that tested the wrong thing, an unplaced order)",
+              "route": "policy-rule", "action": "Propose a rule in config/policy.json or a change to how triggers and gates are written."},
+  "exogenous": {"meaning": "an unforecastable shock; the call was reasonable given what was knowable",
+                "route": "record-only", "action": "Record it; change nothing."}
+ },
+ "modes": {
+  "data-error": "data",
+  "stale-data": "data",
+  "unit-or-currency-mix": "data",
+  "funding-gap": "knowledge",
+  "missed-disclosure": "knowledge",
+  "structure-missed": "knowledge",
+  "thesis-wrong": "reasoning",
+  "valuation-anchor": "reasoning",
+  "timing-wrong": "reasoning",
+  "overconfidence": "reasoning",
+  "trigger-never-filled": "process",
+  "bought-before-gate": "process",
+  "price-kill-on-noise": "process",
+  "gate-design": "process",
+  "not-executed": "process",
+  "sizing-breach": "process",
+  "thesis-right-size-wrong": "process",
+  "sold-then-rebought-higher": "process",
+  "macro-shock": "exogenous",
+  "event-shock": "exogenous"
+ }
+}

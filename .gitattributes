@@ -1,0 +1,5 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+*.pdf binary
+# Built page with Plotly inside: keep its bytes, skip its diff
+portfolio_data/portfolio_dashboard.html -text -diff linguist-generated=true

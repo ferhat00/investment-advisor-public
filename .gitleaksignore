@@ -1,0 +1,2 @@
+# Reviewed gitleaks false positives (file:rule:line).
+tests/test_math.py:generic-api-key:368

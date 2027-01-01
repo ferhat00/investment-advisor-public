@@ -1,0 +1,50 @@
+{
+  "_doc": "Copy to theses/<run>/decision.json, replace every value, delete the _doc keys and any optional block you do not need. A HOLD also needs \"hold_size_pct\" (the % NAV you would buy today; 0 if none) and \"re_underwrite\" (YYYY-MM-DD, at most 180 days out). scripts/finish_run.py turns it into decisions/DEC-*.md; never write that file by hand. Needs no repo tools: on a host without a checkout, commit this file with the run and .github/workflows/finish-run.yml does the rest.",
+  "schema": 1,
+  "title": "Example Corp 12-24m: WAIT-FOR, starter 0.8% NAV at 124 EUR",
+  "ticker": "XMPL.DE",
+  "ref_price": {"price": 132.5, "ccy": "EUR"},
+  "stance": "WAIT-FOR",
+  "stance_detail": "starter 0.8% NAV at a 124.00 EUR limit, hard cap 1.6% NAV",
+  "review_by": "2027-02-25",
+  "horizon_days": 540,
+  "benchmark": "VWRP.L",
+  "p_thesis": 0.55,
+  "p_fill": 0.35,
+  "scenarios": {"bull": {"target": 171, "p": 0.25}, "base": {"target": 128, "p": 0.45}, "bear": {"target": 87, "p": 0.3}, "ccy": "EUR"},
+  "fair_value": {"p25": 108, "p50": 126, "p75": 147, "ccy": "EUR"},
+  "user_prior": "none stated",
+  "triggers": [
+    {"ticker": "XMPL.DE", "close": "daily", "op": "<=", "level": 124, "ccy": "EUR", "action": "BUY", "after": "2027-01-04", "requires": ["halt-adds-lift"]},
+    {"event": "Q1 FY27 print 2027-02-25, orders at or above 4bn EUR -> re-read before any add"}
+  ],
+  "kills": [
+    {"ticker": "XMPL.DE", "close": "weekly", "op": "<", "level": 92, "ccy": "EUR"},
+    {"event": "gross margin below 12% for two quarters running"}
+  ],
+  "edge": "analytical",
+  "forecasts": [
+    {"p": 0.55, "by": "2027-12-15", "excess": ">0"},
+    {"p": 0.6, "by": "2027-02-28", "event": "Q1 FY27 orders at or above 4bn EUR"}
+  ],
+  "call": "WAIT-FOR, conviction 5/10: no position at 132.50 EUR; starter 0.8% NAV at 124.00 EUR",
+  "rationale": ["Valuation: median fair value 126 EUR leaves no margin of safety at spot", "Orders: the backlog covers two years of revenue"],
+  "context": "User asked for a new-position view; no earlier decision on the name",
+  "agents_tools": "8 voting seats, 3 overlays, 3 round-2 seats; data pack and two filings",
+  "invalidation": "Two quarters of falling orders, or gross margin below 12%",
+  "run": {
+    "_doc": "Only for a run that tools/run_scaffold.py did not create (a host without a checkout). It becomes run_manifest.json; do not write that file yourself.",
+    "request_type": "single-equity",
+    "profile": "standard",
+    "mode": "simulated",
+    "platform": "muse",
+    "preset": "spark",
+    "model": "muse-spark",
+    "source": "user-prompt",
+    "roster": {
+      "voting": ["fundamental", "forensic-bear", "quality", "tail-risk", "quant-researcher", "passive-index"],
+      "overlays": ["cro", "wrapper-tax", "trade-historian"],
+      "redteam": ["redteam-bear", "redteam-tail", "quant-researcher-r2"]
+    }
+  }
+}
